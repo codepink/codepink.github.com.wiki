@@ -174,19 +174,59 @@ intervalId = setInterval(function() {
 ```
 
 #### 8.1.7 시스템 대화상자
-- ```alert()``` : 
-- ```confirm()``` : 
-- ```prompt()``` : 
+- ```alert()```
+- ```confirm()``` : [취소] 버튼이 있으며 ```boolean``` 값을 반환한다.
+- ```prompt()``` : 텍스트 입력 상자가 있으며 ```string``` 값을 반환, 빈 값이 입력되면 ```null```을 반환한다.
+- ```find()``` : 찾기 대화상자, 비동기적으로 동작한다.
+- ```print()``` : 인쇄 대화상자, 비동기적으로 동작한다.
 
 
 ### 8.2 location 객체
+- 현재 창에서 불러온 문서 정보와 네비게이션 기능을 제공한다.
+- ```window``` 객체와 ```document``` 객체의 프로퍼티이다.
+- URL을 파싱해 각 조각을 프로퍼티로 저장한다.
+```javascript
+/*
+https://github.com:8080/codepink/?page=wiki
+*/
+console.log(location.host); // 'github.com:8080'
+console.log(location.hostname); // 'github.com'
+console.log(location.href); // 'https://github.com' 
+console.log(location.pathname); // '/codepink/'
+console.log(location.port); // '8080'
+console.log(location.protocol); // 'https:'
+console.log(location.search); // '?page=wiki'
+cossole.log(location.hash); // null
+``` 
 
 #### 8.2.1 쿼리스트링 확장
+- ```search``` 프로퍼티로 가져올 수 있으나 각각의 값은 함수로 만들어서 사용해야 한다.
 
 #### 8.2.2 location 조작
+- ```location.assign()``` : ```window.location```, ```location.href``` 프로퍼티에 값을 할당하는 것과 같다. 브라우저 히스토리 스택에 기록이 남아서 이전 페이지로 이동 가능하다.
+- ```location.replace()``` : 이전 페이지로 돌아갈 수 없다.
+- ```location.reload()``` : 현재 페이지를 다시 불러오며 매개변수 값에 따라 페이지를 읽는 방식이 달라진다. (매개변수 없을 경우 브라우저 캐시에서, ```true```를 넘길 경우 서버에서 읽어온다)
 
 ### 8.3 navigator 객체
+- 클라이언트에서 브라우저를 구별하는 방법의 표준으로 사용된다.
 
-### 8.4 screen 객체 
+#### 8.3.1 플러그인 감지
+- ```navigator.plugins``` 프로퍼티를 이용해 플러그인 설치 여부를 탐지하는 기능
+- IE에서 동작하지 않으며 Chrome, FF에서 플러그인이 설치되지 않은 경우에도 에러 발생한다.
+- IE는 ```ActiveXObject```로 플러그인을 인스턴스화 하는 방법을 사용한다.
+
+### 8.4 screen 객체
+- 픽셀 너비, 높이 등 클라이언트 화면에 관한 정보를 가진다.
+- 브라우저마다 지원되는 기능이 다르고 제한하는 경우도 많아 잘 사용하지 않는다.
 
 ### 8.5 history 객체
+- 창을 실행한 후 사용자의 내비게이션 히스토리를 보관한다.
+- 브라우저 창, 탭, 프레임은 각각 ```history``` 객체를 가진다.
+- ```history.length``` 프로퍼티는 앞, 뒤 구분 없이 페이지 이동한 횟수를 모두 기록한다.
+```javascript
+history.go(-1); // 1페이지 뒤로 이동
+history.go(1); // 1페이지 앞으로 이동
+history.go(2); // 2페이지 앞으로 이동
+history.back(); // 1페이지 뒤로 이동
+history.forward(); // 1페이지 앞으로 이동
+```
