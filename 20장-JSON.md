@@ -31,7 +31,7 @@ console.log(cloneAlbum);
 
 #### 20.2.2 직렬화 옵션
 - ```stringify()``` 메서드에 매개변수를 추가할 수 있다.
-- 추가 매개변수 1 : **필터**에 해당되며 배열, 함수를 사용할 수 있다. (해당 key 값만 JSON 문자열로 직렬화 한다)
+- 추가 매개변수 1 : **필터(replacer)**에 해당되며 배열, 함수를 사용할 수 있다. (해당 key 값만 JSON 문자열로 직렬화 한다)
 - 추가 매개변수 2 : JSON 문자열 들여쓰기를 조절한다.
 ```javascript
 var album = {
@@ -60,4 +60,28 @@ var jsonTextTab = JSON.stringify(album, null, 8);
 console.log(jsonTextTab); // 8칸 들여쓰기 되어 객체가 출력된다.
 ```
 
+**직렬화 심화하기**
+- 객체에 ```toJSON()``` 메서드를 추가할 수 있다. (예 : ```new Date().toJSON())```)
+- ```toJSON()``` 메서드가 있을 경우 호출하여 리턴된 값을 사용하고 없을 경우 기본 직렬화 방법을 사용한다.
+- 필터 함수에 전달되는 값은 ```toJSON()``` 메서드에서 반환된 값에 해당된다.
+
+```javascript
+var album = {
+  title: 'X',
+  release: 2015,
+  songs: ['Sing', 'Sang', 'Song'],
+  toJSON: function() {
+    return this.title;
+  }
+};
+
+var jsonText = JSON.stringify(album);
+
+console.log(jsonText); // 'X'
+
+```
+
 #### 20.2.3 파싱 옵션
+- ```parse()``` 메서드에 매개변수를 추가할 수 있다.
+- ```stringify()```에서 사용하는 **필터(replacer)** 함수와 형식은 같으나 구분을 위해 **리바이버(reviver)** 함수라 부른다.
+- 매개변수로 key - value 값을 받으며 반환 값도 있다.
