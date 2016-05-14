@@ -82,4 +82,39 @@ element.className = removeClass(element, 'bb');
 #### 11.3.2 포커스 관리
 - 포커스 기능은 사용자 입력(탭 key) 또는 ```focus()``` 메서드로 실행된다.
 - ```document.activeElement``` 값으로 포커스를 관리하며, 항상 현재 포커스를 가진 DOM 요소를 가리키는 포인터를 반환한다.
+- ```document.hasFocus()``` 메서드로 문서에 포커스가 있는지 체크한다.
 - IE4+, FF 3+, Safari 4+, Chrome, Opera 8+ 구현
+
+#### 11.3.3 HTMLDocument 변화
+
+#### docuemnt.readyState 프로퍼티
+- 프로퍼티 종류
+ * ```loading``` : 문서를 불러오는 중 상태
+ * ```complete``` : 문서를 완전히 불러온 상태
+- IE4+, FF 3.6+, Safari, Chrome, Opera 9+
+```javascirpt
+if (document.readyState === 'complete') {
+  console.log('page load complete!');
+}
+```
+
+#### 호환성 모드
+- IE6부터 능력 문서를 **표준 모드** 또는 **쿽스 모드**로 렌더링 하는 방법을 도입했다.
+- 쿽스 모드는 구형 브라우저 프로퍼티에 맞추어 페이지를 렌더링하는 방식이다.
+- 브라우저 렌더링 모드 확인 용도의 ```document.compatMode``` 프로퍼티를 추가하였다.
+- 브라우저 모드에 따른 ```compatMode``` 프로퍼티 값
+ * 표준 모드 : ```CSS1Compat```
+ * 쿽스 모드 : ```BackCompat```
+- FF, Safari 3.1+, Opera, Chrome 구현 (표준 추가)
+
+#### <head> 프로퍼티
+- 문서의 주요 태그를 가리키는 프로퍼티 추가
+ * ```<head>``` : ```document.head```
+ * ```<body>``` : ```document.body```
+- 폴백 매서드 구현 (IE에서만 사용할 경우 필요 없음)
+```javascript
+var body = document.body || document.getElementByTagName('body')[0];
+```
+- Chrome, Safari 5
+
+#### 11.3.4 문자셋 프로퍼티
