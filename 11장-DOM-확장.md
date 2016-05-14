@@ -1,5 +1,5 @@
 ### 11.1 선택자 API
-- 선택자 API 레벨 1은 IE8+, FF 3.5+, Safari 3.1+, Chrome, Opera 10+에서 구현
+- 선택자 API 레벨 1은 IE8+, FF 3.5+, Safari 3.1+, Chrome, Opera 10+
 
 #### 11.1.1 querySelector() 메서드
 - 일치하는 첫 번째 자식 요소 반환
@@ -43,7 +43,7 @@
 #### getElementsByClassName() 메서드
 - 클래스 문자열을 매개변수로 받고 해당 클래스를 가진 요소의 ```NodeList``` 반환
 - 클래스 이름 순서는 상관 없음
-- IE9+, FF3+, Safari3.1+, Chrome, Opera9.5+ 구현
+- IE9+, FF3+, Safari3.1+, Chrome, Opera9.5+
 
 #### classList 프로퍼티
 - ```DOMTokenList``` 컬렉션 타입의 인스턴스이다.
@@ -83,7 +83,7 @@ element.className = removeClass(element, 'bb');
 - 포커스 기능은 사용자 입력(탭 key) 또는 ```focus()``` 메서드로 실행된다.
 - ```document.activeElement``` 값으로 포커스를 관리하며, 항상 현재 포커스를 가진 DOM 요소를 가리키는 포인터를 반환한다.
 - ```document.hasFocus()``` 메서드로 문서에 포커스가 있는지 체크한다.
-- IE4+, FF 3+, Safari 4+, Chrome, Opera 8+ 구현
+- IE4+, FF 3+, Safari 4+, Chrome, Opera 8+
 
 #### 11.3.3 HTMLDocument 변화
 
