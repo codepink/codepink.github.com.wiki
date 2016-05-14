@@ -107,7 +107,7 @@ if (document.readyState === 'complete') {
  * 쿽스 모드 : ```BackCompat```
 - FF, Safari 3.1+, Opera, Chrome 구현 (표준 추가)
 
-#### <head> 프로퍼티
+#### ```<head>``` 프로퍼티
 - 문서의 주요 태그를 가리키는 프로퍼티 추가
  * ```<head>``` : ```document.head```
  * ```<body>``` : ```document.body```
