@@ -43,11 +43,11 @@
 #### getElementsByClassName() 메서드
 - 클래스 문자열을 매개변수로 받고 해당 클래스를 가진 요소의 ```NodeList``` 반환
 - 클래스 이름 순서는 상관 없음
-- IE9+, FF3+, Safari3.1+, Chrome, Opera9.5+
+- IE9+, FF 3+, Safari 3.1+, Chrome, Opera 9.5+
 
 #### classList 프로퍼티
 - ```DOMTokenList``` 컬렉션 타입의 인스턴스이다.
-- FF3.6+, Chrome
+- FF 3.6+, Chrome
 - 메서드 종류
  * ```add()``` : 클래스 추가
  * ```remove()``` : 클래스 제거
@@ -126,7 +126,7 @@ var body = document.body || document.getElementByTagName('body')[0];
 - HTML5 요소에서는 데이터를 접두사 ```data-```가 붙은 **비표준 속성**을 제공한다.
 - 커스텀 데이터 속성은 요소의 ```dataset``` 프로퍼티로 접근 가능하며 접두사 ```data-``` 제외한 나머지 키 값으로 표현된다.
 - 데이터를 연결해야 되지만 유저한테 보이고 싶지 않은 데이터를 다룰 때 유용하다.
-- FF6+, Chrome
+- FF 6+, Chrome
 
 #### 11.3.6 마크업 삽입
 - DOM 노드를 직접 생성하는 것보다 HTML 문자열로 삽입하는 것이 쉽고 빠르다.
