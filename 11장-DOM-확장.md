@@ -23,7 +23,7 @@
  * Safari 5+, Chrome : ```webkitMatchesSelector()```
 
 ### 11.2 요소 간 이동
-- IE9 이하는 **요소 사이의 공백**을 **텍스트 노드**로 반환하지 않아 ```childNodes``, ```firstChild``` 프로퍼티 사용에 차이가 발생한다.
+- IE9 이하는 **요소 사이의 공백**을 **텍스트 노드**로 반환하지 않아 ```childNodes```, ```firstChild``` 프로퍼티 사용에 차이가 발생한다.
 - DOM 요소 이동 시 공백 텍스트 노드를 신경쓰지 않는 방법으로 **요소 간 이동 API**가 추가되었다.
 - IE9+, FF 3.5+, Safari 4+, Chrome, Opera 10+
 - 프로퍼티 종류
