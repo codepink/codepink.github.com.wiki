@@ -92,7 +92,7 @@ element.className = removeClass(element, 'bb');
  * ```loading``` : 문서를 불러오는 중 상태
  * ```complete``` : 문서를 완전히 불러온 상태
 - IE4+, FF 3.6+, Safari, Chrome, Opera 9+
-```javascirpt
+```javascript
 if (document.readyState === 'complete') {
   console.log('page load complete!');
 }
