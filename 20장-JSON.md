@@ -60,7 +60,7 @@ var jsonTextTab = JSON.stringify(album, null, 8);
 console.log(jsonTextTab); // 8칸 들여쓰기 되어 객체가 출력된다.
 ```
 
-**직렬화 심화하기**
+#### 직렬화 심화하기
 - 객체에 ```toJSON()``` 메서드를 추가할 수 있다. (예 : ```new Date().toJSON())```)
 - ```toJSON()``` 메서드가 있을 경우 호출하여 리턴된 값을 사용하고 없을 경우 기본 직렬화 방법을 사용한다.
 - 필터 함수에 전달되는 값은 ```toJSON()``` 메서드에서 반환된 값에 해당된다.
@@ -78,7 +78,6 @@ var album = {
 var jsonText = JSON.stringify(album);
 
 console.log(jsonText); // 'X'
-
 ```
 
 #### 20.2.3 파싱 옵션
