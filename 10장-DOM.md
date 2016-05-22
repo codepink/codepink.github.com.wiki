@@ -368,3 +368,10 @@ function loadStyleString(cssTxt) {
 - `NodeList` 객체는 해당 객체에 접근할 때마다 수행되는 쿼리이다.
 - `NamedNodeMap`, `HTMLCollection`
 - `NodeList`를 순회할 때 항상 새 변수에 `length` 값을 저장한 후 사용한다.
+```javascript
+var elems = document.getElementByTagName('span');
+var i = 0;
+var len = elems.length;
+
+for (; i < len; i += 1) { .. }
+```
