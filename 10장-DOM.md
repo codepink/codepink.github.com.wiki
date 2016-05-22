@@ -32,7 +32,7 @@
 - 호환성 확인
 ```javascript
 if (element.nodeType === 1) {
-  …
+  ..
 }
 ```
 
@@ -127,7 +127,7 @@ function convertToArray(nodes) {
 - `anchors` : `name` 속성이 있는 `<a>` 요소 가져온다.
 - `applets` : `<applet>` 요소 가져온다. 현재 폐기되었다.
 - `forms` : `<form>` 요소 가져온다.
-- `images` : '<img>` 요소 가져온다.
+- `images` : `<img>` 요소 가져온다.
 - `links` : `href` 속성이 있는 `<a>` 요소 가져온다.
 
 #### DOM 준수 탐지
@@ -153,7 +153,7 @@ function convertToArray(nodes) {
 - `id` : 요소의 고유한 식별자
 - `title` : 요소에 대한 추가 정보이며 툴팁으로 표현
 - `lang` : 요소 컨텐츠의 언어 코드이며 거의 사용되지 않음
-- `dir` : 언어의 표기 방향, `"ltr"`은 왼쪽->오른쪽 `""rtl`은 오른쪽->왼쪽 표기 방법이나 거의 사용되지 않음
+- `dir` : 언어의 표기 방향, `"ltr"`은 왼쪽 -> 오른쪽 `"rtl"`은 오른쪽 -> 왼쪽 표기 방법이나 거의 사용되지 않음
 - `className` : 요소의 CSS 클래스인 class 속성이며, 예약어이므로 `class`를 사용할 수 없다.
 
 #### 속성 얻기
@@ -190,7 +190,7 @@ function convertToArray(nodes) {
 - 특징
  * `nodeType === 3`
  * `nodeName === "#text"`
- * `nodeValue`는 노드에 퐇마된 텍스트
+ * `nodeValue`는 노드에 포함된 텍스트
  * `parentNode`는 `Element`
  * 자식 노드를 가질 수 없다.
 - 메서드
@@ -257,7 +257,7 @@ function convertToArray(nodes) {
 #### 10.1.8 DocumentFragment 타입
 - 마크업에 표현되지 않는 유일한 노드 타입이다.
 - 특징
- * `ㅜnodeType === 11`
+ * `nodeType === 11`
  * `nodeName === "#document-fragment"`
  * `nodeValue === null`
  * `parentNode === null`
@@ -342,7 +342,7 @@ function loadStyleString(cssTxt) {
 
 #### 10.2.3 테이블 조작
 - DOM API로 생성하기에는 복잡하므로 `<table>`, `<tbody>`, `<tr>` 요소에 프로퍼티와 메서드를 추가하였다.
-- '<table>'
+- `'<table>'`
  * `caption`
  * `tBodies`
  * `tFoot`
@@ -355,11 +355,11 @@ function loadStyleString(cssTxt) {
  * `deleteCaption()`
  * `deleteRow()`
  * `insertRow()`
-- '<tbody>'
+- `'<tbody>'`
  * `rows`
  * `deleteRow()`
  * `insertRow()`
-- '<tr>'
+- `'<tr>'`
  * `cells`
  * `deleteCell`
  * `insertCell`
