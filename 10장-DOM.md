@@ -94,3 +94,113 @@ function convertToArray(nodes) {
  * 빈 텍스트 노드를 찾으면 제거하고 텍스트 노드끼리 형제인 경우를 발견하면 두 노드를 합친다.
 
 #### 10.1.2 Document 타입
+- 브라우저에서 전체 HTML 페이지를 표현하는 문서 객체는 `HTMLDocument`의 인스턴스이며 `Document`를 상속한다.
+- `document`
+- 특징
+ * `nodeType === 9`
+ * `nodeName === "#document"`
+ * `nodeVlue === null`
+ * `parentNode === null`
+ * `ownerDocument === null`
+ * 자식 노드로 `DocumentType`(최대 1개), `Element`(최대 1개), `ProcessingInstruction`, `Comment`를 가질 수 있다.
+
+#### Document의 자식 노드
+- `docuementElement`, `body` : 자식 노드의 단축 표기
+- `doctype` : 브라우저마다 지원이 다르다.
+
+#### 문서 정보
+- `title` : 브라우저 창 또는 탭 제목인 `<title>` 요소 텍스트가 들어있다.
+- `URL` : 주소 표시줄에 있는 URL, HTTP 헤더에 존재
+- `domain` : 페이지의 도메인 이름, HTTP 헤더에 존재
+- `referrer` : 이 페이지를 링크한 페이지의 URL, HTTP 헤더에 존재
+
+#### 요소 위치
+- `getElementById()` : 찾으려는 요소 ID를 매개변수로 받아 해당 요소를 반환한다. (ID 값은 대소문자를 구분한다)
+- `getElementByTagName()`
+ * 요소의 태그 이름을 매개변수로 받고 해당하는 요소가 담긴 `NodeList`를 반환한다.
+ * 문저 요소 전체를 가져올 경우 매개변수로 `"*"`를 넘긴다. (IE8에서 주석 노드도 반환한다)
+- `getElementByName()`
+ * `name` 속성 값이 주어진 문자열에 일치하는 요소를 `NodeList`로 반환한다.
+ * 라디오 버튼에 주로 사용한다.
+
+#### 특별한 컬렉션
+- `anchors` : `name` 속성이 있는 `<a>` 요소 가져온다.
+- `applets` : `<applet>` 요소 가져온다. 현재 폐기되었다.
+- `forms` : `<form>` 요소 가져온다.
+- `images` : '<img>` 요소 가져온다.
+- `links` : `href` 속성이 있는 `<a>` 요소 가져온다.
+
+#### DOM 준수 탐지
+- `implementation`
+ * 브라우저의 DOM 구현과 직접적으로 묶인 정보와 기능을 담은 객체이다.
+ * `hasFeature()` 메서드 하나만 정의한다.
+ * DOM 특정 부분을 사용하려면 **기능 탐지**를 사용하는 것이 좋다.
+
+#### 문서에 쓰기
+- `write()`, `writeln()` : 외부 자원을 동적으로 가져올 때 사용
+- `open()`, `close()` : 페이지 스트림을 열거나 닫는다.
+
+#### 10.1.3 Element 타입
+- XML/HTML 요소를 표현하며 태그 이름, 자시, 속성 정보에 접근 가능하다.
+- 특징
+ * `nodeType === 1`
+ * `nodeName`은 요소의 태그 이름 : `nodeName`, `tagName` 프로퍼티로 얻는다.
+ * `nodeValue === null`
+ * `parentNode`는 `Document` 또는 `Element`
+ * 자식 노드로 `Element`, `Text`, `Comment`, `ProcessingInstruction`, `CDATASection`, `EntityReference`를 가진다.
+
+#### HTML 요소
+- `id` : 요소의 고유한 식별자
+- `title` : 요소에 대한 추가 정보이며 툴팁으로 표현
+- `lang` : 요소 컨텐츠의 언어 코드이며 거의 사용되지 않음
+- `dir` : 언어의 표기 방향, `"ltr"`은 왼쪽->오른쪽 `""rtl`은 오른쪽->왼쪽 표기 방법이나 거의 사용되지 않음
+- `className` : 요소의 CSS 클래스인 class 속성이며, 예약어이므로 `class`를 사용할 수 없다.
+
+#### 속성 얻기
+- `getAttribute()`
+ * 속성 이름을 그대로 사용하며 `className`의 경우 `"class"`를 사용한다.
+ * 커스텀 속성 값을 가져올 때도 사용할 수 있다. (커스텀 속성은 `data-`를 붙여야 유효하다)
+ * `style`, `onclick` 프로퍼티는 `getAttribute()` 메서드의 반환 값과 일치하지 않을 수 있어 커스텀 속성이 아닌 경우 **객체 프로퍼티로 접근**한다.
+
+#### 속성 설정
+- `setAttribute()` 
+ * 속성 이름, 설정할 값을 매개변수로 받으며 속성이 존재하면 교체, 존재하지 않으면 속성을 새로 생성하고 값을 할당한다.
+ * DOM 요소에서 커스텀 프로퍼티를 추가해도 요소에 자동으로 추가되지 않는다. (IE에서는 커스텀 프로퍼티가 요소의 속성이 된다)
+
+#### 속성 삭제
+- `removeAttribute()` : IE8 이전 버전 지원하지 않음
+
+#### attributes 프로퍼티
+- `getNamedItem` : `nodeName` 프로퍼티가 `name`인 노드 반환
+- `removeNamedItem` : `nodeName` 프로퍼티가 `name`인 노드 제거
+- `setNamedItem` : node를 목록에 추가하고 `nodeName` 프로퍼티에 따라 색인
+- `item` : 인덱스가 pos인 노드 반환
+
+#### 요소 생성
+- `createElement()`
+ * 새 요소를 생성하고 `ownerDocument` 프로퍼티를 설정한다.
+ * IE에서는 속성을 포함한 완전한 요소 형태를 넘길 수 있다.
+
+#### 요소의 자식
+- `childNodes` : 요소의 자식 요소가 모두 담기며 텍스트 노드, 주석, 처리 지침을 포함한다. 브라우저마다 반환 노드가 다르다.
+- `getElementByTagName()` : 특정 태그 이름의 자식 노드를 가져올 때 사용한다.
+
+#### 10.1.4 Text 타입
+
+#### 10.1.5 Comment 타입
+
+#### 10.1.6 CDATASection 타입
+
+#### 10.1.7 DocumentType 타입
+
+#### 10.1.8 DocumentFragment 타입
+
+### 10.2 DOM 다루기
+
+#### 10.2.1 동적 스크립트
+
+#### 10.2.2 동적 스타일
+
+#### 10.2.3 테이블 조작
+
+#### 10.2.4 노드리스트 사용
