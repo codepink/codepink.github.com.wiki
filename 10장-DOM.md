@@ -289,11 +289,82 @@ function convertToArray(nodes) {
 - 동적으로 스크립트 불러오면 완료 시점을 정확히 알 수 없다.
 - 방법
  * 외부 파일 로딩 : `<script type="text/javascript" src=""></script>`
- * 텍스트를 직접 삽입
- * 인라인 스크립트
+ * 텍스트를 직접 삽입 : IE에서 에러 발생하므로 예외 처리 필요
+```javascript
+function loadScript(url) {
+  var script = document.creaetElement('script');
+  script.type = 'text/javascript';
+  script.src = url;
+  document.body.appendChild(script);
+}
 
+laodScript('externalScript.js');
+```
+ * 인라인 스크립트
+```html
+<script type="text/javascript">
+console.log('hello');
+</script>
+```
 #### 10.2.2 동적 스타일
+- `<link>` : DOM API로 생성 가능하며 브라우저에서 모두 동작한다.
+```javascript
+function loadStyle(url) {
+  var link = document.createElement('link');
+  var head = document.getElementByTagName('head')[0];
+  
+  link.rel = 'stylesheet';
+  link.type = 'text/css';
+  link.href = url;
+ 
+  head.appendChild(link); 
+}
+```
+- `<style>`
+ * IE에서 `<style>`노드를 `<script>` 노드와 동일하게 취급하며 자식 노드에 대한 접근을 허용하지 않는다.
+ * `styleSheet` 프로퍼지를 사용하여 CSS 코드를 설정한다.
+```javascript
+function loadStyleString(cssTxt) {
+  var style = document.createElement('style');
+  var head = document.getElementByTagName('head')[0];
+
+  style.type = 'text/css';
+  
+  try {
+    style.appendChild(document.creteTextNode(cssTxt);
+  } catch (ex) {
+    style.styleSheet.cssText = cssTxt;
+  }
+
+  head.appendChild(style);
+}
+```
 
 #### 10.2.3 테이블 조작
+- DOM API로 생성하기에는 복잡하므로 `<table>`, `<tbody>`, `<tr>` 요소에 프로퍼티와 메서드를 추가하였다.
+- '<table>'
+ * `caption`
+ * `tBodies`
+ * `tFoot`
+ * `tHead`
+ * `rows`
+ * `createTHead()`
+ * `createCaption()`
+ * `deleteTHead()`
+ * `deleteTFoot()`
+ * `deleteCaption()`
+ * `deleteRow()`
+ * `insertRow()`
+- '<tbody>'
+ * `rows`
+ * `deleteRow()`
+ * `insertRow()`
+- '<tr>'
+ * `cells`
+ * `deleteCell`
+ * `insertCell`
 
 #### 10.2.4 노드리스트 사용
+- `NodeList` 객체는 해당 객체에 접근할 때마다 수행되는 쿼리이다.
+- `NamedNodeMap`, `HTMLCollection`
+- `NodeList`를 순회할 때 항상 새 변수에 `length` 값을 저장한 후 사용한다.
