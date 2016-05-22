@@ -186,18 +186,111 @@ function convertToArray(nodes) {
 - `getElementByTagName()` : 특정 태그 이름의 자식 노드를 가져올 때 사용한다.
 
 #### 10.1.4 Text 타입
+- 이스케이프된 HTML 문자는 포함할 수 있으나 HTML 코드는 포함할 수 없다.
+- 특징
+ * `nodeType === 3`
+ * `nodeName === "#text"`
+ * `nodeValue`는 노드에 퐇마된 텍스트
+ * `parentNode`는 `Element`
+ * 자식 노드를 가질 수 없다.
+- 메서드
+ * `appendData()`
+ * `deleteData()`
+ * `insertData()`
+ * `replaceData()`
+ * `splitText()`
+ * `substringData()`
+- 프로퍼티
+ * `length` : 노드의 글자 개수를 반환
+
+#### 텍스트 노드 생성
+- `createTextNode()`
+ * 새 텍스트 노드 생성
+ * `ownerDocument` 프로퍼티가 설정되지만 문서 트리에 삽입하기 전까지 브라우저에 표시되지 않는다.
+
+#### 텍스트 노드 통일
+- `nomalize()`
+ * 2개 이상 텍스트 노드를 자식으로 갖는 부모 노드에서 메서드를 호출하면, 자식 노드를 텍스트 노드 하나로 병합한 텍스트 노드의 `nodeValue`는 각 텍스트 노드의 `nodeValue` 프로퍼티를 합친 값과 같다.
+ * 브라우저가 문서를 파싱하면 형제 텍스트 노드는 생성되지 않는다.
+
+#### 텍스트 노드 분할
+- `splitText()`
+ * 주어진 오프셋을 기준으로 텍스트 노드를 둘로 나눈다.
+ * 새 텍스트 노드의 `parentNode`는 원래 텍스트 노드의 `parentNode`와 같다.
 
 #### 10.1.5 Comment 타입
+- 주석에 해당
+- 특징
+ * `nodeType === 8`
+ * `nodeName === "#comment"`
+ * `nodeValue`는 주석 컨텐츠
+ * `parentNode`는 `Document` 또는 `Element`
+ * 자식 노드는 가질 수 없다.
+- `createComment()` : 주석 텍스트를 넘겨 주석을 생성한다.
 
 #### 10.1.6 CDATASection 타입
+- `splitText()` 제외한 문자열 메서드를 가진다.
+- CDATA 섹션은 XML 문서에서만 유효하므로 대부분의 브라우저에서 잘못 파싱한다.
+- 정확한 XML 문서는 `createCDataSection()`으로 CDATA 섹션을 생성한다.
+- 특징
+ * `nodeType === 4`
+ * `ㅜnodeName === "#cdata-section"`
+ * `ㅜnodeVlaue`는 CDATA 섹션의 컨텐츠
+ * `parentNode`는 `Document` 또는 `Element`
+ * 자식 노드는 가질 수 없다.
 
 #### 10.1.7 DocumentType 타입
+- 독타입 정보를 전부 포함하며 FF, Safari, Opera만 지원한다.
+- DOM 레벨 1에서는 `DoucumentType` 객체를 동적으로 생성할 수 없고 문서 코드를 파싱하는 동안에만 생성된다.
+- 지원 브라우저에서는 `DocumentType` 객체를 `document.doctype`에 저장한다.
+- 특징
+ * `nodeType === 10`
+ * `nodeName`은 독타입 이름
+ * `nodeValue === null`
+ * `parentNode`는 `Document`
+ * 자식 노드는 가질 수 없다.
+- 프로퍼티
+ * `name` : `<!DOCTYPE` 뒤에 붙는 텍스트이며 IE8 이전 버전에서는 지원하지 않으므로 `document.doctype` 값은 `null`이다.
+ * `notations` : 독타입이 정의하는 표기법의 `NamedNodeMap`
+ * `entities` : `notations`와 같이 빈 목록이다.
 
 #### 10.1.8 DocumentFragment 타입
+- 마크업에 표현되지 않는 유일한 노드 타입이다.
+- 특징
+ * `ㅜnodeType === 11`
+ * `nodeName === "#document-fragment"`
+ * `nodeValue === null`
+ * `parentNode === null`
+ * 자식 노드로 `Element`, `ProcessingInstance`, `Comment`, `Text`, `CDATASection`, `EntityReference`를 가진다.
+- 메서드
+ * `createDocumentFragment()` : 문서 버퍼를 생성한다.
+
+#### 10.1.9 Attr 타입
+- 노드지만 DOM 문서 트리의 일부분으로 간주되지 않는다.
+- 특징
+ * `nodeType === 11`
+ * `nodeName`은 속성 이름
+ * `nodeValue`는 속성 값
+ * `parentNode === null`
+ * HTML에서는 자식 노드를 가질 수 없고 XML에서는 자식 노드로 `Text`, `EntityReference`를 가진다.
+- 프로퍼티
+ * `name` : `ㅜnodeName`과 동일
+ * `value` : `nodeValue`와 동일
+ * `specified` : 해당 속성이 코드에 명시되어 있는지 여부
+- 메서드
+ * `createAttribute()` : 속성 이름을 넘겨 새 attribute 노드 생성
+ * `setAttributeNode()` : 새로 생성한 속성을 요소에 추가
+ * `getAttributeNode()` : 속성 노드의 Attr을 반환
 
 ### 10.2 DOM 다루기
 
 #### 10.2.1 동적 스크립트
+- 페이지를 불러 오는 시점에는 없지만 DOM을 통해 추가된 `<script>` 요소이다.
+- 동적으로 스크립트 불러오면 완료 시점을 정확히 알 수 없다.
+- 방법
+ * 외부 파일 로딩 : `<script type="text/javascript" src=""></script>`
+ * 텍스트를 직접 삽입
+ * 인라인 스크립트
 
 #### 10.2.2 동적 스타일
 
