@@ -313,7 +313,7 @@ db.fetchFilePath(fileId, (err, path) => {
             log.error({ err: err }, err.message)
             return cb(err)
           }
-          log.info({stats: stats}, 'stats)
+          log.info({stats: stats}, 'stats')
           sendStats(stats, cb)
         })
       } 
