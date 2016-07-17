@@ -179,3 +179,93 @@ function doStuff (user, opts, cb) {
 
 
 ### 1위. 사용의 용이성
+
+Promise는 단지 당신의 코드를 더 좋게 만들어줄 뿐만 아니라 배우고 이해하기 쉽다. 나는 추가된 기능을 위한 Promise 체인을 수정할 때 얼마나 쉬운지를 사랑한다. 다음 예제에서 많은 Bluebird 라이브러리의 스텁을 사용할 수 있지만 여전히 평범한 구 ES6의 애정하는 스텁들이 있다.
+
+여기 콜백들과 함께 보이는 것들이 있다.
+
+```js
+// Before:
+// Here, we’ll add a parallel call to fs.stat during the read
+
+db.fetchFilePath(fileId, (err, path) => {
+  if (err) {
+    log.error({ err: err }, err.message)
+    return cb(err)
+  }
+  fs.readFile(path, (err, data) => {
+    if (err) {
+      log.error({ err: err }, err.message)
+      return cb(err)
+    }
+    ...
+    console.log(data)
+  }
+}
+```
+```js
+// After:
+// Here, we’ll add a parallel call to fs.stat during the read
+
+db.fetchFilePath(fileId, (err, path) => {
+  if (err) {
+    log.error({ err: err }, err.message)
+    return cb(err)
+  }
+  async
+    .parallel({
+      data: fs.readFile.bind(fs, path),
+      stats: fs.stat.bind(fs, path)
+    }, (err, results) => {
+      if (err) {
+        log.error({ err: err }, err.message)
+        return cb(err)
+      }
+      console.log('stats: ', results.stats, 'data: ', results.data)  
+      return cb(null, results)
+    }
+}
+```
+
+여기 Promise를 사용한 같은 로직이 있다.
+
+```js
+// Before:
+// Here, we’ll add a parallel call to fs.stat during the read
+
+return db.fetchFilePathAsync(fileId)
+  .then((path) => {
+    return fs.readFileAsync(path)
+  })
+  .then(console.log.bind(this))
+  .catch((err) => {
+    log.error({ err: err }, err.message)
+    throw err
+  })
+  ...
+}
+```
+
+```js
+// After:
+
+// Here, we’ll add a parallel call to fs.stat during the read
+
+return db.fetchFilePathAsync(fileId)
+  .then((path) => {
+    return Promise.props({
+      data: fs.readFileAsync(path),
+      stats: fs.statAsync(path)
+    })
+  })
+  .tap((results) => {
+    console.log('stats: ', results.stats, 'data: ', results.data)
+  })
+  .catch((err) => {
+    log.error({ err: err }, err.message)
+    throw err
+  })
+  ...
+}
+...
+```
