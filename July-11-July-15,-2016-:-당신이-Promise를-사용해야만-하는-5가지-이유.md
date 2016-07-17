@@ -281,7 +281,7 @@ return db.fetchFilePathAsync(fileId)
       stats: fs
         .statAsync(path)
         .then((stats) => {
-          log.info({stats: stats}, 'stats)
+          log.info({stats: stats}, 'stats')
           return sendStatsAsync(stats)
         })
     }
