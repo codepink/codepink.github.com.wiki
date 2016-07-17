@@ -1,0 +1,164 @@
+## Weekly Magazine
+* [Javascript Weekly] [Issue 292 — July 15, 2016](http://javascriptweekly.com/issues/292)
+* [HTML5 Weekly] [Issue 248 — July 13, 2016](http://html5weekly.com/issues/248)
+* [Node Weekly] [Issue 146 — July 14, 2016](http://nodeweekly.com/issues/146)
+
+## Weekly Pick!
+## 당신이 Promise를 사용해야만 하는 5가지 이유
+
+> 원문
+http://blog.runnable.com/post/147262856601/5-reasons-why-you-should-be-using-promises?utm_source=javascriptweekly&utm_medium=email
+
+Promise는 놀랍다! 수십년 동안 존재만 해왔던 개념이 마침내 ES6에 자리잡게 되었다! Promise로 전환하기 전까지 우리의 코드는 혼란스러운 콜백 꼼수들과 비동기(async)로 가득했다. Promise로 전환하면서 우리 코드는 읽고, 이해하고, 테스트하기 쉬워졌다. Promise를 사랑할 수 밖에 없는 많은 이유들이 있지만 그 중에 top5를 소개한다.
+
+### 5위. 동기적으로 비동기적인
+
+동기적으로 보이는 비동기 코드들을 작성하기 위해서는 늘 투쟁이다. Promise 또는 라이브러리의 설치 없이 이러한 코드들을 만들기 위해 당신은 보통 다음과 같이 사용해야 했다.
+
+```js
+asyncCall('hello', () => {
+  asyncCall2('hello', () => {
+    asyncCall3('hello', () => {
+      asyncCall4('hello', cb)
+    })
+  })
+})
+```
+
+ES6에서 Promise는 몇 가지 훌륭한 기본 도구들을 갖추고 있다.
+
+`.then`은 표준 직렬 함수이다. 항상 이 함수로 연결되어 있는 어떤 함수의 리턴값을 얻을 수 있다.
+
+`.all`은 표준 병렬 함수이다. 이 함수는 모든 Promise 객체들이 해결되었을 때 호출이 완료되고 결과를 배열로 반환할 것이다. (입력과 동일한 순서대로)
+
+```js
+Promise
+  .all([promises])
+  .then((resultArray) => { 
+    ...
+  })
+```
+
+`.race` 함수는 마치 Promise 객체들이 경주 상태에 있는 것처럼, 첫 번째 Promise 객체가 해결될 때 완료된다. 첫 번째 Promse 객체의 결과값은 체인으로 다음 Promise에게 반환된다.
+
+```js
+Promise
+  .race([promises])
+  .then((fastestPromiseResult) => { 
+    ...
+  })
+```
+
+나의 디지털 회로 수업 교수는 이런 말을 좋아했다. "만약에 당신이 오직 NAND와 NOR 로직 게이트와 함게 사막에 갇혀있게 된다면 당신은 어떤 것도 만들 수 있다!" 그는 확실히 이상했지만, `NAND`와 `NOR` 게이트가 기본적으로 다른 모든 게이트들(`OR`, `AND`, `XOR` 등)을 어떻게 만들 수 있는지에 대해 이야기 했고 강력한 설명이었다.
+
+이러한 함수들(`.then`, `.all`, `.race`)은 굉장히 유사해 보이지는 않지만 동작은 같다. 함수들을 함께 사용할 때 거의 모든 것을 수행할 수 있다.
+
+만약에 당신이 더 어메이징한 것을 원한다면, 우리 모듈을 여러가지로 사용할 수 있는 Promise 라이브러리 [Bluebird](http://bluebirdjs.com/docs/getting-started.html)를 보라. 여기에 멋지고 시간을 절약할 수 있는 함수들이 있다. 내가 좋아하는 일부는  `.some`, `.reduce`, 그리고 `.props` 이다.
+
+
+### 4위. Promise 에러 핸들링은 환상적이다.
+
+나는 Promise 에러를 다루는 방법을 좋아한다. 왜냐하면 언.제.나 다음과 같이 사용하는 것을 싫어하기 때문이다.
+
+```js
+if (err) {
+  return cb(err);
+}
+```
+
+이 코드로 굉장히 많은 버그들이 기인되었고 다른 무서움이다. 이것은 당신의 코드를 Jackson Pollock의 그림처럼 보이게 만들 것이다.
+
+```js
+const fs = require('fs')
+...
+db.fetchFilePath(path, (err, path) => {
+  if (err) {
+    log.error({ err: err }, err.message)
+    return cb(err)
+  }
+  fs.readFile(path, (err, data) => {
+    if (err) {
+      log.error({ err: err }, err.message)
+      return cb(err) // cb 함수가 그 어디에서도 값을 반환하지 않는다고 맹세한다...
+    }
+    doSomethingElseWithFile(path, (err, data) => {
+      if (err) {
+        log.error({ err: err }, err.message)
+        cb(err)
+      }
+      ...
+      console.log(data)
+    }
+  }
+}
+...
+```
+
+어떻게 Promise가 에러를 핸들링하는지 보라. 예제에서는 Bluebird 라이브러리의 `.promisifyAll` 메서드를 사용하지만 ES6에서도 수행할 수 있다.
+
+```js
+const bluebird = require('bluebird') 
+const fs = require('fs')
+
+bluebird.promisifyAll(fs)
+...
+db.fetchFilePathAsync(fileId)
+  .then((path) => {
+    return fs.readFileAsync(path)
+  })
+  .then(console.log.bind(this))
+  .catch((err) => {
+    // All those errors are all here, no fuss
+    log.error({ err: err }, err.message)
+    if (err.level === ‘critical’) {
+      // Rethrow so the caller gets the error, too
+      throw err
+    }
+    // Don’t rethrow the error so we can ignore it
+  })
+  ...
+}
+...
+```
+
+Promise는 당신의 코드를 정리하는데 정말로 도움이 될 것이고, 심지어 스파게티 코드를 멀리하게 도와줄 것이다.
+
+만약에 당신이 에러를 먹어치우고(무시하고) 계속 진행하려 한다면, `.catch` 함수로 리턴하면 된다. 만약에 Promise 소비자에게 에러를 함께 통과시키길 원한다면 이것을 재차 반복하기가 필요하고 당신에게 좋다.
+
+Bluebird 라이브러리는 [Filtered Catch](http://bluebirdjs.com/docs/api/catch.html#filtered-catch)라 불리는 무언가 놀라운 것을 가지고 있다. 이것은 특정 에러를 잡아낼 수 있고 ponos가 잘 돌아갈 수 있게 만드는 열쇠 중 하나이다.
+
+
+### 3위. Promise는 값 저장소로써 사용될 수 있다.
+
+Promise는 "_약속된_ 값"을 말하고, 일단 해결하고 언제나 같은 값을 해결할 것이다. 이것은 많은 반복적인 호출(이벤트가 붙은 모든 `.then` 함수 발생시키는 비슷한 Promise들을 호출)을 모으는데 사용될 수 있다.
+
+```js
+// This is a very simple cache missing important features like invalidate
+
+var comcastDataPromise = downloadDataOver14kBaud()
+
+comcastDataPromise
+  .then(streamDataFaster)
+ 
+comcastDataPromise
+  .then(console.log.bind(this)) // Slow as hell anyway, might as well read it all /nsa
+```
+
+또한 Promise는 다음의 비동기적 코드를 유지하기 위해 붙은 체인들과 함께 앱 주변을 통과할 수 있다.
+
+```js
+function fetchBranches (userPromise) {
+  return userPromise
+    .then((user) => {
+      return user.fetchBranches()
+    })
+    .then(console.log.bind(this))
+  })
+}
+```
+
+이것이 내가 Promise를 사랑하는 이유이다. 특히 front-end에서, 어디에서든지 같은 데이터를 기반으로 한 로직을 가진 여러 컴포넌트들을 가질 수 있다. 이것은 그들이 해결된 후나 이미 가지고 있으면 즉시 처리를 시작하도록 쉽게 만들어준다.
+
+
+### 2위. 함수의 시그니쳐를 더 쉽게 수정한다.
+
