@@ -13,7 +13,7 @@ Promise는 놀랍다! 수십년 동안 존재만 해왔던 개념이 마침내 E
 
 ### 5위. 동기적으로 비동기적인
 
-동기적으로 보이는 비동기 코드들을 작성하기 위해서는 늘 투쟁이다. Promise 또는 라이브러리의 설치 없이 이러한 코드들을 만들기 위해 당신은 보통 다음과 같이 사용해야 했다.
+동기적으로 보이는 비동기 코드를 작성하기 위해서는 늘 투쟁이다. Promise 또는 라이브러리의 설치 없이 동기적인 비동기 코드를 만들기 위해 당신은 보통 다음과 같이 사용해야 했다.
 
 ```js
 asyncCall('hello', () => {
@@ -269,3 +269,79 @@ return db.fetchFilePathAsync(fileId)
 }
 ...
 ```
+
+만약에 `fstat(file status)` 이후 체인에서 발생하기 위한 이벤트가 추가되길 원한다면 Promise로 쉽게 할 수 있다.
+
+```js
+// Here, we’ll add a parallel call to fs.stat during the read
+return db.fetchFilePathAsync(fileId)
+  .then((path) => {
+    return {
+      data: fs.readFileAsync(path),
+      stats: fs
+        .statAsync(path)
+        .then((stats) => {
+          log.info({stats: stats}, 'stats)
+          return sendStatsAsync(stats)
+        })
+    }
+  })
+  .tap((results) => {
+    console.log('stats: ', results.stats, 'data: ', results.data)
+  })
+  .catch((err) => {
+    log.error({ err: err }, err.message)
+    throw err
+  })
+}
+```
+
+여기에 콜백으로 해야할 무엇을 비동기를 사용한 것과 비교해보자.
+
+```js
+db.fetchFilePath(fileId, (err, path) => {
+  if (err) {
+    log.error({ err: err }, err.message)
+    return cb(err)
+  }
+  async
+    .parallel({
+      data: fs.readFile.bind(fs, path),
+      stats: (cb) => {
+        fs.stat(path, (err, stats) => {
+          if (err) {
+            log.error({ err: err }, err.message)
+            return cb(err)
+          }
+          log.info({stats: stats}, 'stats)
+          sendStats(stats, cb)
+        })
+      } 
+    }, (err, results) => {
+      if (err) {
+        log.error({ err: err }, err.message)
+        return cb(err)
+      }
+      console.log('stats: ', results.stats, 'data: ', results.data)  
+      return cb(null, results)
+    })
+}
+```
+
+Promise 에러 핸들링은 사용하기 쉽고 체인에 의해서 자동적으로 다루어질 수 있다. 내장된 `try-catch`를 가지고 있어 당신의 코드는 기본적으로 안전하고 두통을 발생시키지 않는다.
+
+Bluebird는 `Promisify`를 제공하는데, 이것은 기존 Promise에 기반한 노드 콜백을 변환하기 쉽게 만든다. (당신은 언제나 돌아가기 위해`.asCallback(cb)`를 사용한다) Promise는 더 쉽게 기존의 코드베이스 를 변환 할 수 있기 때문에 믿을 수 없을 만큼 강력하다. 양자와 함께하는 가장 큰 이슈 중 하나는 기존 코드를 바꾸는 일이다. 이것은 그 일을 쉽게 만든다.
+
+```js
+const bluebird = require('bluebird') 
+const fs = require('fs')
+
+bluebird.promisifyAll(fs)
+
+...
+return fs.accessAsync(path) // promisified fs.access(path, cb
+```
+
+이게 다이다. 그럼 시작해보자.
+
+Promise는 새로운 컨셉이 아니고 명백하게 JS만의 것도 아니다. 현재 명세에 공식적으로 있고, 이것은 (소망하건데) 골드 표준이 될 것이다! Promiseㄴㄴ 코드를 정리하고 읽고 바꾸기 쉽게 만든다. 함수의 입력을 사용하지 않기 떄문에 플로우를 수정하는 것이 쉽고 리팩토링도 쉬워진다. 작은 상자에서 많은 장점이 있다!
