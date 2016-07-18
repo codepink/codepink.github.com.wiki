@@ -15,7 +15,7 @@ https://www.sitepoint.com/es6-default-parameters/?utm_source=javascriptweekly&ut
 
 ### ES6 매개변수 초기화
 
-자, 빠르게 우리의 지식을 상기시켜 보고 문법을 다시 보자. 매개변수 초기화는 기본 값으로 함수를 초기화하는 것을 허용한다. 초기화 값은 인자가 생략되거나 `undefined` (정의되지 않음) 상태 중 하나일 때 사용된다. 이는 `null`이 유효한 값이라는 것을 의미한다. 매개변수 초기화는 다른 함수에서 어떤 것도 할 수 있다.
+자, 빠르게 우리의 지식을 상기시켜 보고 문법을 다시 보자. 매개변수 초기화는 기본 값으로 함수를 초기화하는 것을 허용한다. 초기화 값은 인자가 생략되거나 `undefined` (정의되지 않음) 상태 중 하나일 때 사용된다. 이는 `null`이 유효한 값이라는 것을 의미한다. 매개변수 초기화 값은 다른 함수로부터 어떤 것도 할 수 있다. (A default parameter can be anything from a number to another function.)
 
 ```js
 // 기본 문법
@@ -39,7 +39,7 @@ foo(6); // [6, 12]
 우리의 예제 함수는 `createElement()`이다. 이 함수는 몇 개의 환경설정 인자를 넘기고 HTML 앨리먼트를 반환한다. API 형태는 다음과 같다.
 
 ```js
-// 2개의 calss와 텍스트를 가진 <p> 앨리먼트를 필요로한다.
+// 2개의 calss와 텍스트를 가진 <p> 앨리먼트를 필요로 한다.
 // <p class="very-special-text super-big">Such unique text</p> 를 반환한다.
 createElement('p', {
   content: 'Such unique text',
