@@ -9,7 +9,7 @@
 > 원문
 https://www.sitepoint.com/es6-default-parameters/?utm_source=javascriptweekly&utm_medium=email
 
-함수를 만드는 것은 API를 작성하는 것을 의미한다. 이것은 당신을 위하거나 다른 팀의 개발자 또는 당신의 프로젝트를 사용하는 다른 개발자를 위한 것일 수 있다. 규모와 복잡도, 당신이 만든 함수의 목적에 따라, 기본 설정과 API 입/출력에 대해 생각해야만 한다.
+함수를 만드는 것은 API를 작성하는 것을 의미한다. 이 일은 당신을 위하거나 다른 팀의 개발자 또는 당신의 프로젝트를 사용하는 다른 개발자를 위한 것일 수 있다. 규모와 복잡도, 당신이 만든 함수의 목적에 따라 기본 설정 값과 API 입/출력에 대해 생각해야만 한다.
 
 당신이 API를 작성할 때 도움을 줄 수 있는 ES6의 편리한 기능 두 가지로 [기본 함수 파라미터](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Functions/Default_parameters)와 [property shorthands](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Operators/Object_initializer#New_notations_in_ECMAScript_2015)가 있다.
 
@@ -83,3 +83,34 @@ function createElement (tag, config) {
 4. 마지막으로 앨리먼트를 리턴하기 전에 생성하고 수정한다.
 
 지금부터 이 함수를 가져와서 깔끔하고, 작성하기 빠르고, 목적에 명확하도록 최적화를 해보자.
+
+```js
+// 모든 것을 기본화 함
+function createElement (tag = 'div', {
+  content = 'Very default',
+  classNames = ['module-text', 'special']
+} = {}) {
+  const element = document.createElement(tag);
+  const text = document.createTextNode(content);
+
+  element.classList.add(...classNames);
+  element.appendChild(text);
+
+  return element;
+}
+```
+
+우리는 함수 로직을 손대지 않았으나 함수 몸체에서 기본 설정값을 다루는 모든 부분을 제거했다. 지금은 [함수 시그니처](https://developer.mozilla.org/en-US/docs/Glossary/Signature/Function)에서 모든 기본 값을 가지고 있다.
+
+다소 혼동될 수 있는 한 부분을 보자.
+
+```js
+// 정확히 여기서 무슨 일이 일어나는가?
+function createElement ({
+  content = 'Very default',
+  classNames = ['module-text', 'special']
+} = {}) {
+  // function body
+}
+```
+
