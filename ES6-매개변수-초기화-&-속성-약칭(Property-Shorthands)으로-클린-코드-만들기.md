@@ -4,7 +4,7 @@
 * [Node Weekly] [Issue 146 — July 14, 2016](http://nodeweekly.com/issues/146)
 
 ## Weekly Pick!
-## ES6 기본 매개변수 & 속성 약칭(Property Shorthands)으로 클린 코드 만들기
+## ES6 매개변수 초기화 & 속성 약칭(Property Shorthands)으로 클린 코드 만들기
 
 > 원문
 https://www.sitepoint.com/es6-default-parameters/?utm_source=javascriptweekly&utm_medium=email
