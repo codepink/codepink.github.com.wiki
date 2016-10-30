@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
 이미 이벤트가 발생한 경우 콜백이 실행되지 않는다는 것에 주목하자.
 항상 콜백이 실행되고 제이쿼리가 `document`의 `readyState` 속성을 체크하는 것을 확인하라.
-만약에 `readyState` 속성 값이 이미 `complete`이라면, 콜백은 즉시 실행된다.
+`readyState` 속성이 이미 `complete` 값을 가진다면 콜백은 즉시 실행된다.
 
 ```js
 var callback = function(){
