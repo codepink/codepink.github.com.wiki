@@ -37,7 +37,7 @@ $(document).ready(function() {
 > 이러한 선택은 비효율적이고 메서드의 동작에 정확하지 않은 가정으로 이어질 수 있는 `.ready()` 메서드의 동작에 아무런 관계가 없기 때문이다.
 
 
-### Ready 이벤트와 Laod 이벤트의 차이점
+### ready와 laod 이벤트의 차이점
 
 `ready` 이벤트는 DOM이 로드되고 엘리먼트 접근이 안전할 때 발생한다. 반대로 `load` 이벤트는 DOM과 모든 어셋들이 로드된 이후에 발생한다.
 
@@ -104,7 +104,7 @@ HTML 도큐먼트의 `<head>` 영역 내 자바스크립트 코드가 실행될 
 </html>
 ```
 
-### 순수 자바스크립트로 ready() 대체
+## 순수 자바스크립트로 ready() 대체
 
 인터넷 익스플로러 9 이상의 모던 브라우저에서는 [`DOMContentLoaded`](https://developer.mozilla.org/en/docs/Web/Events/DOMContentLoaded) 이벤트를 감지할 수 있다.
 
@@ -156,7 +156,7 @@ document.attachEvent("onreadystatechange", function(){
 만약에 이벤트가 이미 발생하고 콜백이 계속 실행될 것을 확인하기 위해, 위에서 설명한 방법처럼 `readyState` 값을 체크해야만 할 것이다.
 
 
-### 결론
+## 결론
 
 `ready` 메서드를 위한 순수 자바스크립트 대안책을 찾는다면, `DOMContentLoaded` 이벤트로 진행할 수 있다.
 인터넷 익스플로러 9 하위 버전 시스템 환경이 요구된다면 `onreadystatechange` 이벤트를 사용할 수 있다.
