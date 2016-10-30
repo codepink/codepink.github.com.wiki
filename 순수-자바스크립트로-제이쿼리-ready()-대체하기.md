@@ -29,7 +29,7 @@ $(document).ready(function() {
 * 또는 특정 엘리먼트 없이 바로 호출 : `$(handler);`
 
 위 사용법들은 기능적으로 모두 동일하다. 특정 핸들러(`handler`)는 호출에 문제가 없는 DOM이 로드되었을 때 실행될 것이다.
-다른 말로, `document` 엘리먼트 대신에 이미지 앨리먼트인 `$("img")`에서 `ready`를 호출하면 특정 엘리먼트가 로드되더라도 콜백이 실행되지 않는다. 대신에 전체 DOM이 완전히 로드되었을 때 호출될 것이다.
+다른 말로, `document` 엘리먼트 대신에 이미지 엘리먼트인 `$("img")`에서 `ready`를 호출하면 특정 엘리먼트가 로드되더라도 콜백이 실행되지 않는다. 대신에 전체 DOM이 완전히 로드되었을 때 호출될 것이다.
 
 제이쿼리 3.0에서는 `$(handler);` 외 다른 `ready` 메서드 구문이 사용되지 않는다. ([디프리케이티드(Deprecated) 되었다](https://jquery.com/upgrade-guide/3.0/#deprecated-document-ready-handlers-other-than-jquery-function))
 
