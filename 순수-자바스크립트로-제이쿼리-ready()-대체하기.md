@@ -104,7 +104,7 @@ HTML 도큐먼트의 `<head>` 영역 내 자바스크립트 코드가 실행될 
 </html>
 ```
 
-## 순수 자바스크립트로 ready() 대체
+### 순수 자바스크립트로 ready() 대체
 
 인터넷 익스플로러 9 이상의 모던 브라우저에서는 [`DOMContentLoaded`](https://developer.mozilla.org/en/docs/Web/Events/DOMContentLoaded) 이벤트를 감지할 수 있다.
 
@@ -136,7 +136,7 @@ if (
 이러한 방법은 [domReady](https://github.com/ded/domready) 라이브러리 이미 구현되어 있다.
 
 
-### 구 버전의 인터넷 익스플로러
+#### 구 버전의 인터넷 익스플로러
 
 8 이하 버전의 인터넷 익스플로러에서는, `document`의 `readyState` 속성 값을 감지하기 위해 `onreadystatechange` 이벤트를 사용할 수 있다.
 
@@ -156,7 +156,7 @@ document.attachEvent("onreadystatechange", function(){
 만약에 이벤트가 이미 발생하고 콜백이 계속 실행될 것을 확인하기 위해, 위에서 설명한 방법처럼 `readyState` 값을 체크해야만 할 것이다.
 
 
-## 결론
+### 결론
 
 `ready` 메서드를 위한 순수 자바스크립트 대안책을 찾는다면, `DOMContentLoaded` 이벤트로 진행할 수 있다.
 인터넷 익스플로러 9 하위 버전 시스템 환경이 요구된다면 `onreadystatechange` 이벤트를 사용할 수 있다.
