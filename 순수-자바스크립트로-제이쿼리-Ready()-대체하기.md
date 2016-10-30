@@ -9,10 +9,10 @@
 > 원문
 https://www.sitepoint.com/jquery-document-ready-plain-javascript/?utm_source=javascriptweekly&utm_medium=email
 
-제이쿼리 `ready` 메서드는 DOM이 완전히 로드되었을 때 코드를 실행하기 위해 구현되었다. 
-Since it executes the given function when all DOM elements are available, you can be sure that trying to access or manipulate elements will work.
+제이쿼리의 `ready` 메서드는 DOM이 완전히 로드되었을 때 코드를 실행하도록 구현되었다.
+모든 DOM 엘리먼트에 접근이 가능해지면 `ready` 메서드는 콜백과 같이 주어진 함수를 실행한 후, 엘리먼트에 접근을 시도하거나 엘리먼트 조작을 할 것이다.
 
-제이쿼리 3.0 이전 버전에서는, 보통 다음과 같이 익명 함수를 사용했다.
+제이쿼리 3.0 이전 버전에서, 익명 함수를 사용한 전형적인 방법은 다음과 같다.
 
 ```js
 $(document).ready(function() {
@@ -24,26 +24,24 @@ $(document).ready(function() {
 
 제이쿼리 3.0 이전 버전에서는, `ready` 메서드를 호출할 수 있는 몇 가지 방법이 있다.
 
-* 도큐먼트 앨리먼트로 호출 : `$(document).ready(handler);`
-* 빈 앨리먼트로 호출 : `$().ready(handler);`
-* 또는 특정 앨리먼트 없이 바로 호출 : `$(handler);`
+* `document` 엘리먼트로 호출 : `$(document).ready(handler);`
+* 빈 엘리먼트로 호출 : `$().ready(handler);`
+* 또는 특정 엘리먼트 없이 바로 호출 : `$(handler);`
 
-위의 사용법들은 기능적으로 모두 동일하다. 특정한 핸들러(`handler`)는 호출에 문제가 없는 DOM이 완전히 로드되었을 때 호출될 것이다.
-다른 말로, 특정 앨리먼트가 로드되었을 때 콜백이 실행된 것을 뜻하지는 않는다.
- 핸들러가 호출될 때 도큐먼트 앨리먼트에 비해 이미지 앨리먼트 `$("img")`
+위 사용법들은 기능적으로 모두 동일하다. 특정 핸들러(`handler`)는 호출에 문제가 없는 DOM이 로드되었을 때 실행될 것이다.
+다른 말로, `document` 엘리먼트 대신에 이미지 앨리먼트인 `$("img")`에서 `ready`를 호출하면 특정 엘리먼트가 로드되더라도 콜백이 실행되지 않는다. 대신에 전체 DOM이 완전히 로드되었을 때 호출될 것이다.
 
-대신, 전체 DOM이 완전히 로드되었을 때 호출될 것이다.
-
-제이쿼리 3.0에서는, `$(handler);` 외 다른 메서드들이 사용되지 않는다.
+제이쿼리 3.0에서는 `$(handler);` 외 다른 `ready` 메서드 구문이 사용되지 않는다. ([참조](https://jquery.com/upgrade-guide/3.0/#deprecated-document-ready-handlers-other-than-jquery-function))
 공식적인 설명에 의하면,
 
 > 이러한 선택은 비효율적이고 메서드의 동작에 정확하지 않은 가정으로 이어질 수 있는 `.ready()` 메서드의 동작에 아무런 관계가 없기 때문이다.
 
+
 ### Ready 이벤트와 Laod 이벤트의 차이점
 
-`ready` 이벤트는 DOM이 완전히 로드되고 앨리먼트에 접근이 안전할 때 실행된다. 반대로 `load` 이벤트는 DOM과 모든 어셋들이 로드된 이후에 실행된다.
+`ready` 이벤트는 DOM이 로드되고 엘리먼트 접근이 안전할 때 발생한다. 반대로 `load` 이벤트는 DOM과 모든 어셋들이 로드된 이후에 발생한다.
 
-`load` 이벤트는 다음과 같이 사용된다.
+`load` 이벤트는 다음과 같이 사용할 수 있다.
 
 ```js
 $(window).on("load", function(){
@@ -51,18 +49,16 @@ $(window).on("load", function(){
 });
 ```
 
-이 예제는 상호작용을 위해 준비된 DOM 뿐만 아니라 완벽하게 로드된 이미지를 기다린다. (이미지 크기에 따라 시간이 걸릴 수 있음)
+이 예제는 상호작용을 위해 준비된 DOM 뿐만 아니라 완벽하게 로드된 이미지를 기다린다. (이미지 크기에 따라 시간이 걸릴 수 있다)
 
-보통의 DOM 조작 동안에는 아마도 `load` 이벤트가 필요하지 않을 것이다.
-하지만 모든 어셋들이 로드되기까지 로딩 스피너를 보여주거나 이미지 사이즈를 계산하려고 한다면 `load` 이벤트의 사용은 적절하다.
+보통의 DOM 조작 방법에서는 아마도 `load` 이벤트를 필요로 하지 않을 것이다.
+하지만 모든 어셋들이 로드되기까지 로딩 스피너(loading spinner)를 보여주거나 이미지 사이즈를 계산하려고 한다면 `load` 이벤트의 사용은 적절하다.
 
-## jQuery.ready()가 필요없다.
 
-모든 DOM 앨리먼트가 조작하기에 안전할 때 `ready` 메서드는 코드 실행만 확인한다. 이것은 무엇을 의미하는가?
-HTML 도큐먼트의 `<head>` 안에 자바스크립트 코드를 실행할 때, 
+### jQuery.ready()가 필요없다.
 
-브라우저가 다음의 모든 앨리먼트들을 로드했을 때
-뒤따르는 앨리먼트 (<body> 앨리먼트와 같은)
+`ready` 메서드는 모든 DOM 엘리먼트가 조작하기에 안전할 때 코드가 실행되었는지를 확인한다. 이것은 무엇을 의미하는가?
+HTML 도큐먼트의 `<head>` 영역 내 자바스크립트 코드가 실행될 때, 브라우저가 `<body>` 이하로 모든 엘리먼트를 로드한 후에 코드를 실행하는지를 확인한다.
 
 ```js
 <!doctype html>
@@ -87,8 +83,7 @@ HTML 도큐먼트의 `<head>` 안에 자바스크립트 코드를 실행할 때,
 </html>
 ```
 
-`<body>` 안에 마지막으로써 자바스크립트가 실행되면, `ready()` 안에 감싸는 것이 필요없다.
-조작하거나 접근을 시도하는 모든 앨리먼트들은 이미 로드되었다.
+`<body>`의 마지막 부분에서 자바스크립트를 실행하면, 조작이나 접근을 시도하는 모든 엘리먼트들은 이미 로드되어 있으므로 실행 스크립트를 `ready()` 메서드로 감쌀 필요가 없다.
 
 ```js
 <!doctype html>
@@ -111,7 +106,7 @@ HTML 도큐먼트의 `<head>` 안에 자바스크립트 코드를 실행할 때,
 
 ### 순수 자바스크립트로 ready() 대체
 
-IE9 이상의 모던 브라우저에서는 [`DOMContentLoaded`](https://developer.mozilla.org/en/docs/Web/Events/DOMContentLoaded) 이벤트를 감지할 수 있다.
+인터넷 익스플로러 9 이상의 모던 브라우저에서는 [`DOMContentLoaded`](https://developer.mozilla.org/en/docs/Web/Events/DOMContentLoaded) 이벤트를 감지할 수 있다.
 
 ```js
 document.addEventListener("DOMContentLoaded", function(){
@@ -119,9 +114,9 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 ```
 
-이벤트가 이미 발생된 경우 콜백이 실행되지 않는다는 것에 주목하자.
-콜백이 언제나 실행되고 제이쿼리가 도큐먼트의 `readyState` 속성을 체크하는 것을 확인하자.
-만약에 이미 `complete` 상태라면, 콜백은 즉시 실행된다.
+이미 이벤트가 발생한 경우 콜백이 실행되지 않는다는 것에 주목하자.
+항상 콜백이 실행되고 제이쿼리가 `document`의 `readyState` 속성을 체크하는 것을 확인하라.
+만약에 `readyState` 속성 값이 이미 `complete`이라면, 콜백은 즉시 실행된다.
 
 ```js
 var callback = function(){
@@ -140,9 +135,10 @@ if (
 
 이러한 방법은 [domReady](https://github.com/ded/domready) 라이브러리 이미 구현되어 있다.
 
+
 ### 구 버전의 인터넷 익스플로러
 
-8 이하의 IE 버전에서는, 도큐먼트의 `readyState`를 감지하기 위해 `onreadystatechange` 이벤트를 사용할 수 있다.
+8 이하 버전의 인터넷 익스플로러에서는, `document`의 `readyState` 속성 값을 감지하기 위해 `onreadystatechange` 이벤트를 사용할 수 있다.
 
 ```js
 document.attachEvent("onreadystatechange", function(){
@@ -155,15 +151,17 @@ document.attachEvent("onreadystatechange", function(){
 });
 ```
 
-제이쿼리가 하는 것처럼 모든 브라우저에서 동작하는 다른 방법으로 `load` 이벤트를 사용할 수 있다.
-모든 어셋이 로드되기를 기다리는 것처럼 이 이벤트 또한 시간 지연이 발생한다.
-이벤트가 이미 발생되고 콜백이 여전히 실행됨을 보장할 때, 위에서 설명한 것처럼 `readyState` 값을 체크해야만 할 것이다.
+제이쿼리처럼 모든 브라우저에서 동작할 수 있는 대체 방안으로 `load` 이벤트를 사용할 수 있다.
+모든 어셋이 로드되기를 기다리는 것처럼 이 이벤트 또한 지연 시간이 발생한다.
+만약에 이벤트가 이미 발생하고 콜백이 계속 실행될 것을 확인하기 위해, 위에서 설명한 방법처럼 `readyState` 값을 체크해야만 할 것이다.
+
 
 ### 결론
 
-`ready` 메서드를 위한 순수 자바스크립트 대안책을 찾는다면, `DOMContentLoaded` 이벤트로 진행할 수 있다. 만약에 IE9 하위 버전 시스템이 요구된다면 `onreadystatechange` 이벤트를 사용할 수 있다.
+`ready` 메서드를 위한 순수 자바스크립트 대안책을 찾는다면, `DOMContentLoaded` 이벤트로 진행할 수 있다.
+인터넷 익스플로러 9 하위 버전 시스템 환경이 요구된다면 `onreadystatechange` 이벤트를 사용할 수 있다.
 
-만약에 프로젝트에서 제이쿼리를 사용한다면 안전하게 내장된 `ready` 함수를 사용하면 된다. 하지만 
-이전에 언급한 것처럼 앨리먼트에서 `ready()` 메서드 사용을 피해야할 것을 기억하자.
+만약에 프로젝트에서 제이쿼리를 사용한다면 안전하게 내장된 `ready` 함수를 사용하면 된다.
+하지만 이전에 언급한 것처럼 엘리먼트에서 `$(document).ready()`와 같이 디프리케이티드 된 `ready()` 메서드 사용 방식은 피할 것을 기억하자.
 
-마지막으로, `</body>` 태그 전에 자바스크립트를 옮기고 DOM 로딩이 끝났음을 결정할 수 있는 이러한 해결 방안들을 필요로 하는 많은 상황들을 잊지 말라.
+마지막으로, 당신이 작성한 자바스크립트 코드를 `</body>` 태그 전으로 옮기고 DOM 로딩이 끝났음을 확인할 수 있는 솔루션 중 하나를 필요로 하는 여러 상황들을 잊지말라.
