@@ -330,7 +330,7 @@ oscillatorNode.stop(context.currentTime + 1);
 
 이렇게하면 메세지가 두 번 이상 `start`를 호출할 수 없을 때 `InvalidStateError`를 던지는 것을 관찰할 수 있다.
 
-`AudioNodes` 만들기가 쉬우므로, 웹 오디오 API 디자인을 통해서 개발자들이 필요할 때 오디오 노드를 다시 만들 수 있다. 이 경우에는 `playSound` 함수를 다시 만들어야 한다.
+`AudioNodes`는 생성하는 비용이 저렴하므로, 웹 오디오 API 디자인을 통해서 개발자들이 필요할 때 오디오 노드를 다시 만들 수 있다. 이 경우에는 `playSound` 함수를 다시 만들어야 한다.
 
 ### 결론
 
