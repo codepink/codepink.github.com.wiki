@@ -1,3 +1,16 @@
+## Weekly Magazine
+* [Javascript Weekly] [Issue 311 — November 24, 2016](http://javascriptweekly.com/issues/310)
+* [FrontEnd Focus] [Issue 266 — November 16, 2016](http://frontendfocus.co/issues/266)
+* [Node Weekly] [Issue 164 — November 17, 2016](http://nodeweekly.com/issues/164)
+
+## Weekly Pick!
+> 원글: https://www.sitepoint.com/web-audio-api-add-sound-to-web-page/#demo
+
+
+## 웹 오디오 API: 당신의 웹 페이지에 친숙한 사운드 추가하기
+
+![](https://dab1nmslvvntp.cloudfront.net/wp-content/uploads/2016/10/1477474388webaudio_B-01.png)
+
 [웹 오디오 API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)를 사용하면 플러그인 없이 자바스크립트만으로 브라우저에서 강력한 오디오 처리 기술을 활용할 수 있다. 실시간으로 파일 기반의 오디오 소스를 처리할 수 있을 뿐만 아니라 다양한 파형을 기반으로 소리를 합성할 수도 있다. 이는 낮은 대역폭의 네트워크를 사용하는 웹 앱에서 유용하다.
 
 이 튜토리얼에서는 좀 더 유용한 메서드들을 사용하여 웹 오디오 API를 소개할 예정이다. MP3 파일을 로드하고 재생하는 방법과 유저 인터페이스에 알림 소리를 추가하는 방법을 설명할 것이다.
