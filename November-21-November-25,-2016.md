@@ -291,31 +291,31 @@ function playSound() {
   const context = new AudioContext();
   
   send.onclick = () => {
-      displayNotification();
-      playSound();
+    displayNotification();
+    playSound();
   };
   
   function displayNotification() {
-      notification.classList.add('notification--active');
+    notification.classList.add('notification--active');
   }
     
-function playSound() {
-  const oscillatorNode = context.createOscillator();
-  const gainNode = context.createGain();
+  function playSound() {
+    const oscillatorNode = context.createOscillator();
+    const gainNode = context.createGain();
 
-  oscillatorNode.type = 'sine';
-  oscillatorNode.frequency.setValueAtTime(150, context.currentTime);
-  oscillatorNode.frequency.exponentialRampToValueAtTime(500, context.currentTime + 0.5);
+    oscillatorNode.type = 'sine';
+    oscillatorNode.frequency.setValueAtTime(150, context.currentTime);
+    oscillatorNode.frequency.exponentialRampToValueAtTime(500, context.currentTime + 0.5);
 
-  gainNode.gain.setValueAtTime(0.3, context.currentTime);
-  gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.5);
+    gainNode.gain.setValueAtTime(0.3, context.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 0.5);
 
-  oscillatorNode.connect(gainNode);
-  gainNode.connect(context.destination);
+    oscillatorNode.connect(gainNode);
+    gainNode.connect(context.destination);
 
-  oscillatorNode.start();
-  oscillatorNode.stop(context.currentTime + 0.5);
-}
+    oscillatorNode.start();
+    oscillatorNode.stop(context.currentTime + 0.5);
+  }
 }());
 ```
 
