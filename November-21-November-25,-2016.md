@@ -29,6 +29,8 @@ API에 대한 사용 사례는 다양하지만 일반적으로 다음과 같은 
 
 [웹 오디오 API](http://caniuse.com/#feat=audio-api)는 크롬, 엣지, 파이어폭스, 오페라 그리고 사파리에서 지원된다.
 
+<img width="639" alt="2016-11-27 11 00 44" src="https://cloud.githubusercontent.com/assets/4476469/20646066/58cc6d9c-b4b6-11e6-9e6f-a8bbec56b280.png">
+
 ### API 사용하기
 
 웹 오디오 API의 진입점은 글로벌 생성자인 [AudioContext](https://developer.mozilla.org/en/docs/Web/API/AudioContext)이다. `AudioContext`가 인스턴스화될 때, [AudioNode](https://developer.mozilla.org/en/docs/Web/API/AudioNode) 인터페이스를 따르는 다양한 노드가 정의된 메서드를 제공한다. 이 메서드는 세 그룹으로 나눌 수 있다.
