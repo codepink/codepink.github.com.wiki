@@ -93,7 +93,7 @@ MP3 파일이 [AudioBufferSourceNode](https://developer.mozilla.org/en-US/docs/W
 출처: [Omegatron/Wikipedia](https://en.wikipedia.org/wiki/Waveform#/media/File:Waveforms.svg)
 
 * `sine` - 휘파람과 유사한 소리
-* `square` - 오래된 비디오 게임 콘솔과 소리를 합성하는데 사용
+* `square` - 오래된 비디오 게임 콘솔에 소리를 합성하는데 사용
 * `triangle` - `sine`, `square` 파형을 합침
 * `sawtooth` - 굵고 윙윙거리는 소리를 생성
 
