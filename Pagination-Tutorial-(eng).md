@@ -76,15 +76,15 @@ Information about each option is as follows:
 
 |Name|Type|Description|
 |---|---|---|
-|`totalItems`|`number`|아이템 전체 개수|
-|`itemsPerPage`|`number`|페이지당 그려질 아이템 개수|
-|`visiblePages`|`number`|화면에 보여질 페이지 개수|
-|`page`|`number`|화면에 보여질 현재 페이지|
-|`centerAlign`|`boolean`|중앙 정렬 상태로 페이지 이동 여부|
-|`wrapperClassName`|`string`|컨테이너 엘리먼트의 스타일 클래스명|
-|`firstItemClassName`|`string`|첫 번째 페이지 버튼의 스타일 클래스명|
-|`lastItemClassName`|`string`|마지막 페이지 버튼의 스타일 클래스명|
-|`template`|`string|function`|페이지 및 이동 버튼에 대한 템플릿|
+|`totalItems`|`number`|Total number of items|
+|`itemsPerPage`|`number`|Number of items to draw per page|
+|`visiblePages`|`number`|Number of pages to display|
+|`page`|`number`|Current page to display|
+|`centerAlign`|`boolean`|Whether the page is moved to centered or not|
+|`wrapperClassName`|`string`|The style class name of the container element|
+|`firstItemClassName`|`string`|The style class name of the first page button|
+|`lastItemClassName`|`string`|The style class name of the last page button|
+|`template`|`string|function`|Template for page and move buttons|
 
 ## How to use template
 
