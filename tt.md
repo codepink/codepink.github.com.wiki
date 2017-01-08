@@ -133,8 +133,7 @@ template: {
 ...
 ```
 
-각 템플릿에서 참조하는 프로퍼티 정보는 다음과 같다.
-(템플릿 함수를 사용할 경우, 함수 파라미터로 넘어오며 참조 가능하다)
+각 템플릿에서 참조하는 프로퍼티 정보는 다음과 같다. 템플릿 함수를 사용할 경우, 함수 파라미터로 프로퍼티 값이 넘어오며 참조 가능하다.
 
 |옵션명|프로퍼티명|값|
 |---|---|---|
@@ -148,20 +147,22 @@ template: {
 
 페이지네이션 컴포넌트에서 사용 가능한 커스텀 이벤트는 2가지이다.
 
-각 커스텀 이벤트에서는 이동 페이지 정보를 반환하며, `beforeMove` 이벤트에서 `false` 값을 반환하면 페이지가 이동되지 않고 `afterMove` 이벤트 또한 발생하지 않는다.
+각 커스텀 이벤트에서는 `eventData` 객체에 이동 페이지 정보가 반환되며, `beforeMove` 이벤트에서 `false` 값을 반환하면 페이지 이동을 취소한다. (`afterMove` 이벤트 또한 발생하지 않는다)
 
 ```js
-pagination.on('beforeMove', function(page) {
-    var result = ajax.call({page: page});
+pagination.on('beforeMove', function(eventData.page) {
+    var ePage = eventData.page;
+    var result = ajax.call({page: ePage});
 
     if(result) {
-        pagination.movePageTo(page);
+        pagination.movePageTo(ePage);
     } else {
         return false;
     }
 });
 
-pagination.on('afterMove', function(page) {
-   console.log(page);
+pagination.on('afterMove', function(eventData.page) {
+    var ePage = eventData.page;
+    console.log(ePage);
 });
 ```
