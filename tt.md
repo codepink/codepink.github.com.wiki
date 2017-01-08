@@ -148,7 +148,7 @@ template: {
 
 페이지네이션 컴포넌트에서 사용 가능한 커스텀 이벤트는 2가지이다.
 
-각 커스텀 이벤트에서는 이동 페이지에 대한 정보를 반환하며, `beforeMove` 이벤트에서 `false` 값을 반환하면 페이지가 이동되지 않고 `afterMove` 이벤트 또한 발생하지 않는다.
+각 커스텀 이벤트에서는 이동 페이지 정보를 반환하며, `beforeMove` 이벤트에서 `false` 값을 반환하면 페이지가 이동되지 않고 `afterMove` 이벤트 또한 발생하지 않는다.
 
 ```js
 pagination.on('beforeMove', function(page) {
