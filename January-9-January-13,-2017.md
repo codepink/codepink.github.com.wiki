@@ -104,7 +104,7 @@ BMP는 대부분의 모든 현대 언어의 문자와 다양한 기호들을 포
 
 ![](https://images.contentful.com/256tjdsmm689/604nNmWn0QccOEsuwuk4K2/3df010b897c4d70cab1caa3bc5f6c9bc/EmojiFamilyBowie.png?w=700)<br>
 <br>
-그리고 당신은 남자(`U+1F468`)를 여자(`U+1F469`)로 변경하면 여자 가수(또는 여성 버전의 David Bowie)가 될 것이라고 추측했을 것이다. 피부색 수정자를 가져와서 흑인 여자 가수를 나타내는 것도 가능하다.
+당신은 남자(`U+1F468`)를 여자(`U+1F469`)로 변경하면 여자 가수(또는 여성 버전의 David Bowie)가 될 것이라고 추측했을 것이다. 피부색 수정자를 가져와서 흑인 여자 가수를 나타내는 것도 가능하다.
 
 ``` js
 // ZWJ sequence: woman singer
