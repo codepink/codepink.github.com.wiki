@@ -157,7 +157,7 @@ UTF-16은 자바스크립트에서 사용되는 문자열 포멧으로, 일반�
 
 자바스크립트로 코드 유닛을 분석하기 위한 두 가지 방법이 있다. 첫 번째로 [`charCodeAt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/charCodeAt)를 사용해 각 서러게이트의 코드 포인트를 반환할 수 있다. 두 번째 방법은 [`codePointAt`](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt)이다. 이 방법은 선행 서러게이트를 찾을 때 조합된 서러게이트 페어의 코드 포인트를 반환하고, 후행 서러게이트로 찾으면 후행 서러게이트의 코드 포인트를 반환한다.
 
-이게 끔찍하다고 생각되는가? 위에서 언급한 2개의 메서드에 링크되어 있는 MDN 아티클을 읽어보기를 추천한다.
+이게 끔찍하다고 생각되는가? 위에서 언급한 2개의 메서드에 링크되어 있는 MDN 아티클을 읽어보길 추천한다.
 
 남자 이모지를 자세히 살펴보고 수학적으로 계산해보자. `charCodeAt`을 사용하면 서러게이트 페어에 포함된 단일 코드 유닛의 코드 포인트를 가져올 수 있다.
 
