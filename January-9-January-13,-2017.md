@@ -91,7 +91,7 @@ BMP는 대부분의 모든 현대 언어의 문자와 다양한 기호들을 포
 > ‍👩‍👩‍👧‍👧
 ```
 
-모든 [정의된 시퀀스](http://unicode.org/emoji/charts/emoji-zwj-sequences.html)를 보면, 변형된 더 많은 것들을 볼 수 있을 것이다. 예를 들어 두 소녀를 가진 아빠와 같은. 불행하게도 글을 쓸 때 이 예제에 대한 지원이 좋지 않아 ZWJ 시퀀스는 단일 코드 포인트로 표시된다. ZWJ 시퀀스는 특별하게 조합된 기호의 의미를 유지하는데 도움이 된다.
+모든 [정의된 시퀀스](http://unicode.org/emoji/charts/emoji-zwj-sequences.html)를 보면, 변형된 더 많은 것들을 볼 수 있을 것이다. 예를 들어 두 소녀를 가진 아빠와 같은. 불행하게도 글을 쓸 때 이 예제에 대한 지원이 좋지 않아 ZWJ 시퀀스는 단일 기호로 표시되지 않는다. ZWJ 시퀀스는 특별하게 조합된 기호의 의미를 유지하는데 도움이 된다.
 
 ``` js
 // ZWJ sequence: family (man, girl, girl)
