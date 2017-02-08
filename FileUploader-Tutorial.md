@@ -106,28 +106,29 @@ Information about each option is as follows:
         type: 'table',
         // default embeded template
         // columList: [
-        //     {
-        //         header: '{{checkbox}}'
-        //         body: '{{checkbox}}',
-        //         width: '32'   
-        //     },
-        //     {
-        //         header: 'File Type',
-        //         body: '{{filetype}}',
-        //         width: 156
-        //     },
-        //     {
-        //         header: 'File Name',
-        //         body: '<span class="tui-filename-area">' +
-        //                   '<span class="tui-file-name">{{filename}}</span>' +
-        //               '</span>',
-        //         width: 362
-        //     },
-        //     {
-        //         header: 'File Size',
-        //         body: '{{filesize}}',
-        //         width: 146
-        //     }
+        //      {
+        //          header: '{{checkbox}}'
+        //          body: '{{checkbox}}',
+        //          width: '32'   
+        //      },
+        //      {
+        //          header: 'File Type',
+        //          body: '{{filetype}}',
+        //          width: 156
+        //      },
+        //      {
+        //          header: 'File Name',
+        //          body: '<span class="tui-filename-area">' +
+        //                    '<span class="tui-file-name">{{filename}}</span>' +
+        //                '</span>',
+        //          width: 362
+        //      },
+        //      {
+        //          header: 'File Size',
+        //          body: '{{filesize}}',
+        //          width: 146
+        //      }
+        // ]
         columList: [
             {
                 header: ''
