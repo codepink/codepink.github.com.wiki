@@ -80,34 +80,43 @@ Information about each option is as follows:
 `listUI` option is used to easily set a list view.
 `item` or `columnList` property can change list item's template.
 
-* Simple list view
+* Simple list view customzing
 ```js
 {
     ...
     listUI: {
         type: 'simple',
-        item: // default embeded template
-            '<span class="tui-filename-area">' +
-                '<span class="tui-file-name">{{filename}}</span>' +
-                '<span class="tui-file-tail"> ({{filesize}})</span>' +
-            '</span>' +
-            '<button type="button" class="tui-btn-delete">remove</button>'
+        // default embeded template
+        // '<span class="tui-filename-area">' +
+        //     '<span class="tui-file-name">{{filename}}</span>' +
+        //     '<span class="tui-file-tail"> ({{filesize}})</span>' +
+        // '</span>' +
+        // '{{removeButton}}'
+        item: '{{removeButton}} {{filename}} | {{filesize}}'
     }
 }
 ```
 
-* Table list view
+* Table list view customizing
+  * Each item of `columList` set table's elements. (`colgroup`, `thead`, `tbody`)
 ```js
 {
     ...
     listUI: {
         type: 'table',
-        columList: [ // default set
+        columList: [
             {
-                header: '{{checkbox}}'
-                body: '{{checkbox}}',
-                width: 
-                
+                header: ''
+                body: '{{removeButton}}',
+                width: '10'   
+            },
+            {
+                header: 'name',
+                body: '{{filename}}'
+            },
+            {
+                header: 'size',
+                body: '<span style="color:red;">{{filesize}}</span>'
             }
         ]
     }
