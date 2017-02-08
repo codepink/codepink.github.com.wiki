@@ -133,7 +133,7 @@ Information about each option is as follows:
             {
                 header: ''
                 body: '{{removeButton}}',
-                width: '10'   
+                width: '50'   
             },
             {
                 header: 'name',
