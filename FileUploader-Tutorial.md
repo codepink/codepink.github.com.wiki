@@ -1,0 +1,118 @@
+## Add dependency files
+
+To use a file-uploader component, you must include CSS and JavaScript files.
+Main bundling files can be downloaded from a `dist` folder in the repository.
+And this component has `jQuery` and `CodeSnippet` dependencies.
+
+
+#### CSS File
+
+```html
+<link rel="stylesheet" href="tui-component-file-uploader.css">
+```
+
+#### JS Files
+
+```html
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="code-snippet.js"></script>
+<script type="text/javascript" src="tui-component-file-uploader.js"></script>
+```
+
+## Creating a file-uploader component
+
+#### Step 1. Add a container element that a file-uploader component will be created.
+
+* Container element must include 2 essential elements and a optional element.
+  * File button : To read files from a local system. This element must set `name` property to request server.
+  * List container element : To append list item's view. This element must have a `tui-js-file-uploader-list` class name.
+  * Submit button (optional) : To send files to server. Add an element when using batch transfer.
+
+```html
+<div id="uploader">
+    <input type="file" name="userfile[]"> <!-- file button -->
+    <div class="tui-js-file-uploader-list"></div> <!-- list conatiner -->
+    <button type="submit">upload<button> <!-- submit button -->
+</div>
+```
+
+#### Step 2. Create instance.
+
+Create an instance by passing the container element and option values as parameters.
+A container element is a `jQuery` element.
+
+* Create with container element and options
+```js
+var options = {
+    url: {
+        send: 'http://localhost:3000/upload',
+        remove: 'http://localhost:3000/remove'
+    }
+    isMultiple: true,
+    isBatchTransfer: true,
+    useFolder: true,
+    listUI: {
+        type: 'simple',
+        ...
+    }
+};
+
+var fileUploader = new tui.component.FileUploader($('uploader'), options);
+```
+
+Information about each option is as follows:
+
+|Name|Type|Description|
+|---|---|---|
+|`url`|`object`|Server request urls|
+|`url.send`|`string`|To send files to server|
+|`[url.remove]`|`string`|To remove files on server (Using when transfer type is normal)|
+|`isMultiple`|`boolean`|Whether selecting multiple file or not|
+|`isBatchTransfer`|`boolean`|Whether using batch transfer or not|
+|`useFolder`|`boolean`|Whether the folder can be selected or not|
+|`listUI`|`object`|To set a list view|
+|`listUI.type`|`string`|List view type (`simple` or `table`)|
+|`[listUI.item]`|`string`|List item's template when using list type is `simple`|
+|`[listUI.columnList]`|`array.<object>`|List item's template when using list type is `table`|
+
+## How to use the `listUI` option
+
+`listUI` option is used to easily set a list view.
+`item` or `columnList` property can change list item's template.
+
+* Simple list view
+```js
+{
+    ...
+    listUI: {
+        type: 'simple',
+        item: // default embeded template
+            '<span class="tui-filename-area">' +
+                '<span class="tui-file-name">{{filename}}</span>' +
+                '<span class="tui-file-tail"> ({{filesize}})</span>' +
+            '</span>' +
+            '<button type="button" class="tui-btn-delete">remove</button>'
+    }
+}
+```
+
+* Table list view
+```js
+{
+    ...
+    listUI: {
+        type: 'table',
+        columList: [ // default set
+            {
+                header: '{{checkbox}}'
+                body: '{{checkbox}}',
+                width: 
+                
+            }
+        ]
+    }
+}
+```
+
+
+For more information, see [sample page] (https://nhnent.github.io/tui.component.pagination/latest/tutorial-example1.html)!
