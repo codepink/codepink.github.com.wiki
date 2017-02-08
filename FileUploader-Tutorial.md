@@ -1,7 +1,7 @@
 ## Add dependency files
 
 To use a file-uploader component, you must include CSS and JavaScript files.
-Main bundling files can be downloaded from a `dist` folder in the repository.
+Main bundling files can download from a `dist` folder in the repository.
 And this component has `jQuery` and `CodeSnippet` dependencies.
 
 
