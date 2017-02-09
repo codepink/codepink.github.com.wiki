@@ -149,6 +149,7 @@ Information about each option is as follows:
 ```
 
 Mustache template like `{{property}}` match file's data and make some contents.
+
 The available property values are:
 
 |Name|Description|
