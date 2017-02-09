@@ -19,7 +19,7 @@ And this component has `jQuery` and `CodeSnippet` dependencies.
 <script type="text/javascript" src="tui-component-file-uploader.js"></script>
 ```
 
-## Creating a file-uploader component
+## Creat a file-uploader component
 
 #### Step 1. Add a container element that a file-uploader component will be created.
 
@@ -75,7 +75,7 @@ Information about each option is as follows:
 |`[listUI.item]`|`string`|List item's template when using list type is `simple`|
 |`[listUI.columnList]`|`array.<object>`|List item's template when using list type is `table`|
 
-## How to use the `listUI` option
+### How to use the `listUI` option
 
 `listUI` option is used to easily set a list view.
 `item` or `columnList` property can change list item's template.
