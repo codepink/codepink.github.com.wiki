@@ -49,8 +49,8 @@ var options = {
         remove: 'http://localhost:3000/remove'
     }
     isMultiple: true,
-    isBatchTransfer: true,
-    useFolder: true,
+    isBatchTransfer: false,
+    useFolder: false,
     listUI: {
         type: 'simple',
         ...
@@ -148,5 +148,15 @@ Information about each option is as follows:
 }
 ```
 
+Mustache template like `{{property}}` match file's data and make some contents.
+The available property values are:
 
-For more information, see [sample page] (https://nhnent.github.io/tui.component.pagination/latest/tutorial-example1.html)!
+|Name|Description|
+|`filename`|File name|
+|`filesize`|File size with unit|
+|`filetype`|File extension|
+|`checkbox`|Checkbox element|
+|`removeButton`|Remove button element|
+
+
+For more information, see [sample page] (https://nhnent.github.io/tui.component.pagination/latest/tutorial-example1.html).
