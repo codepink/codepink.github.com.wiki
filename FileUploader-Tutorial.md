@@ -187,4 +187,4 @@ If you want to apply styles to more elements such as delete or submit button, se
 </div>
 ```
 
-For more information, see [sample page] (https://nhnent.github.io/tui.component.pagination/latest/tutorial-example1.html).
+For more information, see [example pages] (https://nhnent.github.io/tui.component.pagination/latest/tutorial-example1.html).
