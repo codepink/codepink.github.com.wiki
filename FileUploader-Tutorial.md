@@ -160,9 +160,9 @@ The available property values are:
 |`checkbox`|Checkbox element|
 |`removeButton`|Remove button element|
 
-### Step 3. Apply CSS
+### Step 3. Apply a default CSS.
 
-To apply the default CSS normally, you need to add markup and class names as follows.
+To apply a default CSS normally, you need to add markup and class names as follows.
 If you want to apply styles to more elements such as delete or submit button, see the example pages.
 
 * Simple list view
