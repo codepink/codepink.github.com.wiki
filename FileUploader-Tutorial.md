@@ -21,12 +21,12 @@ And this component has `jQuery` and `CodeSnippet` dependencies.
 
 ## Creat a file-uploader component
 
-#### Step 1. Add a container element that a file-uploader component will be created.
+### Step 1. Add a container element that a file-uploader component will be created.
 
 * Container element must include 2 essential elements and a optional element.
-  * File button : To read files from a local system. This element must set `name` property to request server.
-  * List container element : To append list item's view. This element must have a `tui-js-file-uploader-list` class name.
-  * Submit button (optional) : To send files to server. Add an element when using batch transfer.
+  * File button : Read files from a local system. This element must set `name` property to request server.
+  * List container element : Append list item's view. This element must have a `tui-js-file-uploader-list` class name.
+  * Submit button (optional) : Send files to server. When using batch transfer, add this element.
 
 ```html
 <div id="uploader">
@@ -36,7 +36,7 @@ And this component has `jQuery` and `CodeSnippet` dependencies.
 </div>
 ```
 
-#### Step 2. Create instance.
+### Step 2. Create instance.
 
 Create an instance by passing the container element and option values as parameters.
 A container element is a `jQuery` element.
@@ -75,7 +75,7 @@ Information about each option is as follows:
 |`[listUI.item]`|`string`|List item's template when using list type is `simple`|
 |`[listUI.columnList]`|`array.<object>`|List item's template when using list type is `table`|
 
-### How to use the `listUI` option
+#### How to use the `listUI` option
 
 `listUI` option is used to easily set a list view.
 `item` or `columnList` property can change list item's template.
@@ -160,5 +160,31 @@ The available property values are:
 |`checkbox`|Checkbox element|
 |`removeButton`|Remove button element|
 
+### Step 3. Apply CSS
+
+디폴트 css를 정상적으로 적용하려면 다음과 같이 마크업과 css 클래스를 추가해야 한다.
+삭제, 서브밋 버튼 등 더 많은 요소들에 스타일을 적용하고 싶다면 샘플을 참고하라.
+
+* Simple list view
+```html
+<div id="uploader" class="tui-file-uploader">
+    <label class="tui-btn tui-btn-upload">
+        <span class="tui-btn-txt">Add files</span>
+        <input type="file" name="userfile[]" class="tui-input-file">
+    </label>
+    <div class="tui-js-file-uploader-list"></div>
+</div>
+```
+
+* Table list view
+```html
+<div id="uploader" class="tui-file-uploader">
+    <label class="tui-btn tui-btn-upload">
+        <span class="tui-btn-txt">Add files</span>
+        <input type="file" name="userfile[]" class="tui-input-file">
+    </label>
+    <div class="tui-js-file-uploader-list tui-file-uploader-area tui-has-scroll"></div>
+</div>
+```
 
 For more information, see [sample page] (https://nhnent.github.io/tui.component.pagination/latest/tutorial-example1.html).
