@@ -105,7 +105,7 @@ Information about each option is as follows:
     listUI: {
         type: 'table',
         // default embeded template
-        // columList: [
+        // columnList: [
         //      {
         //          header: '{{checkbox}}'
         //          body: '{{checkbox}}',
@@ -129,7 +129,7 @@ Information about each option is as follows:
         //          width: 146
         //      }
         // ]
-        columList: [
+        columnList: [
             {
                 header: ''
                 body: '{{removeButton}}',
