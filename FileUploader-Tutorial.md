@@ -163,7 +163,7 @@ The available property values are:
 ### Step 3. Apply a default CSS.
 
 To apply a default CSS normally, you need to add markup and class names as follows.
-If you want to apply styles to more elements such as delete or submit button, see the example pages.
+If you want to apply styles to more elements such as delete or submit button, see example pages.
 
 * Simple list view
 ```html
