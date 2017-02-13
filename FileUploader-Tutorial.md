@@ -162,8 +162,8 @@ The available property values are:
 
 ### Step 3. Apply CSS
 
-디폴트 css를 정상적으로 적용하려면 다음과 같이 마크업과 css 클래스를 추가해야 한다.
-삭제, 서브밋 버튼 등 더 많은 요소들에 스타일을 적용하고 싶다면 샘플을 참고하라.
+To apply the default CSS normally, you need to add markup and class names as follows.
+If you want to apply styles to more elements such as delete or submit button, see the example pages.
 
 * Simple list view
 ```html
