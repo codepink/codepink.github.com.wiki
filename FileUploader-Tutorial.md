@@ -181,9 +181,9 @@ If you want to apply styles to more elements such as delete or submit button, se
 <div id="uploader" class="tui-file-uploader">
     <label class="tui-btn tui-btn-upload">
         <span class="tui-btn-txt">Add files</span>
-        <input type="file" name="userfile[]" class="tui-input-file">
+        <input type="file" name="userfile[]" class="tui-input-file"> <!-- file button -->
     </label>
-    <div class="tui-js-file-uploader-list tui-file-uploader-area tui-has-scroll"></div>
+    <div class="tui-js-file-uploader-list tui-file-uploader-area tui-has-scroll"></div> <!-- list container -->
 </div>
 ```
 
