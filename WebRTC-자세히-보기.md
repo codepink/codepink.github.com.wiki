@@ -23,7 +23,7 @@
 추가로, WebKit은 WebRTC 상태를 [SDP](https://en.wikipedia.org/wiki/Session_Description_Protocol) 제안과 답변, ICE 후보, WebRTC 통계 및 수신 및 발신 비디오 프레임 카운터가 포함된 시스템 로그에 기록한다.
 
 
-### 미디어 캡처에 대한 보안 출처 정책(Security Origin Policy)
+### 미디어 캡처에 대한 보안 출처 정책
 
 캡처 장치에 접근하려는 웹사이트는 다음 두 가지 제약 조건을 충족해야 한다.
 
