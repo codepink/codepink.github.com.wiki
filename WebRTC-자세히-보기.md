@@ -15,6 +15,7 @@
 ### 개발자 메뉴
 
 [Safari 기술 미리보기 34](https://webkit.org/blog/7760/release-notes-for-safari-technology-preview-34/)에서는 WebRTC 웹사이트를 쉽게 테스트할 수 있거나 **Develop > WebRTC** 서브메뉴를 통해 지속적인 통합 시스템에서 사파리를 통합할 수 있는 다양한 플래그들을 제공한다.
+
 ![](https://webkit.org/wp-content/uploads/webrtc-menu.png)
 
 각각의 플래그들을 살펴보고 개발에서 어떻게 도움이 될 수 있는지 아래서 설명할 것이다.
@@ -50,11 +51,11 @@ ICE 후보(ICE candidates)들은 두 지점 사이에 가능한 네트워크 경
 이를 위해 WebKit은 각 지점의 ICE 후보들이 공유될 수 있도록 웹사이트에 ICE 후보들을 노출해야 한다.
 ICE 후보는 IP 주소를 노출하며, 특히 호스트 IP 주소를 추적 대상으로 사용할 수 있다.
 
-그러나 다양한 네트워크 토폴로지에서 호스트 ICE 후보는 연결을 생성하는데 필요하지 않다.
-Server Reflexive 및 TURN ICE 후보는 비디오 또는 임의 데이터를 교환하기 위해 사용될지 여부에 상관 없이 연결을 보장하기 위해 만든다.
-캡처 장치에 대한 접근 없이, WebKit은 웹사이트에 의해 이미 수집된 IP들을 노출하는 Server Reflexive 및 TURN ICE 후보만 노출한다.
-접근이 부여되었을 때, WebKit은 연결 성공 확률을 높이고 효과적인 호스트 ICE 후보를 노출할 것이다.
-사용자는 그 또는 그녀의 캡처 스트림에 접속을 부여하는 것에 의해서 웹사이트에 대한 고수준의 신뢰도를 표현하는 것을 믿을 수 있게 된 후에 이러한 예외를 만든다.
+그러나 많은 네트워크 토폴로지에서 호스트 ICE 후보는 연결을 할 필요가 없다.
+Server Reflexive 및 TURN ICE 후보는 일반적으로 비디오나 임의의 데이터를 교환하는 것과 관계없이 연결을 보장하기에 충분하다.
+캡처 장치에 대한 접근이 없으면, WebKit은 이미 웹사이트에서 수집된 IP들을 노출하는 Server Reflexive 및 TURN ICE 후보를 노출한다.
+접근이 허용되면 WebKit은 호스트 ICE 후보를 노출시켜 연결 성공 및 효율성을 극대화 한다.
+사용자가 캡처 스트림에 대해 접근 권한을 부여하여 웹사이트에 대한 고수준의 신뢰도를 나타낸다고 생각하기 때문에 예외를 적용한다.
 
-몇몇 테스트 페이지는 호스트 ICE 후보의 가능성을 취할 수 있다.
-이것을 테스트하기 위해 **Develop > WebRTC** 메뉴에서 "Disable ICE Candidate Restrictions"를 선택하고 페이지를 리로드한다.
+일부 테스트 페이지는 호스트 ICE 후보의 사용 가능성을 가정할 수 있다.
+이것을 테스트하려면 **Develop > WebRTC** 메뉴에서 "Disable ICE Candidate Restrictions"를 선택하고 페이지를 다시 로드한다.
