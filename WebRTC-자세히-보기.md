@@ -1,7 +1,7 @@
 ## Weekly Magazine
-* [Javascript Weekly] [Issue — May 26, 2017](http://javascriptweekly.com/issues/)
-* [FrontEnd Focus] [Issue — May 24, 2017](http://frontendfocus.co/issues/)
-* [Node Weekly] [Issue — May 25, 2017](http://nodeweekly.com/issues/)
+* [Javascript Weekly] [Issue 342 — July 7, 2017](http://javascriptweekly.com/issues/342)
+* [FrontEnd Focus] [Issue 297 — July 5, 2017](http://frontendfocus.co/issues/297)
+* [Node Weekly] [Issue 195 — July 6, 2017](http://nodeweekly.com/issues/195)
 
 ## Weekly Pick!
 > 원문 : https://webkit.org/blog/7763/a-closer-look-into-webrtc/?utm_source=frontendfocus&utm_medium=email
@@ -11,6 +11,12 @@
 우리는 지난번 [WebKit 블로그 포스트](https://webkit.org/blog/7726/announcing-webrtc-and-media-capture/)에서 High Sierra
 와 iOS 11의 Safari 11에서 WebKit 지원에 대해서 언급했었다.
 오늘은 구현에 대한 세부 내용을 살펴보고, 당신의 웹사이트에서 WebRTC를 가져올 수 있는 몇 가지 팁을 알려주려고 한다.
+
+WebRTC와 미디어 캡처를 사용하는 웹사이트는 굉장히 개인적인 정보를 얻고 제공할 수 있다.
+사용자들은 웹사이트에 대한 신뢰를 명시적으로 부여해야하며, 그들의 사진과 음성이 적절하게 사용된다고 가정한다.
+WebKit은 기술을 사용하고 사용자의 개인 정보를 보호하기 위해 웹사이트가 특정 조건을 충족하도록 요구한다.
+또한 Safari는 캡처 장치를 사용할 때 사용자에게 보여주고, 캡처 장치에 대한 웹사이트의 접근을 제어할 수 있는 방법을 제공한다.
+앱에서 WebKit을 사용하는 개발자들을 위해, `RTCPeerConnection` 및 `RTCDataChannel`은 어느 웹 뷰에서든 사용이 가능하지만 현재 카메라와 마이크에 대한 접근은 Safari로 제한된다.
 
 ### 개발자 메뉴
 
@@ -59,3 +65,26 @@ Server Reflexive 및 TURN ICE 후보는 일반적으로 비디오나 임의의 �
 
 일부 테스트 페이지는 호스트 ICE 후보의 사용 가능성을 가정할 수 있다.
 이것을 테스트하려면 **Develop > WebRTC** 메뉴에서 "Disable ICE Candidate Restrictions"를 선택하고 페이지를 다시 로드한다.
+
+### WebRTC 레거시와 미디어 스트림 API
+
+### 캡처 스트림에 대한 접근
+
+### 지문
+
+### 미디어 캡처와 자동 재생 비디오
+
+이전의 포스트들([iOS의 새로운 <video> 정책](https://webkit.org/blog/6784/new-video-policies-for-ios/), [macOS의 자동 재생 정책 변경](https://webkit.org/blog/7734/auto-play-policy-changes-for-macos/))에서 macOS와 iOS에서 비디오 자동 재생 정책 변경에 대해서 논의했었다.
+WebRTC 애플리케이션을 수용하기 위해 두 플랫폼에서 정책을 조정했다.
+현재 자동 재생 규칙의 이점을 유지하면서, 이러한 시나리오를 해결하기 위해 다음과 같이 변경되었다.
+
+* 웹 페이지가 이미 캡처 중이면 `MediaStream`에서 지원하는 미디어가 자동 재생된다.
+* 웹 페이지에서 이미 오디오를 재생하고 있으면 `MediaStream`에서 지원하는 미디어가 자동 재생된다. 오디오 재생을 시작하려면 사용자 제스처가 필요하다.
+
+### 성능
+
+### 피드백
+
+이것으로 WebRTC와 미디어 캡체에 대한 깊은 탐구를 마친다.
+당신의 피드백을 듣기 위한 문은 언제든지 열려있다.
+[File a bug](https://bugs.webkit.org/), 이메일 web-evangelist@apple.com 또는 트위터 [@webkit](https://twitter.com/webkit)로 보내달라.
