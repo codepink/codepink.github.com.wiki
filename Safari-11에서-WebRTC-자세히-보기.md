@@ -158,13 +158,20 @@ videoSender.track.applyConstraints({width: 1280, height: 720});
 videoSender.track.enabled = false;
 ```
 
+잠깐, 이 [예제](https://webkit.org/blog-files/webrtc/pc-with-effects/index.html) 처럼 현재 비디오 트랙에 멋진 필터 효과를 적용한다고 가정해보자.
+SDP 재협상을 필요로하지 않는 몇 가지 함수 호출만 있으면 된다.
 
+```js
+videoSender.track.enabled = true;
+renderWithEffects(video, canvas);
+videoSender.replaceTrack(canvas.captureStream().getVideoTracks()[0]);
+```
 
 ### 캡처 스트림에 대한 접근
 
 ### 지문
 
-### 미디어 캡처와 비디오 자동
+### 미디어 캡처와 비디오 자동 재생
 
 이전의 포스트들([iOS의 새로운 <video> 정책](https://webkit.org/blog/6784/new-video-policies-for-ios/), [macOS의 자동 재생 정책 변경](https://webkit.org/blog/7734/auto-play-policy-changes-for-macos/))에서 macOS와 iOS에서 비디오 자동 재생 정책 변경에 대해서 논의했었다.
 WebRTC 애플리케이션을 수용하기 위해 두 플랫폼에서 정책을 조정했다.
