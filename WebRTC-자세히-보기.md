@@ -72,7 +72,7 @@ Server Reflexive 및 TURN ICE 후보는 일반적으로 비디오나 임의의 �
 
 ### 지문
 
-### 미디어 캡처와 자동 재생 비디오
+### 미디어 캡처와 비디오 자동
 
 이전의 포스트들([iOS의 새로운 <video> 정책](https://webkit.org/blog/6784/new-video-policies-for-ios/), [macOS의 자동 재생 정책 변경](https://webkit.org/blog/7734/auto-play-policy-changes-for-macos/))에서 macOS와 iOS에서 비디오 자동 재생 정책 변경에 대해서 논의했었다.
 WebRTC 애플리케이션을 수용하기 위해 두 플랫폼에서 정책을 조정했다.
@@ -82,6 +82,12 @@ WebRTC 애플리케이션을 수용하기 위해 두 플랫폼에서 정책을 �
 * 웹 페이지에서 이미 오디오를 재생하고 있으면 `MediaStream`에서 지원하는 미디어가 자동 재생된다. 오디오 재생을 시작하려면 사용자 제스처가 필요하다.
 
 ### 성능
+
+WebRTC는 수많은 애플리케이션을 가질 수 있는 매우 강력한 기능이다.
+WebRTC 애플리케이션을 디자인 할 때 처음부터 효율성을 염두해두어야 한다.
+CPU, 메모리 및 네트워크는 사용자 환경에 심각하게 영향을 미칠 수 있는 한계가 있다.
+이러한 문제는 웹 엔진과 웹 애플리케이션에서 모두 해결해야 한다.
+웹 애플리케이션 측면에서 올바른 비디오 해상도 및 프레임 비율 선택, 올바른 비디오 코덱 프로필 선택, [CVO](https://tools.ietf.org/html/rfc7742#section-4) 사용, 소스에서 트랙 음소거, [WebRTC 통계](https://www.w3.org/TR/webrtc/#dom-rtcrtpsender-getstats())의 클라이언트 측 모니터링 수행 등 다양한 메커니즘이 이미 제공되고 있다.
 
 ### 피드백
 
