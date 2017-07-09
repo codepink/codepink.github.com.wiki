@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 원문 : https://webkit.org/blog/7763/a-closer-look-into-webrtc/?utm_source=frontendfocus&utm_medium=email
 
-## WebRTC 자세히 보기
+## Safari 11에서 WebRTC 자세히 보기
 
 우리는 지난번 [WebKit 블로그 포스트](https://webkit.org/blog/7726/announcing-webrtc-and-media-capture/)에서 High Sierra
 와 iOS 11의 Safari 11에서 WebKit 지원에 대해서 언급했었다.
@@ -67,6 +67,98 @@ Server Reflexive 및 TURN ICE 후보는 일반적으로 비디오나 임의의 �
 이것을 테스트하려면 **Develop > WebRTC** 메뉴에서 "Disable ICE Candidate Restrictions"를 선택하고 페이지를 다시 로드한다.
 
 ### WebRTC 레거시와 미디어 스트림 API
+
+WebRTC 표준화 프로세스를 통해, `RTCPeerConnection` API는 다양한 방법으로 서서히 개선되었다.
+API는 초기 콜백 기반에서 완전히 프라미스 기반으로 변경되었다.
+처음에 `MediaStream`에 초점을 맞춘 API는 `MediaStreamTrack`으로 이동했다.
+[WebKit 팀의 WebRTC](http://www.webrtcinwebkit.org/blog/2016/11/9/openwebrtc-in-webkit-upstream-complete)의 업스트림 노력 덕분에, `RTCPeerConnection` API는 두 가지 중요한 변화와 함께 정리되었다.
+
+Safari 기술 미리보기 34에서 레거시 WebRTC API들이 기본적으로 사용이 중지되었다.
+그리고 이 API들 없이 macOS High Sierra 및 iOS 11에 Safari 11을 출시할 계획이다.
+기존 API를 계속 사용하면 WebRTC에서 더 빠르게 이동할 수 있는 능력이 제한된다.
+Safari에 대한 지원을 원하는 웹 사이트에서 다른 조정을 해야할 수도 있으므로, 레거시 API들에서 벗어나는 것이 좋다.
+기존 웹사이트는 여전히 레거시 API들에 의존할 수 있고, 이것은 **Develop > WebRTC** 메뉴에서 "Enable Legacy WebRTC API"를 선택하면 된다.
+
+더 정확하게 다음 API들은 기존 API 스위치를 켠 상태에서만 사용할 수 있으며, 업데이트 방법에 대한 제안들이 포함되어 있다.
+```
+partial interface Navigator {
+    // Switch to navigator.mediaDevices.getUserMedia
+    void getUserMedia(MediaStreamConstraints constraints, NavigatorUserMediaSuccessCallback successCallback, NavigatorUserMediaErrorCallback errorCallback);
+};
+
+partial interface RTCPeerConnection {
+    // Switch to getSenders, and look at RTCRtpSender.track
+    sequence<MediaStream> getLocalStreams();
+    // Switch to getReceivers, and look at RTCRtpReceiver.track
+    sequence<MediaStream> getRemoteStreams();
+
+    // Switch to getSenders/getReceivers
+    MediaStream getStreamById(DOMString streamId);
+    // Switch to addTrack
+    void addStream(MediaStream stream);
+    // Switch to removeTrack
+    void removeStream(MediaStream stream);
+
+    // Listen to ontrack event
+    attribute EventHandler onaddstream;
+
+    // Update to promise-only version of createOffer
+    Promise<void> createOffer(RTCSessionDescriptionCallback successCallback, RTCPeerConnectionErrorCallback failureCallback, optional RTCOfferOptions options);
+    // Update to promise-only version of setLocalDescription
+    Promise<void> setLocalDescription(RTCSessionDescriptionInit description, VoidFunction successCallback, RTCPeerConnectionErrorCallback failureCallback);
+    // Update to promise-only version of createAnswer
+    Promise<void> createAnswer(RTCSessionDescriptionCallback successCallback, RTCPeerConnectionErrorCallback failureCallback);
+    // Update to promise-only version of setRemoteDescription
+    Promise<void> setRemoteDescription(RTCSessionDescriptionInit description, VoidFunction successCallback, RTCPeerConnectionErrorCallback failureCallback);
+    // Update to promise-only version of addIceCandidate
+    Promise<void> addIceCandidate((RTCIceCandidateInit or RTCIceCandidate) candidate, VoidFunction successCallback, RTCPeerConnectionErrorCallback failureCallback);
+};
+```
+
+많은 사이트는 오픈 소스 [adapter.js](https://github.com/webrtc/adapter) 프로젝트를 통해 폴리필 API를 지원한다.
+최신 버전으로 업데이트하는 것은 API 차이를 설명하는 한 가지 방법이지만, 명세에 리스트된 API로 직접 변경하는 것을 추천한다.
+
+최신 API를 사용하는 방법에 대한 몇 가지 예가 있다.
+전형적인 수신 전용 / 웨비나형(receive-only/webinar-like) WebRTC 호출은 다음과 같이 처리할 수 있다.
+
+```js
+var pc = new RTCPeerConnection();
+pc.addTransceiver('audio');
+pc.addTransceiver('video');
+var offer = await pc.createOffer();
+await pc.setLocalDescription(offer);
+// send offer to the other party
+...
+```
+
+그리고 전형적인 오디오-비디오 WebRTC 호출은 일허게 처리할 수 있다.
+
+```js
+var stream = await navigator.mediaDevices.getUserMedia({audio: true, video: true});
+var pc = new RTCPeerConnection();
+var audioSender = pc.addTrack(stream.getAudioTracks()[0], stream);
+var videoSender = pc.addTrack(stream.getVideoTracks()[0], stream);
+var offer = await pc.createOffer();
+await pc.setLocalDescription(offer);
+// send offer to the other party
+...
+```
+
+`MediaStreamTrack` 기반 API는 레벨에 맞게 다루어지는 것이 의미있다.
+캡처 비디오 트랙의 640×480 기본 해상도가 충분하지 않다고 가정해 보겠다.
+이전 예제를 사용하면서 다음과 같이 동적으로 변경할 수 있다.
+
+```js
+videoSender.track.applyConstraints({width: 1280, height: 720});
+```
+
+또는 비디오는 끄고 오디오만 재생할 수도 있다.
+
+```js
+videoSender.track.enabled = false;
+```
+
+
 
 ### 캡처 스트림에 대한 접근
 
