@@ -159,7 +159,7 @@ videoSender.track.enabled = false;
 ```
 
 잠깐, 이 [예제](https://webkit.org/blog-files/webrtc/pc-with-effects/index.html) 처럼 현재 비디오 트랙에 멋진 필터 효과를 적용한다고 가정해보자.
-SDP 재협상을 필요로하지 않는 몇 가지 함수 호출만 있으면 된다.
+SDP 재협상을 필요로하지 않는 몇 가지 함수만 호출하면 된다.
 
 ```js
 videoSender.track.enabled = true;
