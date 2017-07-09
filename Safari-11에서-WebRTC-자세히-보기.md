@@ -194,6 +194,12 @@ Safari를 사용하면 사용자가 캡처 장치에 대한 웹사이트 접근�
 
 ### 지문
 
+`navigator.mediaDevices.enumerateDevices`는 사용 가능한 캡처 장치 목록을 노출하며, 허용하지 않는 장치들에 대한 접근이 있을 때도 웹사이트에서 쿼리할 수 있다.
+사용자 정의 카메라와 마이크를 설정한 사용자들을 위해, 사용자의 지문 표면에 추가할 수 있다.
+접근이 요청되지 않았거나 명시적으로 거부되었을 때, WebKit은 사용 가능한 실제 장치 집합과 일치하지 않는 장치의 기본 목록을 반환하여 추가적인 정보를 노출하는 것을 피한다.
+또한 장치에는 [명세](https://w3c.github.io/mediacapture-main/#access-control-model)에 따라 `label`이 누락되어 있다.
+접근에 대한 권한이 부여되면, 전체 장치 목록과 `label`을 사용할 수 있다.
+
 ### 미디어 캡처와 비디오 자동 재생
 
 이전의 포스트들([iOS의 새로운 <video> 정책](https://webkit.org/blog/6784/new-video-policies-for-ios/), [macOS의 자동 재생 정책 변경](https://webkit.org/blog/7734/auto-play-policy-changes-for-macos/))에서 macOS와 iOS에서 비디오 자동 재생 정책 변경에 대해서 논의했었다.
