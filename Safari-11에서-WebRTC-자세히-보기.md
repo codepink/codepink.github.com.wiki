@@ -55,10 +55,10 @@ WebKit은 기술을 사용하고 사용자의 개인 정보를 보호하기 위�
 
 [ICE](https://en.wikipedia.org/wiki/Interactive_Connectivity_Establishment) 후보(ICE candidates)들은 두 지점 사이에 가능한 네트워크 경로를 식별하기 위해 WebRTC 연결 초기 단계에서 교환된다.
 이를 위해 WebKit은 각 지점의 ICE 후보들이 공유될 수 있도록 웹사이트에 ICE 후보들을 노출해야 한다.
-ICE 후보는 IP 주소를 노출하며, 특히 호스트 IP 주소를 추적 대상으로 사용할 수 있다.
+ICE 후보들은 IP 주소를 노출하며, 특히 호스트 IP 주소를 추적 대상으로 사용할 수 있다.
 
 그러나 많은 네트워크 토폴로지에서 호스트 ICE 후보들은 연결될 필요가 없다.
-Server Reflexive 및 TURN ICE 후보는 일반적으로 비디오나 임의의 데이터를 교환할지 여부에 관계없이 연결을 보장하기에 충분하다.
+Server Reflexive 및 TURN ICE 후보들은 일반적으로 비디오나 임의의 데이터를 교환할지 여부에 관계없이 연결을 보장하기에 충분하다.
 캡처 장치에 대한 접근이 없으면, WebKit은 이미 웹사이트에서 수집된 IP들을 노출하는 Server Reflexive 및 TURN ICE 후보들을 노출한다.
 접근이 허용되면 WebKit은 호스트 ICE 후보들을 노출시켜 연결 성공 기회를 극대화한다.
 사용자가 캡처 스트림에 대해 접근 권한을 부여해 웹사이트에 대한 높은 수준의 신뢰도를 나타낸다고 생각하기 때문에 우리는 이러한 예외를 만든다.
