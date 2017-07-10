@@ -53,7 +53,7 @@ WebKit은 기술을 사용하고 사용자의 개인 정보를 보호하기 위�
 
 ### ICE 후보 제한 사항
 
-ICE 후보(ICE candidates)들은 두 지점 사이에 가능한 네트워크 경로를 식별하기 위해 WebRTC 연결 초기 단계에서 교환된다.
+[ICE](https://en.wikipedia.org/wiki/Interactive_Connectivity_Establishment) 후보(ICE candidates)들은 두 지점 사이에 가능한 네트워크 경로를 식별하기 위해 WebRTC 연결 초기 단계에서 교환된다.
 이를 위해 WebKit은 각 지점의 ICE 후보들이 공유될 수 있도록 웹사이트에 ICE 후보들을 노출해야 한다.
 ICE 후보는 IP 주소를 노출하며, 특히 호스트 IP 주소를 추적 대상으로 사용할 수 있다.
 
