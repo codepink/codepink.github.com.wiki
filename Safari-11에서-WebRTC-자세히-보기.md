@@ -69,8 +69,8 @@ Server Reflexive 및 TURN ICE 후보들은 일반적으로 비디오나 임의�
 ### WebRTC 레거시와 미디어 스트림 API
 
 WebRTC 표준화 프로세스를 통해, `RTCPeerConnection` API는 다양한 방식으로 개선되었다.
-API는 초기 콜백 기반에서 완전히 프라미스 기반으로 변경되었다.
-처음에 `MediaStream`에 초점을 맞춘 API는 `MediaStreamTrack`으로 이동했다.
+API는 초기 콜백 기반에서 완벽하게 프라미스 기반으로 변경되었다.
+`MediaStream`에 초점을 맞추었던 API는 `MediaStreamTrack`으로 이동했다.
 [WebKit 팀의 WebRTC](http://www.webrtcinwebkit.org/blog/2016/11/9/openwebrtc-in-webkit-upstream-complete)의 업스트림 노력 덕분에, `RTCPeerConnection` API는 두 가지 중요한 변화와 함께 정리되었다.
 
 Safari 기술 미리보기 34에서 레거시 WebRTC API들이 기본적으로 사용이 중지되었다.
