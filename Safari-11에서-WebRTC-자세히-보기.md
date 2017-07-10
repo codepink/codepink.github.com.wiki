@@ -49,7 +49,7 @@ WebKit은 기술을 사용하고 사용자의 개인 정보를 보호하기 위�
 ![](https://webkit.org/wp-content/uploads/bip-bop-1024x387.png)
 
 또한 모의 캡처 장치는 지속적인 통합 시스템에서 자동 테스트를 실행할 때 유용할 수 있다.
-모의 캡처 장치를 사용할 때 `getUserMedia`에서 프롬프트를 사용하지 않길 원한다면, Safari **Preferences… > Websites** 패널에서 웹사이트에 대한 카메라 및 마이크 정책을 "Allow"로 설정하면 된다.
+모의 캡처 장치를 사용할 때 `getUserMedia`에서 프롬프트를 실행하지 않길 원한다면, Safari **Preferences… > Websites** 패널에서 웹사이트에 대한 카메라 및 마이크 정책을 "Allow"로 설정하면 된다.
 
 ### ICE 후보 제한 사항
 
