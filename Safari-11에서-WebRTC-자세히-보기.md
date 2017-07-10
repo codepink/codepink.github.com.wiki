@@ -9,7 +9,7 @@
 ## Safari 11에서 WebRTC 자세히 보기
 
 우리는 지난번 [WebKit 블로그 포스트](https://webkit.org/blog/7726/announcing-webrtc-and-media-capture/)에서 High Sierra
-와 iOS 11의 Safari 11에서 WebKit 지원에 대해서 언급했었다.
+와 iOS 11의 Safari 11에서 WebKit 지원을 언급했었다.
 오늘은 구현에 대한 세부 내용을 살펴보고, 당신의 웹사이트에서 WebRTC를 가져올 수 있는 몇 가지 팁을 알려주려고 한다.
 
 WebRTC와 미디어 캡처를 사용하는 웹사이트는 굉장히 개인적인 정보를 얻고 제공할 수 있다.
