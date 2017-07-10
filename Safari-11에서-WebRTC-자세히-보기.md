@@ -69,17 +69,17 @@ Server Reflexive 및 TURN ICE 후보들은 일반적으로 비디오나 임의�
 ### WebRTC 레거시와 미디어 스트림 API
 
 WebRTC 표준화 프로세스를 통해, `RTCPeerConnection` API는 다양한 방식으로 개선되었다.
-API는 초기 콜백 기반에서 완벽하게 프라미스 기반으로 변경되었다.
+API는 초기 콜백 기반이었다가 완전히 프라미스 기반으로 변경되었다.
 `MediaStream`에 초점을 맞추었던 API는 `MediaStreamTrack`으로 이동했다.
-[WebKit 팀의 WebRTC](http://www.webrtcinwebkit.org/blog/2016/11/9/openwebrtc-in-webkit-upstream-complete)의 업스트림 노력 덕분에, `RTCPeerConnection` API는 두 가지 중요한 변화와 함께 정리되었다.
+[WebKit 팀의 WebRTC](http://www.webrtcinwebkit.org/blog/2016/11/9/openwebrtc-in-webkit-upstream-complete) 업스트림 노력 덕분에, `RTCPeerConnection` API는 두 가지 중요한 변화와 함께 정리되었다.
 
-Safari 기술 미리보기 34에서 레거시 WebRTC API들이 기본적으로 사용이 중지되었다.
-그리고 이 API들 없이 macOS High Sierra 및 iOS 11에 Safari 11을 출시할 계획이다.
+Safari 기술 미리보기 34에서 기본적인 레거시 WebRTC API들이 사용 중지되었다.
+그리고 이 API들 없이 macOS High Sierra 및 iOS 11에서 Safari 11를 출시할 계획이다.
 기존 API를 계속 사용하면 WebRTC에서 더 빠르게 이동할 수 있는 능력이 제한된다.
-Safari에 대한 지원을 원하는 웹 사이트에서 다른 조정을 해야할 수도 있으므로, 레거시 API들에서 벗어나는 것이 좋다.
+Safari에 대한 지원을 원하는 웹사이트에서 다른 조정을 해야할 수도 있으므로, 레거시 API들에서 벗어나는 것이 좋다.
 기존 웹사이트는 여전히 레거시 API들에 의존할 수 있고, 이것은 **Develop > WebRTC** 메뉴에서 "Enable Legacy WebRTC API"를 선택하면 된다.
 
-더 정확하게 다음 API들은 기존 API 스위치를 켠 상태에서만 사용할 수 있으며, 업데이트 방법에 대한 제안들이 포함되어 있다.
+더 정확하게 다음 API들은 기존 API 스위치를 켠 상태에서만 사용할 수 있으며 업데이트 방법이 포함되어 있다.
 ```
 partial interface Navigator {
     // Switch to navigator.mediaDevices.getUserMedia
@@ -116,7 +116,7 @@ partial interface RTCPeerConnection {
 ```
 
 많은 사이트는 오픈 소스 [adapter.js](https://github.com/webrtc/adapter) 프로젝트를 통해 폴리필 API를 지원한다.
-최신 버전으로 업데이트하는 것은 API 차이를 설명하는 한 가지 방법이지만, 명세에 리스트된 API로 직접 변경하는 것을 추천한다.
+최신 버전으로 업데이트하는 것은 API 차이를 덮을 수 있는 방법이지만, 명세에 리스트된 API로 직접 변경하는 것을 추천한다.
 
 최신 API를 사용하는 방법에 대한 몇 가지 예가 있다.
 전형적인 수신 전용 / 웨비나형(receive-only/webinar-like) WebRTC 호출은 다음과 같이 처리할 수 있다.
@@ -131,7 +131,7 @@ await pc.setLocalDescription(offer);
 ...
 ```
 
-그리고 전형적인 오디오-비디오 WebRTC 호출은 일허게 처리할 수 있다.
+그리고 전형적인 오디오-비디오 WebRTC 호출은 이렇게 처리할 수 있다.
 
 ```js
 var stream = await navigator.mediaDevices.getUserMedia({audio: true, video: true});
@@ -144,22 +144,22 @@ await pc.setLocalDescription(offer);
 ...
 ```
 
-`MediaStreamTrack` 기반 API는 레벨에 맞게 다루어지는 것이 의미있다.
+`MediaStreamTrack` 기반 API는 해당 레벨에 맞게 다루어져야 한다.
 캡처 비디오 트랙의 640×480 기본 해상도가 충분하지 않다고 가정해 보겠다.
-이전 예제를 사용하면서 다음과 같이 동적으로 변경할 수 있다.
+이전 예제를 사용하면서 다음과 같이 해상도를 동적으로 변경할 수 있다.
 
 ```js
 videoSender.track.applyConstraints({width: 1280, height: 720});
 ```
 
-또는 비디오는 끄고 오디오만 재생할 수도 있다.
+또는 비디오는 끈 상태에서 오디오만 재생할 수도 있다.
 
 ```js
 videoSender.track.enabled = false;
 ```
 
-잠깐, 이 [예제](https://webkit.org/blog-files/webrtc/pc-with-effects/index.html) 처럼 현재 비디오 트랙에 멋진 필터 효과를 적용한다고 가정해보자.
-SDP 재협상을 필요로하지 않는 몇 가지 함수만 호출하면 된다.
+잠깐, 이 [예제](https://webkit.org/blog-files/webrtc/pc-with-effects/index.html)처럼 현재 비디오 트랙에 멋진 필터 효과를 적용한다고 가정해보자.
+SDP 재협상(SDP renegotiation)을 필요로하지 않는 몇 가지 함수만 호출하면 된다.
 
 ```js
 videoSender.track.enabled = true;
@@ -192,13 +192,13 @@ Safari를 사용하면 사용자가 캡처 장치에 대한 웹사이트 접근�
 마지막으로, 예상하지 못한 캡처를 피하기 위해서 WebKit은 한 번에 하나의 탭에서만 비디오 또는 오디오를 캡처할 수 있다.
 이미 캡처 장치를 사용하고 있는 탭은 새로운 탭 접근을 하려고 할 때, 음소거된 `MediaStreamTracks`를 볼 수 있으며 `mute` 이벤트를 수신할 것이다.
 
-### 지문
+### 지문 채취
 
 `navigator.mediaDevices.enumerateDevices`는 사용 가능한 캡처 장치 목록을 노출하며, 허용하지 않는 장치들에 대한 접근이 있을 때도 웹사이트에서 쿼리할 수 있다.
 사용자 정의 카메라와 마이크를 설정한 사용자들을 위해, 사용자의 지문 표면에 추가할 수 있다.
 접근이 요청되지 않았거나 명시적으로 거부되었을 때, WebKit은 사용 가능한 실제 장치 집합과 일치하지 않는 장치의 기본 목록을 반환하여 추가적인 정보를 노출하는 것을 피한다.
-또한 장치에는 [명세](https://w3c.github.io/mediacapture-main/#access-control-model)에 따라 `label`이 누락되어 있다.
-접근에 대한 권한이 부여되면, 전체 장치 목록과 `label`을 사용할 수 있다.
+또한 장치에는 [명세](https://w3c.github.io/mediacapture-main/#access-control-model)에 따라 각 `label` 값이 누락되어 있다.
+접근에 대한 권한이 부여되면, 전체 장치 목록과 `label` 값들을 사용할 수 있다.
 
 ### 미디어 캡처와 비디오 자동 재생
 
