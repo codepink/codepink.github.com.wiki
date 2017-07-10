@@ -24,7 +24,7 @@ WebKit은 기술을 사용하고 사용자의 개인 정보를 보호하기 위�
 
 ![](https://webkit.org/wp-content/uploads/webrtc-menu.png)
 
-각각의 플래그들을 살펴보고 개발에서 어떻게 도움이 될 수 있는지 아래서 설명할 것이다.
+각각의 플래그들을 살펴보고 개발 시 어떻게 도움이 될 수 있는지 아래서 설명할 것이다.
 
 추가로, WebKit은 WebRTC 상태를 [SDP](https://en.wikipedia.org/wiki/Session_Description_Protocol) 제안과 답변, ICE 후보, WebRTC 통계 및 수신 및 발신 비디오 프레임 카운터가 포함된 시스템 로그에 기록한다.
 
