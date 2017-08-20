@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > https://blog.algolia.com/performant-web-animations/?utm_source=frontendfocus&utm_medium=email
 
-## 퍼포먼스가 좋은 웹 애니메이션과 인터렉션: 60 FPS 달성
+## 성능 좋은 웹 애니메이션과 인터렉션: 60 FPS 달성
 
 부드러운 인터렉션은 자연스러운 느낌의 애플리케이션을 제공하는데 중요하다.
 개발자들은 첫 페이지 로드 시간을 몇 밀리 초 줄이기 위해 상당한 시간을 투자하지만, 이후에 발생하는 상호 작용의 영향을 고려해야 한다.
