@@ -270,4 +270,60 @@ doSomething();
 
 #### 스크롤 성능
 
+스크롤에 대해 말하면, 부드러운 스크롤링 성능을 달성하는 것은 스스로의 과제이다.
+다행히도 최근에 추가된 스펙에서 미세 조정을 위한 추가 옵션을 제공한다.
+[수동 이벤트 리스너](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener#Improving_scrolling_performance_with_passive_listeners)를 사용하면 브라우저에 `preventDefault` 함수가 필요하지 않음을 표시하여 스크롤 성능을 향상시킬 수 있다. (터치와 휠 이벤트 리스너에서 차단해 스크롤하지 않아도 됨)
+리스너에서 `{passive: true}`을 지정하는 것처럼 사용법은 굉장히 쉽다.
+
+```js
+element.addEventListener('touchmove', doSomething(), { passive: true });
+```
+
+크롬 56 버전부터는 이 옵션이 `touchmove`와 `touchstart` 이벤트의 기본값이 된다.
+
+또한 새로운 [교차 관찰자 API](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)를 사용하면 엘리먼트가 뷰포트를 통과하거나 빠져나올 때 교차된 시점을 쉽게 확인할 수 있다.
+교차점을 기다리는 이벤트 핸들러로 메인 쓰레드를 막지 않고, 모니터링 되는 엘리먼트가 경로를 교차하는 경우에만 필요한 작업을 실행할 수 있다.
+이는 특히 무한 스크롤이나 지연 로드 환경을 만들 때 유용하다.
+
+#### 읽고 써라
+
+DOM에 대한 읽기 및 쓰기 전후 부작용에 대한 정확한 용어는 "강제적인 동기식 레이아웃"이며, 빠르게 연속적으로 일어날 때는 "레이아웃 쓰레싱(thrashing)"으로 알려져 있다.
+이전에 언급했듯이 브라우저는 "더러운" 엘리먼트를 추적하고 필요할 때까지 변경 사항을 대기열에 올려놓는다.
+특정 속성을 읽으면 브라우저가 조기 계산을 수행하도록 한다.
+읽기/쓰기의 전후는 리플로우를 유발한다.
+다행히도 이 안티 패턴은 고치기 쉽니다.
+읽은 다음 써라.
+
+이것을 설명하기 위해서 레이아웃이 다소 거칠게 읽히거나 쓰여지는 인공적인 예가 있다.
+
+```js
+boxes.forEach(box => {
+    box.style.transform = "translateY(" + wrapper.getBoundingClientRect().height + "px)";
+})
+```
+매 반복마다 읽고 쓰는 대신, "forEach" 메서드의 밖에서 읽고 것이 좋다.
+
+```js
+var wrapperHeight = wrapper.getBoundingClientRect().height + 'px';
+boxes.forEach(box => {
+    box.style.transform = "translateY(" + wrapperHeight + "px)";
+})
+```
+
+### 최적화의 미래
+
+브라우저는 성능을 미세 조정하기 위한 옵션을 계속 추가하고 있다.
+새로운 [contain](https://developer.mozilla.org/en-US/docs/Web/CSS/contain) 속성(현재 크롬과 오페라에서 지원된다)을 사용하면 엘리먼트의 서브트리가 나머지 페이지와 독립적임을 나타낼 수 있다.
+기본적으로 엘리먼트를 최적화하기에 안전하다는 것을 브라우저에 알리는 쉬운 방법이다.
+어떤 변경 사항의 범위를 제한하기 위해 `strict`, `content`, `size`, `layout`, `style`, `paint` 값을 지정할 수 있다.
+이렇게 하면 부모 도큐먼트에서 리플로우를 유발하지 않도록 서브트리에서 DOM 업데이트를 보장할 것이다.
+특히 이것은 통제가 부족한 써드 파티 위젯에 유용하다.
+
+```css
+.box {
+   contain: style; //will limit the scope of styles to this element and its children
+}
+```
+
+### 테스트 성능
 
