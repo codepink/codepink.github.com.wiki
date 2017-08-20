@@ -266,7 +266,7 @@ function doSomething() {
 }
 doSomething();
 ```
-더해서 `requestAnimationFrame`을 `resize` 또는 `scroll`과 같이 성능에 집약적인 이벤트를 위해 사용하는 것을 고려해야 한다.
+더해서 `requestAnimationFrame`을 `resize` 또는 `scroll`과 같이 성능에 집약적인 이벤트에 사용하는 것을 고려해야 한다.
 
 #### 스크롤 성능
 
