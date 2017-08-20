@@ -196,3 +196,78 @@ x축을 가로질러 엘리먼트를 변환하는 방법을 생각해보자.
 `will-change`를 포함하는 엘리먼트를 사용하는 것은 언제나 변경되는 순간이다.
 이것은 특히 모바일에서 중요하다.
 많은 합성된 레이어들은 성능에 부정적인 영향을 줄 수 있다.
+
+
+### 애니메이션 메서드
+
+엘리먼트를 애니메이트 하는 두 가지 방법이 있다.
+*CSS*를 사용하거나 *JavaScript*를 사용하는 것이다.
+당신의 목표를 성취할 방법에 따라 하나를 선택하면 된다.
+
+#### 선언적 애니메이션(Declarative Animations)
+
+CSS 애니메이션은 _선언적_ (브라우저에 _무엇_ 을 해야하는지 알려주는)이다.
+브라우저는 연산의 전체 범위를 알기 때문에 끝 지점도 알 수 있다.
+결과적으로 최적화가 가능하다.
+또한 CSS 애니메이션은 메인 쓰레드에서 실행되어 잠재적으로 중요한 작업을 차단하지 못하게 한다.
+일반적으로 말하면, *CSS 애니메이션은 더 효과적인 옵션이 될 것이다.*
+키 프레임(`@keyframes`)과 애니메이션을 함께 사용하면 재미있는 시각적 효과를 위한 많은 강력한 옵션을 제공할 수 있다,
+다음은 엘리먼트를 무한대로 회전시키는 코드이다.
+
+```css
+@keyframes spin {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(360deg);}
+}
+.box {
+   animation-name: spin;
+   animation-duration: 3ms;
+   animation-iteration-count: infinite;
+   animation-timing-function: linear;
+}
+```
+
+여기서 CSS 애니메이션은 자바스크립트의 표현력이 부족하다.
+한 가지 가능한 방법으로는 자바스크립트를 사용해 사용자 입력을 수신하고 동작을 기반으로 클래스를 토글하는 것이다.
+이 클래스는 애니메이션을 위해 필요한 스타일을 포함하고 있다.
+상자를 클릭하면 "class-name"을 토글하는 방법을 보여주는 예가 있다.
+
+```js
+var box = document.getElementById("box")
+box.addEventListener("click", function(){
+    box.classList.toggle("class-name");
+});
+```
+
+새로운 [웹 애니메이션 API](https://www.w3.org/TR/web-animations-1/)를 사용하면 자바스크립트에서 CSS의 성능을 활용할 수 있다.
+API를 사용하면 CSS 접근법의 장점을 활용하면서 애니메이션의 동기화와 타이밍을 쉽게 처리할 수 있다.
+
+#### 명령형 애니메이션(Imperative Animations)
+
+명령형 애니메이션은 브라우저에 _어떻게_ 애니메이션을 수행할지를 알려준다.
+CSS 애니메이션이 너무 다르기 힘들거나 제어가 필요할 때 자바스크립트를 사용해야 한다.
+CSS 애니메이션과 달리 자바스크립트 애니메이션은 메인 쓰레드에서 실행되므로, 결과적으로 프레임이 떨어질 가능성이 높으며 성능이 낮은 옵션이라는 점에 유의해야 한다.
+즉, 자바스크립트 애니메이션에서 필요할 때 고려해야할 몇 가지 옵션이 있다.
+
+#### requestAnimationFrame
+
+브라우저가 성능을 최적화하도록 하는 한 가지 옵션은 [requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame)이다.
+현시대의 `setTimeout`이라고 볼 수 있다.
+애니메이션을 실행하기 위한 네이티브 API이다.
+이 API는 이론적으로 60fps로 호출되지만, 실제로는 인터벌 없이 다음에 사용 가능한 기회에 애니메이션 드로잉(drawing)을 요청한다.
+브라우저는 단일 리페인트 변화를 그룹화하여 최적화하고 CPU 주기를 절약한다.
+
+이것은 반복적으로 호출될 수 있다.
+
+```js
+function doSomething() {
+    requestAnimationFrame(doSomething);
+    // Do stuff
+}
+doSomething();
+```
+더해서 `requestAnimationFrame`을 `resize` 또는 `scroll`과 같이 성능에 집약적인 이벤트를 위해 사용하는 것을 고려해야 한다.
+
+#### 스크롤 성능
+
+
