@@ -327,3 +327,25 @@ boxes.forEach(box => {
 
 ### 테스트 성능
 
+어떻게 최적화할 것인지 _방법_ 을 아는 것도 좋지만, 앱의 성능을 테스트하는 것도 굉장히 중요하다.
+좋은 도구로는 크롬 개발자 도구가 있다.
+"추가 도구(More Tools)"에 숨겨진 "렌더링(Rendering)" 창은 "더라운" 엘리먼트 추적, 초당 프레임 계산, 레이어 보더 강조와 스크롤 성능 이슈에 대한 몇 가지 옵션을 제공한다.
+
+![Options available to you under the “Rendering” pane.](https://blog.algolia.com/wp-content/uploads/2017/08/image2.png)  
+_렌더링 창에서 사용 가능한 옵션들_
+
+추가적으로 "성능(Performance)" 탭 아래 "타임라인(Timeline)" 도구를 사용하여 애니메이션을 실행한 다음 문제 영역을 집어낼 수 있다.
+"빨간색"은 나쁘고 "녹색"은 좋음을 나타낸다.
+빨간색 영역을 클릭해 어떤 기능이 가장 문제가 되는지 확인할 수 있다.
+
+다른 흥미로운 옵션은 "캡처 설정(Capture Settings)" 영역의 "CPU 쓰로틀링(CPU throttling)"이다.
+이 설정을 사용하면 감속 배욜을 적용하여 성능에 미치는 영향을 측정하 수 있다.
+이 기능은 특히 모바일에서 애니메이션이 실행되는 방법을 테스트할 때 유용하다.
+FPS가 데스크톱에서는 상당히 좋을 수 있지만, 항상 다른 장치를 고려하는 것이 중요하다.
+
+![Screenshot of a healthy timeline](https://blog.algolia.com/wp-content/uploads/2017/08/image3.png)  
+_건강한 타임라인의 스크린샷_
+
+### 테스트와 반복
+
+
