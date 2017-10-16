@@ -6,7 +6,7 @@
 ## Weekly Pick!
 > 원문 : https://hacks.mozilla.org/2017/10/the-whole-web-at-maximum-fps-how-webrender-gets-rid-of-jank/?utm_source=frontendfocus&utm_medium=email
 
-## 웹에서 최대 FPS : WebRender가 jank를 없애는 방법
+## 웹에서 최대 FPS : WebRender가 화면 끊김(jank)을 없애는 방법
 
 Firefox Quantum 릴리즈가 가까워지고 있다.
 이번 릴리즈에서는 [Servo](https://servo.org/)에서 가져온 [초고속 CSS 엔진](https://hacks.mozilla.org/2017/08/inside-a-super-fast-css-engine-quantum-css-aka-stylo/)을 포함하여 많은 성능 개선이 있다.
