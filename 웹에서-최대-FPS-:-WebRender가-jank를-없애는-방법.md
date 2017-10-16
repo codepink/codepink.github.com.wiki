@@ -12,7 +12,7 @@ Firefox Quantum 릴리즈가 가까워지고 있다.
 이번 릴리즈에서는 [Servo](https://servo.org/)에서 가져온 [초고속 CSS 엔진](https://hacks.mozilla.org/2017/08/inside-a-super-fast-css-engine-quantum-css-aka-stylo/)을 포함하여 많은 성능 개선이 있다.
 
 그리고 곧 출시 예정인 Firefox Quantum에 없는 또 다른 커다란 Servo 기술이 있다.
-그것은 WebRender로, Quantum Render 프로젝트의 일부로 Firefox에 추가될 것이다.
+그것은 WebRender로, Quantum Render 프로젝트의 부분으로써 Firefox에 추가될 것이다.
 
 ![](https://hacks.mozilla.org/files/2017/10/01-768x459.png)
 
