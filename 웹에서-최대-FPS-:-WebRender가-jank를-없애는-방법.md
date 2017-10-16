@@ -91,7 +91,7 @@ div의 열림 상태가 토글(toggle)되는 것과 같이 페이지에서 무�
 드롭된 프레임이 발생하는 경우, 디스플레이에 이전 버전의 프레임이 다시 표시된다.
 
 드롭된 프레임은 플립 북에서 페이지를 찢어놓은 것과 같다.
-이전 페이지와 다음 페이지 사이의 전환이 누락되었기 때문에 애니메이션이 버벅거리거나 점프하는 것처럼 보일 수 있습니다.
+이전 페이지와 다음 페이지 사이의 전환이 누락되었기 때문에 애니메이션이 버벅거리거나 점프하는 것처럼 보일 수 있다.
 
 ![](https://2r4s9p1yi1fa2jd7j43zph8r-wpengine.netdna-ssl.com/files/2017/10/a-07.gif)
 
@@ -587,6 +587,6 @@ WebRender는 Firefox에만 유용한 것은 아니다.
 WebVR을 사용하여 작업할 때도 중요하다.
 WebVR에서는 각 눈마다 4K 해상도에서 90 FPS로 다른 프레임을 렌더링해야 한다.
 
-WebRender의 초기 버전은 현재 Firefox의 플래그 뒤에 있습니다.
+WebRender의 초기 버전은 현재 Firefox의 플래그 뒤에 있다.
 통합 작업이 아직 진행 중이므로, 현재 성능은 완성될 때까지는 좋지 않다.
 WebRender 개발 내용을 따라잡고 싶다면 [GitHub](https://github.com/servo/webrender) 또는 [Firefox Nightly on Twitter(https://twitter.com/firefoxnightly)를 팔로우하라.
