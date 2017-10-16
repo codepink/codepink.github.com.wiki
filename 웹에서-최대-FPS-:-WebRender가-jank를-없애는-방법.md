@@ -39,7 +39,7 @@ WebRender는 렌더링 엔진 동작을 3D 게임 엔진처럼 만들도록 변�
 이 계획을 세우기 위해, HTML 및 뷰포트 크기와 같은 CSS 정보와 결합하여 너비(width), 높이(height), 색상 등 각 요소(element)의 모양을 정확하게 파악한다.
 만들어진 최종 결과를 프레임 트리(frame tree) 또는 렌더 트리(render tree)라고 부른다.
 
-렌더러 동작의 2단계는 페인팅과 합성이다.
+렌더러 동작의 2단계는 페인팅(painting)과 합성(compositing)이다.
 이 단계에서는 전 단계에서 수립한 계획을 가져와서 화면에 표시하기 위해 픽셀로 전환한다.
 
 ![](https://hacks.mozilla.org/files/2017/10/02-768x673.png)
