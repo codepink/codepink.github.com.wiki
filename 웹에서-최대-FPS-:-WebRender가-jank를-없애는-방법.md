@@ -32,7 +32,7 @@ WebRender는 렌더링 엔진 동작을 3D 게임 엔진처럼 만들도록 변�
 
 ### 렌더러는 무슨 일을 하는가?
 
-[Stylo의 아티클](https://hacks.mozilla.org/2017/08/inside-a-super-fast-css-engine-quantum-css-aka-stylo/)에서, 브라우저가 HTML과 CSS에서 화면 픽셀로 이동하는 방식과 대부분의 브라우저가 5단계로 수행하는 방식에 대해 설명했었다.
+[Stylo의 아티클](https://hacks.mozilla.org/2017/08/inside-a-super-fast-css-engine-quantum-css-aka-stylo/)에서, 브라우저가 HTML과 CSS를 화면 픽셀로 바꾸는 방식과 대부분의 브라우저가 5단계로 이것을 수행하는 방식에 대해 설명했었다.
 
 우리는 이 5단계를 2단계로 나눌 수 있다.
 1단계에서는 기본적으로 계획을 수립한다.
