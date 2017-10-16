@@ -580,12 +580,13 @@ Stylo가 스타일 계산을 병렬 처리하기 위해 사용한 것과 동일�
 ### WebRender 다음 단계는 무엇인가?
 
 최초의 Firefox Quantum 릴리즈 이후 몇 번의 릴리스가 있는데, 우리는 2018년에 Quantum Render의 일부로 Firefox에 WebRender를 추가할 것으로 기대한다.
-이렇게하면 오늘날 웹 페이지가 보다 원활하게 실행될 것이다.
-
---또한 화면의 픽셀 수를 늘리면 렌더링 성능이 더욱 중요해지기 때문에 Firefox가 고해상도 4K 디스플레이의 새로운 물결에 대비할 수있게되었습니다.
+WebRender 사용하면 웹 페이지가 보다 원활하게 실행될 것이다.
+또한 화면의 픽셀 수를 늘리면 렌더링 성능이 더욱 중요해지기 때문에, WebRender를 사용하면 고해상도 4K 디스플레이 혁신에 맞춰 Firefox를 사용할 수 있다.
 
 WebRender는 Firefox에만 유용한 것은 아니다.
-WebVR을 사용하여 작업할 때 중요하다.
+WebVR을 사용하여 작업할 때도 중요하다.
 WebVR에서는 각 눈마다 4K 해상도에서 90 FPS로 다른 프레임을 렌더링해야 한다.
 
---WebRender의 초기 버전은 현재 Firefox의 플래그 뒤에 있습니다. 통합 작업이 아직 진행 중이므로, 성능은 현재 완료 될 때와 같이 좋지 않습니다. WebRender 개발을 따라 가고 싶다면 GitHub 레포를 따라 가거나 Quantum Render 프로젝트 전체에 대한 주간 업데이트를 위해 Firefox Nightly on Twitter를 팔로우하십시오.
+WebRender의 초기 버전은 현재 Firefox의 플래그 뒤에 있습니다.
+통합 작업이 아직 진행 중이므로, 현재 성능은 완성될 때까지는 좋지 않다.
+WebRender 개발 내용을 따라잡고 싶다면 [GitHub](https://github.com/servo/webrender) 또는 [Firefox Nightly on Twitter(https://twitter.com/firefoxnightly)를 팔로우하라.
