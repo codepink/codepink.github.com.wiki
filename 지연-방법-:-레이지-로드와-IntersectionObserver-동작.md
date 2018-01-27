@@ -22,7 +22,7 @@
 잘 지원되는 [MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)는 모던 브라우저에 빠르게 채택된 다음 옵저버들을 멤버로 가지게 되었다.
 
 * [IntersectionObserver](https://www.w3.org/TR/intersection-observer/#intersection-observer-api)
-* [PerformanceObserver](https://www.w3.org/TR/performance-timeline-2/#the-performanceobserver-interface)([Performance Timeline Level 2](https://www.w3.org/TR/performance-timeline-2/) 명세의 한 부분)
+* [PerformanceObserver](https://www.w3.org/TR/performance-timeline-2/#the-performanceobserver-interface) ([Performance Timeline Level 2](https://www.w3.org/TR/performance-timeline-2/) 명세의 한 부분)
 
 ## 옵저버 vs. 이벤트
 
