@@ -54,7 +54,7 @@ _옵저버는 이벤트를 대체하기 위한 것이 아니다. 옵저버와 �
  * 전형적인 옵저버 등록
  */
 let observer = new YOUR-TYPE-OF-OBSERVER(function (entries) {
-  // entries: 관찰되는 앨리먼트들의 배열
+  // entries: 관찰되는 엘리먼트들의 배열
   entries.forEach(entry => {
       // 각 특정 엔트리를 사용하는 코드 작성
   });
@@ -136,8 +136,8 @@ let observer = new IntersectionObserver(function(entries) {
 }, config);
 ```
 
-우리는 관찰을 위해 `IntersectionObserver`에 실제 엘리먼트를 전달할 수 있다.
-엘리먼트와 함께 `observe()`를 호출하면 된다.
+우리는 관찰을 위해 실제 엘리먼트를 `IntersectionObserver`에 전달할 수 있다.
+엘리먼트와 함께 `observe()` 함수를 호출하면 된다.
 
 ```js
 …
@@ -145,9 +145,43 @@ const img = document.getElementById('image-to-observe');
 observer.observe(image);
 ```
 
+이 옵저버 엘리먼트에 대한 몇 가지를 알려주자면,
+* DOM 엘리먼트로 `root`를 설정할 경우, 관찰되는 엘리먼트는 `root`의 DOM 트리 안에 존재해야 한다. 
+* `IntersectionObserver`는 한 번 실행될 때 관찰을 위한 엘리먼트만 받는다.
+배치(batch) 관찰을 지원하지 않는다.
+만약에 여러 엘리먼트들(이미지 또는 페이지)을 관찰하려고 할 때, 각각의 엘리먼트들을 반복해 관찰해야 한다.
+
+```js
+…
+const images = document.querySelectorAll('img');
+images.forEach(image => {
+    observer.observe(image);
+});
+```
+* 옵저버가 있는 페이지를 로드할 때, 관찰되는 모든 엘리먼트에 대해 `IntersectionObserver`의 콜백이 한 번에 발생한다는 것을 알 수 있다.
+심지어 설정과 일치하지 않는 엘리먼트의 콜백도 있다.
+"글쎄... 내가 예상했던게 아닌데" 처음으로 이것을 경험할 때의 일반적인 생각이다.
+하지만 혼란스러워 하지 않아도 된다.
+페이지가 로드되는 동안 관찰되는 엘리먼트들이 "캡처 프레임"과 어떻게든 교차하고 있다는 것을 의미하지 않기 때문이다.
+
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/28a48e0b-6106-443a-a3d8-9e3bad6d9c1a/intersectionobserver-devtools-scr-opt.jpg)
+_`IntersectionObserver`는 관찰되는 모든 엘리먼트들이 등록될 때 발생하지만, '캡처 프레임'과 겹쳐진다는 것을 의미하지는 않는다_
+
+이것은 이 엘리먼트에 대한 엔트리가 초기화되고, 이제는 `IntersectionObserver`에 의해 제어되고 있다는 것을 의미한다.
+이렇게하면 콜백 함수에 로직을 추가할 수 있다.
+실제로 어떤 엘리먼트가 "캡처 프레임"과 교차되는지, 여전히 고려할 필요가 없는지를 판별하는 것은 사용자의 책임이다.
+탐지 방법을 이해하기 위해서 콜백 함수에 대해서 좀 더 자세히 살펴보고 각 엔트리들이 무엇을 구성하는지 살펴보자.
+
 ### IntersectionObserver 콜백
 
-### 옵저버 스스로 참조
+먼저 `IntersectionObserver`의 콜백 함수는 2개의 인자를 받으며, 두 번째 인자부터 시작하여 역순으로 이들에 대해 이야기할 것이다.
+앞서 말한 "캡처 프레임"을 교차하는 관찰 요소들의 배열(`Array`)과 함께, 콜백 함수는 _두 번째_ 인자로써 __옵저버 자기 자신__ 을 가져온다.
+
+### 옵저버 자기 자신 참조
+
+```js
+new IntersectionObserver(function(entries, SELF) {…});
+```
 
 ### IntersectionObserverEntry
 
