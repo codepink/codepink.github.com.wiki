@@ -81,7 +81,7 @@ observer.observe(WHAT-TO-OBSERVE);
 
 특정 옵저버들은 `observe()`와 콜백에 전달되는 인자들에 따라 구현이 다르다.
 예를 들어 `MutationObserver`는 DOM 변경 사항에 대해 더 많이 알고 있는 [설정 객체(configuration object)](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver#MutationObserverInit)를 가져야 한다.
-`PerformanceObserver`는 DOM 노드를 관찰하지 않는 대신 [전용적인 엔트리 종류 모음(the dedicated set of entry types)](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/observe)을 가진다.
+`PerformanceObserver`는 DOM 노드를 관찰하지 않는 대신 [전용적인 엔트리 종류 집합(the dedicated set of entry types)](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/observe)을 가진다.
 
 이제 "일반적인" 것에 대한 논의는 끝내고 오늘의 주제인 `IntersectionObserver`에 대해 자세히 살펴보자.
 
@@ -195,9 +195,85 @@ _`IntersectionObserver`는 관찰되는 모든 엘리먼트들이 등록될 때 
 ```js
 new IntersectionObserver(function(entries, SELF) {…});
 ```
+옵저버 자기 자신을 참조로 가져오는 것(SELF 해당)은 `IntersectionObserver`에 의해 엘리먼트가 처음 감지된 후 일부 엘리먼트 관찰을 중단하려는 많은 시나리오에서 유용하다.
+이미지 레이지 로딩(lazy loading)이나 다른 자원들을 지연시켜 가져오기 등이 이런 시나리오에 해당된다.
+엘리먼트 관찰을 중단하려고 할 때, `IntersectionObserver`은 [unobserve(element-to-stop-observing) 메서드](https://w3c.github.io/IntersectionObserver/#dom-intersectionobserver-unobserve)를 제공한다.
+이 메서드는 관찰되는 엘리먼트(예: 레이지 로드 이미지)에 대해 몇 가지 작업들을 수행한 후에 콜백 함수를 실행할 수 있다.
+
+이러한 시나리오 중 일부는 이후 아티클에서 자세히 살펴볼 예정이다.
+다음은 콜백 함수 동작의 주인공을 만나보자.
 
 ### IntersectionObserverEntry
 
+```js
+new IntersectionObserver(function(ENTRIES, self) {…});
+```
+
+콜백 함수에서 배열(`Array`)로 얻는 `entries`는 [IntersectionObserverEntry](https://w3c.github.io/IntersectionObserver/#intersection-observer-entry)라는 특별한 타입에 해당된다.
+이 인터페이스는 관찰된 각 엘리먼트들에 대해 [미리 정의되고(pre-defined) 계산된(pre-calculated) 속성 집합](https://w3c.github.io/IntersectionObserver/#intersection-observer-entry)을 제공한다.
+이제 가장 흥미로운 것들을 살펴보자.
+
+먼저 `IntersectionObserverEntry` 타입의 엔트리들은 세 가지 사각형들의 정보를 제공한다.
+이 사각형들은 프로세스와 관련된 엘리먼트의 좌표 및 경계를 정의한다.
+
+* `rootBounds`: "캡처 프레임"에 대한 사각형 (`root` + `rootMargin`)
+* `boundingClientRect`: 관찰되는 엘리먼트 자체에 대한 사각형
+* `intersectionRect`: 관찰되는 엘리먼트가 겹치는 "캡처 프레임" 영역
+
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/0c9b56a3-5870-42ec-a3b5-0fc85f85aba7/intersectionobserver-entry-rectangles-opt.jpg)
+_ IntersectionObserverEntry와 관련된 모든 사각형들은 계산된다_
+
+비동기적으로 계산되는 이 사각형들에 대해 가장 근사한 점은 `getBoundingClientRect()`, `offsetTop`, `offsetLeft`과 [레이아웃 스레싱( layout thrashing)](http://kellegous.com/j/2013/01/26/layout-performance/)을 유발하는 다른 (값 비싼 위치 속성 및 메서드](https://gist.github.com/paulirish/5d52fb081b3570c81e3a) 호출 없이 엘리먼트의 위치와 관련된 중요한 정보들을 제공한다는 것이다.
+성능에 대한 승리다!
+
+흥미로운 `IntersectionObserverEntry` 인터페이스의 또 다른 속성으로는 `isIntersecting`가 있다.
+이 속성은 관찰되는 엘리먼트가 현재 "캡처 프레임"에 교차되는지 아닌지를 알려준다.
+물론 `intersectionRect`에서 정보를 찾을 수 있다. (만약 이 사각형이 0x0이 아니라면 엘리먼트는 "캡처 프레임"과 교차하지 않는다)
+하지만 이것을 미리 계산하면 매우 편리하다.
+
+`isIntersecting`은 관찰되는 엘리먼트가 "캡처 프레임"에 바로 통과되는지 아니면 이미 벗어났는지 여부를 알아내는데 사용된다.
+이것을 알아내려면 `isIntersecting` 속성 값을 전역 플래그에 저장하고, 새로운 엔트리가 콜백 함수에 전달되면 전역 플래그와 새 `isIntersecting` 속성 값을 비교한다.
+
+* 만약 이전 값이 `false`였다가 `true`가 되었다면, 엘리먼트는 "캡처 프레임"을 통과하는 중이다.
+* 반대로 지금 `false`라면 `true`가 되기 전까지 엘리먼트는 "캡처 프레임"을 벗어나는 중이다.
+
+`isIntersecting`는 이전에 논의하던 문제들을 해결하는데 도움이 되는 속성이다.
+이 속성은 "캡처 프레임"과 실제 교차되는 엘리먼트에 대한 엔트리들을 분리한다.
+
+```js
+let isLeaving = false;
+let observer = new IntersectionObserver(function(entries) {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      // we are ENTERING the "capturing frame". Set the flag.
+      isLeaving = true;
+          // Do something with entering entry
+    } else if (isLeaving) {
+      // we are EXITING the "capturing frame"
+      isLeaving = false;
+      // Do something with exiting entry
+    }
+  });
+}, config);
+```
+참고: Microsoft Edge 15에는 `isIntersecting` 속성이 구현되어 있지 않아 `IntersectionObserver`을 지원함에도 불구하고 `undefined`를 반환한다.
+이는 2017년 7월에 [고쳐졌으며](https://developer.microsoft.com/en-us/microsoft-edge/platform/issues/12156111/) Edge 16 이후 버전부터 사용 가능하다.
+
+`IntersectionObserverEntry` 인터페이스는 미리 계산된 편리한 속성 중 하나인 `intersectionRatio`를 제공한다.
+이 파라미터는 `isIntersecting`과 같은 목적으로 사용될 수 있으나 값이 불린(boolean) 대신 부동 소수점 수이기 때문에 더 세부적인 제어가 가능하다.
+`intersectionRatio`는 관찰되는 엘리먼트 영역이 "캡처 프레임"에 얼마나 교차되는지의 수치(`intersectionRect` 영역에서 `boundingClientRect` 영역까지 비율)를 나타낸다.
+다시 말해, 위 속성들의 값을 우리가 사각형들로부터 얻어진 정보를 사용해 직접 계산할 수 있다.
+그러나 직접 계산하는 것보다 속성을 사용하는 것이 좋다.
+
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/2e750778-9a85-4ab5-8e56-9d8f672eb04d/intersectionobserver-intersectionratio-opt.jpg)
+_이미 익숙하지 않은가? 그렇다. `intersectionRatio` 속성은 옵저버 설정 객체의 `threshold`와 비슷하다. 차이점은 옵저버가 실행될 "때"  `threshold` 속성이 정의되고 `intersectionRatio` 속성은 실제 교차 상황에서 보여진다는 것이다(옵저버의 비동기적 상태 때문에 `threshold` 속성과 약간 다르다)._
+
+`target`은 자주 사용될 수 있는 `IntersectionObserverEntry` 인터페이스의 속성이다.
+그러나 이 속성에는 좋은 기능이 없다.
+옵저버의 `observe()` 함수에 전달하는 오리지널 엘리먼트에 해당될 뿐이다.
+`event.target`과 마찬가지로 이벤트와 작업할 때 사용된다.
+
+`IntersectionObserverEntry` 인터페이스에 대한 전체 속성 목록은 다음 [명세](https://w3c.github.io/IntersectionObserver/#intersection-observer-entry)에서 확인할 수 있다.
 
 ## 가능한 응용 방법
 
