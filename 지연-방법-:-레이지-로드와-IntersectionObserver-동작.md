@@ -274,7 +274,6 @@ _이미 익숙하지 않은가? 그렇다. `intersectionRatio` 속성은 옵저�
 `event.target`과 마찬가지로 이벤트와 작업할 때 사용된다.
 
 `IntersectionObserverEntry` 인터페이스에 대한 전체 속성 목록은 다음 [명세](https://w3c.github.io/IntersectionObserver/#intersection-observer-entry)에서 확인할 수 있다.
-
 ## 가능한 응용 방법
 
 ### 지연 기능
