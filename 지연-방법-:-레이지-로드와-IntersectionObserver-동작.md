@@ -11,6 +11,19 @@
 ## 옛날부터 존재했었다
 
 
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/fba25daa-8a96-4af0-84d1-b8141825ce35/intersectionobserver-now-you-see-me-opt.jpg)
+
+신사 숙녀 여러분, 교차 관찰자(Intersection Observer) API에 대해 이야기해 보자.
+시작하기 전에, `IntersectionObserver`로 우리를 인도한 현대 도구의 풍경을 살펴보겠다.
+
+2017년은 브라우저에서 내장된 도구들이 굉장히 좋았던 해였다.
+이 도구들은 많은 수고를 들이지 않고 코드베이스의 스타일과 품질을 개선하는데에 도움을 주었다.
+요즘 웹은 옵저버 인터페이스의 잘 정의된 접근 방식에 기반해 산발적인 해결 방법에서 벗어나려는 것처럼 보인다.
+잘 지원되는 [MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)는 모던 브라우저에 빠르게 채택된 다음 옵저버들을 멤버로 가지게 되었다.
+
+* [IntersectionObserver](https://www.w3.org/TR/intersection-observer/#intersection-observer-api)
+* [PerformanceObserver](https://www.w3.org/TR/performance-timeline-2/#the-performanceobserver-interface)([Performance Timeline Level 2](https://www.w3.org/TR/performance-timeline-2/) 명세의 한 부분)
+
 ## 옵저버 vs. 이벤트
 
 이름에서 알 수 있듯이, 옵저버(Observer)는 페이지 컨텍스트 안에서 일어나는 일을 관찰하기 위한 것이다.
