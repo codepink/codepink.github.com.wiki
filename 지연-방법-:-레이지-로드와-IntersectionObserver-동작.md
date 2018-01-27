@@ -20,7 +20,7 @@
 이쯤에서 어떤 세심한 독자는 따져 물을 것이다.
 "그래서 요점이 뭔데? 이미 이벤트가 이러한 일들을 하고 있지 않나? 옵저버랑 차이가 뭐라고?"
 아주 좋은 지적이다!
-지금부터 자세히 살펴보고 정리해 보자.
+지금부터 자세히 살펴보고 정리해보자.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1600/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/c0b2f86d-330f-4e26-b4fa-b7aebde6f080/intersectionobserver-observer-vs-event-opt.jpg) 
 _옵저버와 이벤트의 차이는 무엇인가?_
@@ -56,7 +56,7 @@ _옵저버는 이벤트를 대체하기 위한 것이 아니다. 옵저버와 �
 let observer = new YOUR-TYPE-OF-OBSERVER(function (entries) {
   // entries: 관찰되는 앨리먼트들의 배열
   entries.forEach(entry => {
-      // 각 특정 엔트리를 사용한 동작 기술
+      // 각 특정 엔트리를 사용하는 코드 작성
   });
 });
 
@@ -64,9 +64,86 @@ let observer = new YOUR-TYPE-OF-OBSERVER(function (entries) {
 observer.observe(WHAT-TO-OBSERVE);
 ```
 
-## IntersectionObserver 해체
+다시 말하지만 `entries`는 단일 엔트리가 아니라 배열(`Array`)의 값이다.
+
+특정 옵저버들은 `observe()`와 콜백에 전달되는 인자들에 따라 구현이 다르다.
+예를 들어 `MutationObserver`는 DOM 변경 사항에 대해 더 많이 알고 있는 [설정 객체(configuration object)](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver#MutationObserverInit)를 가져야 한다.
+`PerformanceObserver`는 DOM 노드를 관찰하지 않는 대신 [전용적인 엔트리 종류 모음(the dedicated set of entry types)](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceObserver/observe)을 가진다.
+
+이제 "일반적인" 것에 대한 논의는 끝내고 오늘의 주제인 `IntersectionObserver`에 대해 자세히 살펴보자.
+
+
+## IntersectionObserver 분석
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/ead4cc6b-7bed-40aa-9da3-0c17760291f8/intersectionobserver-intersectionobserver-opt.jpg)
+_IntersectionObserver 분석_
+
+먼저 `IntersectionObserver`가 무엇인지 알아보겠다.
+
+[MDN](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)에 따르면
+> IntersectionObserver API는 조상 엘리먼트 또는 최상위 도큐먼트 뷰포트와 타깃 엘리먼트의 교차 영역에서 발생한 변경 사항을 비동기적으로 감시하는 방법을 제공한다.
+
+간단히 말해 `IntersectionObserver`는 어떤 엘리먼트가 다른 엘리먼트와 겹쳐진 영역을 비동기적으로 관찰한다.
+`IntersectionObserver`에서 말하는 엘리먼트들에 대해 이야기해보자.
 
 ### IntersectionObserver 초기화
+
+이전 단락에서 우리는 일반적인 옵저버의 구조를 살펴보았다.
+`IntersectionObserver`는 이 구조를 조금 확장한다.
+먼저 이 옵저버는 3개의 주요 엘리먼트 속성을 필요로 한다.
+
+* `root`: 관찰에 사용되는 루트 엘리먼트이다.
+관찰 가능한 엘리먼트에 대한 "캡처 프레임(capturing frame)"을 초기화한다.
+기본적으로 `root`는 브라우저의 _뷰포트_ 이지만 실제로 DOM의 모든 엘리먼트일 수 있다.
+(`document.getElementById('your-element')`를 사용해 `root`를 설정할 수 있다)
+다음과 같이 관찰하려는 엘리먼트는 `root`의 DOM 트리 안에 "존재해야" 한다.
+
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/7f063b78-a149-44e8-af19-750d2ce489dd/intersectionobserver-props-root-opt.jpg) 
+_`root` 속성은 어떤 엘리먼트에 대한 '캡처 프레임'을 초기화한다_
+
+* `rootMargin`: `root` 엘리먼트 주변의 마진(margin)을 말한다.
+마진은 `root`의 디멘전(dimension)이 충분하지 않을 때 "캡처 프레임"을 _확장_ 또는 _축소_ 한다.
+이 옵션에 대한 값은 CSS의 `margin`과 유사하게 `rootMargin: '50px 20px 10px 40px'` (top, right bottom, left)와 같이 설정한다.
+`rootMargin: '50px'`처럼 축약형으로 값을 설정할 수도 있고 `px` 또는 `%`로 나타낼 수 있다.
+`rootMargin: '0px'`이 기본 값이다.
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/08ecf6a6-d230-4c7c-946c-59720be4e315/intersectionobserver-props-rootmargin-opt.jpg)
+_`rootMargin` 속성은 `root`에 정의된 '캡처 프레임'을 확장/축소한다._
+
+* `threshold`: 관찰되는 엘리먼트가 "캡처 프레임"의 경계(`root`와 `rootMargin` 속성의 조합으로써 정의됨)와 교차할 때 즉각적으로 반응하지 않게 설정할 수 있다.
+`threshold`는 옵저버가 반응하는 교차 영역의 백분율(percentage)이다.
+단일 값 또는 배열로 값을 정의할 수 있다.
+`threshold`의 효과를 더 잘 이해하기 위해서 몇 가지 예를 보여주겠다.
+  * `threshold: 0`: __기본 값__ 으로 관찰되는 엘리먼트의 처음 또는 마지막 픽셀이 "캡처 프레임"의 경계 중 한 곳을 교차할 때 `IntersectionObserver`는 반응한다. `IntersectionObserver`는 다음 둘 중에 반응할 것이다. a) 엘리먼트가 _통과될_ 때 b) "캡처 프레임"을 _벗어날_ 때
+  * `threshold: 0.5`: 옵저버 엘리먼트가 "캡처 프레임"을 50% 정도 교차했을 때 옵저버가 실행된다.
+  * `threshold: [0, 0.2, 0.5, 1]`: 옵저버는 4가지 경우에 반응해야 한다.
+    * 관찰되는 엘리먼트의 처음 픽셀이 "캡처 프레임"을 통과하거나(엘리먼트는 프레임안에 _여전히_ 존재하지 않는다) 또는 마지막 픽셀이 "캡처 프레임"을 벗어난다(엘리먼트는 프레임 안에 _이미_ 존재하지 않는다).
+    * 엘리먼트의 20%가 "캡처 프레임" 안에 있을 때 반응한다. (다시 말하지만 방향은 `IntersectionObserver`와 상관없다)
+    * 엘리먼트의 50%가 "캡처 프레임" 안에 있을 때 반응한다.
+    * 엘리먼트의 100%가 "캡체 프레임" 안에 있을 때 반응한다. 이것은 정확하게 `threshold: 0`일 때와 반대된다.
+
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/bb5097c3-01db-40d4-b3ef-f5032d00e5ca/intersectionobserver-props-threshold-copy-opt.jpg)
+_`threshold` 속성은 옵저버가 실행되기 전에 엘리먼트가 얼만큼 '캡처 프레임'을 교차해야하는지를 정의한다_
+
+`IntersectionObserver`에 필요한 설정을 알리기 위해서, 다음과 같이 콜백 함수와 함께 `config` 객체를 옵저버 생성자에 전달한다.
+
+```js
+const config = {
+  root: null, // 'root' 속성이 없거나 'null'로 설정하면 기본 값은 뷰포트(viewport)가 된다.
+  rootMargin: '0px',
+  threshold: 0.5
+};
+let observer = new IntersectionObserver(function(entries) {
+    …
+}, config);
+```
+
+우리는 관찰을 위해 `IntersectionObserver`에 실제 엘리먼트를 전달할 수 있다.
+엘리먼트와 함께 `observe()`를 호출하면 된다.
+
+```js
+…
+const img = document.getElementById('image-to-observe');
+observer.observe(image);
+```
 
 ### IntersectionObserver 콜백
 
