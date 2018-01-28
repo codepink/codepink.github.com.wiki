@@ -332,14 +332,14 @@ const carousel = document.getElementById('carousel');
 let isLeaving = false;
 let observer = new IntersectionObserver(function(entries) {
   entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          isLeaving = true;
-          entry.target.startCarousel();
-        } else if (isLeaving) {
-          isLeaving = false;
-          entry.target.stopCarousel();
-        }
-    });
+    if (entry.isIntersecting) {
+      isLeaving = true;
+      entry.target.startCarousel();
+    } else if (isLeaving) {
+      isLeaving = false;
+      entry.target.stopCarousel();
+    }
+  });
 }
 observer.observe(carousel);
 ```
