@@ -93,7 +93,7 @@ _IntersectionObserver 분석_
 먼저 `IntersectionObserver`가 무엇인지 알아보겠다.
 
 [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)에 따르면
-> IntersectionObserver API는 조상 엘리먼트 또는 최상위 도큐먼트 뷰포트와 타깃 엘리먼트의 교차 영역에서 발생한 변경 사항을 비동기적으로 감시하는 방법을 제공한다.
+> 교차 영역 관찰자 API는 조상 엘리먼트 또는 최상위 도큐먼트 뷰포트와 타깃 엘리먼트의 교차 영역에서 발생한 변경 사항을 비동기적으로 감시하는 방법을 제공한다.
 
 간단히 말해 `IntersectionObserver`는 어떤 엘리먼트가 다른 엘리먼트와 겹쳐진 영역을 비동기적으로 관찰한다.
 `IntersectionObserver`에서 말하는 엘리먼트들에 대해 이야기해보자.
@@ -473,6 +473,46 @@ _우리는 옵저버가 top에서 50px, bottom에서 뷰포트의 55% 사이의 
 
 ## 요약
 
+`IntersectionObserver`는 굉장히 앞선 기술이다.
+이것은 [모던 브라우저에서 꽤 좋은 지원](https://caniuse.com/#search=IntersectionObserver)을 하고 있으며, 기존 브라우저에서 구현하고 싶다면 [폴리필](https://github.com/w3c/IntersectionObserver/tree/master/polyfill)을 사용할 수 있다.
+그러나 결국, `IntersectionObserver`는 성능 향상을 도와주는 것과 동시에 뷰포트에서 엘리먼트를 감지하는 것과 관련된 종류의 모든 작업을 수행하는데 매우 훌륭한 기술이다. 
+
 ### IntersectionObserver는 왜 좋은가?
 
-### 지켜야할 것들
+* `IntersectionObserver`는 비동기 넌블로킹(non-blocking) API다!
+* `IntersectionObserver`는 `scroll` 또는 `resize` 이벤트에서 비용이 큰 이벤트 리스너를 대체한다.
+* `IntersectionObserver`는 `getClientBoundingRect()`처럼 비용이 큰 계산을 수행하기 때문에 직접 계산할 필요가 없다.
+* `IntersectionObserver`는 다른 옵저버들의 구조적 패턴을 따르므로 다른 옵저버의 작업 방식에 익숙하다면 이론적으로 이해하기가 쉽다.
+
+### 염두에 둘 것들
+
+만약에 `IntersectionObserver`의 기능을 `window.addEventListener('scroll')`의 세계와 비교한다면, 옵저버의 단점을 찾기 어려울 것이다.
+대신에 다음 사항들을 염두에 두어라.
+
+* 그렇다, `IntersectionObserver` 비동기 넌블로킹 API다.
+알고 있는 것이 좋다!
+API 자체는 비동기임에도 불구하고 기본적으로 콜백에서 실행되는 코드들은 비동기적으로 실행되지 않는다는 것을 이해하는게 더 중요하다.
+만약 콜백 함수의 계산으로 메인 스레드가 응답하지 않는 경우라면, `IntersectionObserver`으로부터 얻을 수 있는 모든 이점들을 제거할 수 있는 기회가 있다.
+그러나 이건 다른 이야기다.
+* 만약 이미지와 같은 어셋 레이지 로드를 위해 `IntersectionObserver`를 사용한다면, 어셋들을 로드한 후 ` .unobserve(asset)`를 실행한다.
+* `IntersectionObserver`는 도큐먼트의 [포메팅 구조(formatting structure)](https://www.w3.org/TR/CSS2/intro.html#formatting-structure)에 있는 엘리먼트에 대해서만 교차 영역을 감지할 수 있다.
+관찰 가능한 엘리먼트는 박스를 생성하고 레이아웃에 어떻게든 영향을 미친다.
+여기 이해하기 좋은 몇 가지 예제들이 있다.
+  * `display: none`인 엘리먼트는 문제되지 않는다.
+  * `opacity: 0` 또는 `visibility:hidden`은 보이지 않더라도 박스가 생성되므로 감지한다.
+  * 절대적으로 배치된 `width:0px; height:0px`인 엘리먼트는 괜찮다. 하지만 절대적으로 배치된 엘리먼트는 부모 엘리먼트의 경계 _밖_ (음수 margin, 음수 top, 음수 left 등)에 배치된다. 그리고 부모 엘리먼트의 `overflow:hidden` 속성에 의해 가려져서 감지되지 않을 수도 있다. 이 박스는 포메팅 구조의 범위에서 벗어나 있다.
+
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/df80373c-cec8-4ca3-a766-4861f8adc359/intersectionobserver-final-opt.jpg)
+_`IntersectionObserver`: 너는 나를 본다._
+
+굉장히 긴 아티클이지만 여전히 더 볼 것들이 있다.
+관찰자 API에 대한 더 나은 이해와 다른 시각을 얻기 위한 링크들이 여기 있다.
+
+* [Intersection Observer API on MDN](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
+* [IntersectionObserver polyfill](https://github.com/w3c/IntersectionObserver/tree/master/polyfill)
+* [IntersectionObserver polyfill as `npm` module](https://www.npmjs.com/package/intersection-observer)
+* [Lazy-Loading Images with IntersectionObserver [video]](https://www.youtube.com/watch?v=ncYQkOrKTaI) by amazing [Paul Lewis](https://twitter.com/aerotwist)
+* Basic and short (just 01:39), but very informative [introduction to IntersectionObserver [video]](https://www.youtube.com/watch?v=kW_atFXMG98) by [Surma](https://twitter.com/DasSurma)
+
+이번 아티클을 통해 이 기술의 편의성을 알리고 사용할 수 있는 기회를 주고 싶었다.
+이것으로 아티클을 마치며 의미있는 시간이 되었으면 좋겠다.
