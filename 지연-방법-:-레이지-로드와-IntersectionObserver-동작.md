@@ -195,8 +195,8 @@ _`IntersectionObserver`는 관찰되는 모든 엘리먼트들이 등록될 때 
 ```js
 new IntersectionObserver(function(entries, SELF) {…});
 ```
-옵저버 자기 자신을 참조로 가져오는 것(SELF 해당)은 `IntersectionObserver`에 의해 엘리먼트가 처음 감지된 후 일부 엘리먼트 관찰을 중단하려는 많은 시나리오에서 유용하다.
-이미지 레이지 로딩(lazy loading)이나 다른 자원들을 지연시켜 가져오기 등이 이런 시나리오에 해당된다.
+옵저버 자체를 가져오는 것(SELF 해당)은 `IntersectionObserver`에 의해 엘리먼트가 처음 감지된 후 일부 엘리먼트 관찰을 중단하려는 많은 시나리오에서 유용하다.
+이미지 레이지 로드(lazy loading)이나 다른 자원들을 지연시켜 가져오기 등이 이런 시나리오에 해당된다.
 엘리먼트 관찰을 중단하려고 할 때, `IntersectionObserver`은 [unobserve(element-to-stop-observing) 메서드](https://w3c.github.io/IntersectionObserver/#dom-intersectionobserver-unobserve)를 제공한다.
 이 메서드는 관찰되는 엘리먼트(예: 레이지 로드 이미지)에 대해 몇 가지 작업들을 수행한 후에 콜백 함수를 실행할 수 있다.
 
