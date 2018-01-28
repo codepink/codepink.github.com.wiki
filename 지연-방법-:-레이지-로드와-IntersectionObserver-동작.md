@@ -213,7 +213,7 @@ new IntersectionObserver(function(ENTRIES, self) {…});
 이 인터페이스는 관찰된 각 엘리먼트들에 대해 [미리 정의되고(pre-defined) 계산된(pre-calculated) 속성 집합](https://w3c.github.io/IntersectionObserver/#intersection-observer-entry)을 제공한다.
 이제 가장 흥미로운 것들을 살펴보자.
 
-먼저 `IntersectionObserverEntry` 타입의 엔트리들은 세 가지 사각형들의 정보를 제공한다.
+먼저 `IntersectionObserverEntry` 타입의 엔트리들은 세 가지 사각형 정보를 제공한다.
 이 사각형들은 프로세스와 관련된 엘리먼트의 좌표 및 경계를 정의한다.
 
 * `rootBounds`: "캡처 프레임"에 대한 사각형 (`root` + `rootMargin`)
