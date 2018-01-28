@@ -223,7 +223,7 @@ new IntersectionObserver(function(ENTRIES, self) {…});
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/0c9b56a3-5870-42ec-a3b5-0fc85f85aba7/intersectionobserver-entry-rectangles-opt.jpg)
 _IntersectionObserverEntry와 관련된 모든 사각형들은 계산된다._
 
-비동기적으로 계산되는 이 사각형들에 대해 가장 근사한 점은 `getBoundingClientRect()`, `offsetTop`, `offsetLeft`과 [레이아웃 스레싱( layout thrashing)](http://kellegous.com/j/2013/01/26/layout-performance/)을 유발하는 다른 (값 비싼 위치 속성 및 메서드](https://gist.github.com/paulirish/5d52fb081b3570c81e3a) 호출 없이 엘리먼트의 위치와 관련된 중요한 정보들을 제공한다는 것이다.
+비동기적으로 계산되는 이 사각형들에 대해 가장 근사한 점은 `getBoundingClientRect()`, `offsetTop`, `offsetLeft`과 [레이아웃 스레싱(layout thrashing)](http://kellegous.com/j/2013/01/26/layout-performance/)을 유발하는 다른 [값 비싼 위치 관련 속성 및 메서드](https://gist.github.com/paulirish/5d52fb081b3570c81e3a) 호출 없이 엘리먼트의 위치와 관련된 중요한 정보들을 제공한다는 것이다.
 성능에 대한 승리다!
 
 흥미로운 `IntersectionObserverEntry` 인터페이스의 또 다른 속성으로는 `isIntersecting`가 있다.
