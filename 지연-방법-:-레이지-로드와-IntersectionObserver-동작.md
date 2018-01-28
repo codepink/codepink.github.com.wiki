@@ -175,7 +175,7 @@ images.forEach(image => {
 심지어 설정과 일치하지 않는 엘리먼트의 콜백도 있다.
 "글쎄... 내가 예상했던게 아닌데" 처음으로 이것을 경험할 때의 일반적인 생각이다.
 하지만 혼란스러워 하지 않아도 된다.
-페이지가 로드되는 동안 관찰되는 엘리먼트들이 "캡처 프레임"과 어떻게든 교차하고 있다는 것을 의미하지 않기 때문이다.
+페이지가 로드되는 동안 관찰되는 엘리먼트들이 "캡처 프레임"과 어떻게든 교차하고 있다는 것을 의미하지는 않기 때문이다.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/28a48e0b-6106-443a-a3d8-9e3bad6d9c1a/intersectionobserver-devtools-scr-opt.jpg)
 _`IntersectionObserver`는 관찰되는 모든 엘리먼트들이 등록될 때 발생하지만, '캡처 프레임'과 겹쳐진다는 것을 의미하지는 않는다._
