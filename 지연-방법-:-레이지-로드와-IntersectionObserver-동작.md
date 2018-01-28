@@ -10,6 +10,23 @@
 
 ## 옛날부터 존재했었다
 
+어떤 성공한 웹 개발자는 고객들에게 모든 브라우저에서 사이트가 동일하게 보이지 않는다는 것을 확인시켰고 접근성에 대해 걱정했다.
+그리고 그는 [CSS 그리드](https://gridbyexample.com/)의 얼리어답터였다.
+그러나 그의 마음 속 깊은 곳에는 성능에 대한 열정이 있었다.
+그는 지속적으로 자신의 프로젝트를 [최적화, 최소화하, 모니터링하고 심지어 심리적 트릭](https://www.smashingmagazine.com/2018/01/front-end-performance-checklist-2018-pdf-pages/)까지 사용했다.
+
+그러던 어느 날, 그는 이미지와 다른 어셋(Asset, 사용자가 즉시 볼 수 없으며 화면에서 의미있는 콘텐츠를 표시하는데 필수적이지 않은 것들)에 대한 레이지 로드(lazy-loading) 방식을 배우게 되었다.
+이 개발자는 [jQuery 플러그인의 악마 세계](http://www.jquerybyexample.net/2014/02/awesome-jquery-lazy-load-plugins.html)(아마도 `async` 및 `defer` 속성의 나쁜 세상)에 들어서게 되었다.
+어떤 사람들은 그가 악의 주축인 [`scroll` 이벤트 리스너](https://css-tricks.com/snippets/javascript/lazy-loading-images/)의 세계에 직면했다고도 말한다.
+우리는 그가 어디서 어떻게 끝났는지 결국 알지 못할 것이다.
+이 개발자는 완벽하게 허구이며 어떤 개발자와 일치하더라도 우연일 것이다.
+
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/61a1ec8c-ba21-4e89-9863-a50818961950/intersectionobserver-developer-opt.jpg)
+_가상의 웹 개발자_
+
+이제 판도라의 상자가 열렸고 가상의 개발자들은 덜 현실적으로 문제를 만들지 않는다고 말할 수 있다.
+[스크롤 없이 볼 수 있는 콘텐츠의 우선 순위를 정하는 것](https://developers.google.com/speed/docs/insights/PrioritizeVisibleContent)은 속도와 페이지의 가중치 관점에서 웹 프로젝트를 수행하는데에 아주 중요해졌다.
+
 이번 아티클에서 우리는 `scroll`의 어둠에서 벗어나 최신 레이지 로드(lazy-loading) 방식에 대해 이야기할 것이다.
 이미지 레이지 로드 뿐만 아니라 모든 어셋들을 로딩하는 것에 해당한다.
 오늘 우리가 이야기 할 기술은 어셋 레이지 로드 외에도 많은 기능을 제공한다.
@@ -299,13 +316,13 @@ _이미 익숙하지 않은가? 그렇다. `intersectionRatio` 속성은 옵저�
 이제 다음과 같이 페이지의 첫 화면 아래에 자동으로 재생되는 회전식 엘리먼트가 있다고 가정해보자.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/e6047e11-da43-4773-a01f-0c8f133ce726/intersectionobserver-carousel-second-screen-opt.jpg)
-_애플리케이션 아래 부분에 회전되거나 기타 무거운 리프트(heavy-lifting) 기능을 가지고 있을 때, 즉시 부트스트랩/로드하는데 자원이 낭비된다._
+_애플리케이션에서 스크롤 없이 볼 수 있는 영역 아래에 회전되거나 기타 무거운 리프트(heavy-lifting) 기능을 가지고 있으면, 즉시 부트스트랩하거나 로드하는데에 자원이 낭비된다._
 
 회전 실행은 힘든 작업이다.
 일반적으로 자바스크립트 타이머를 포함하거나 엘리먼트를 자동으로 스크롤하는 계산 등이 포함된다.
 이러한 모든 작업들은 메인 스레드를 로드하고, 자동 재생 모드가 끝나면 메인 스레드가 작업이 끝났을 때를 알기가 어렵다.
-첫 화면에서 우선 순위가 높은 컨텐츠에 대해서 이야기를 할 때 [첫 번째 의미있는 페인트(First Meaningful Paint)](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint)와 [상호작용을 위한 시간(Time To Interactive)](https://developers.google.com/web/tools/lighthouse/audits/time-to-interactive)을 가능한 빨리 히트치기를 원할 것이다.
-차단된 메인 스레드는 성능의 병목이 된다.
+첫 화면에서 우선 순위가 높은 콘텐츠에 대해서 이야기를 할 때 [첫 번째 의미있는 페인트(First Meaningful Paint)](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint)와 [상호작용을 위한 시간(Time To Interactive)](https://developers.google.com/web/tools/lighthouse/audits/time-to-interactive)을 가능한 빨리 히트치기를 원할 것이다.
+차단된 메인 스레드는 성능 병목 현상의 원인이 된다.
 
 이러한 문제를 해결하기 위해서 브라우저의 뷰포트에 도달할 때까지 회전 재생을 지연시킬 수 있다.
 이 경우 `IntersectionObserverEntry` 인터페이스의 `isIntersecting` 파라미터에 대한 지식과 예제를 필요로 한다. 
@@ -472,7 +489,7 @@ const config = { rootMargin: '-50px 0px -55% 0px' };
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/daee96d7-7a40-48b4-8b46-e459f59ec2c0/capturing-frame-sections2-opt.jpg)
 
-_우리는 옵저버가 top에서 50px, bottom에서 뷰포트의 55% 사이의 '캡처 프레임'에 들어가는 엘리먼트만 판별하길 원한다._
+_우리는 옵저버가 top에서 50px, bottom에서 뷰포트의 55% 사이의 '캡처 프레임'에 들어가는 엘리먼트만 탐지하길 원한다._
 
 또한 현재 네비게이션 아이템을 강조하려는 경우, 아무 것도 관찰하지 않으면 된다.
 `IntersectionObserver`는 이것을 책임질 것이다.
