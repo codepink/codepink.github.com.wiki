@@ -431,7 +431,7 @@ if (entry.isIntersecting) {
 그냥 소스를 보아라.
 
 03. 마지막 단계: 레이지 로드는 일회성 작업이므로 "캡처 프레임"에 엘리먼트가 들어갈 때마다 이미지를 다운로드할 필요가 없다. 이미 처리된 이미지에 대해 관찰하지 않아야(`unobserve`) 한다.
-코드에서 메모리 누수를 막기 위해, 더 이상 필요로 하지 않는 엘리먼트가 있을 때 일반 이벤트에서 `element.removeEventListener()`로 처리하는 것과 같은 방식이다.
+더 이상 필요로 하지 않는 엘리먼트가 있을 때 코드에서 메모리 누수를 막기 위해 일반 이벤트에서 `element.removeEventListener()`로 처리하는 것과 같은 방식이다.
 
 ```js
 if (entry.isIntersecting) {
