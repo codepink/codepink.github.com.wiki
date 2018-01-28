@@ -538,5 +538,5 @@ _`IntersectionObserver`: 너는 나를 본다._
 * [Lazy-Loading Images with IntersectionObserver [video]](https://www.youtube.com/watch?v=ncYQkOrKTaI) by amazing [Paul Lewis](https://twitter.com/aerotwist)
 * Basic and short (just 01:39), but very informative [introduction to IntersectionObserver [video]](https://www.youtube.com/watch?v=kW_atFXMG98) by [Surma](https://twitter.com/DasSurma)
 
-이번 아티클을 통해 이 기술의 편의성을 알리고 사용할 수 있는 기회를 주고 싶었다.
+이번 아티클을 통해 이 기술의 편리함을 알리고 사용할 수 있는 기회를 주고 싶었다.
 이것으로 아티클을 마치며 의미있는 시간이 되었으면 좋겠다.
