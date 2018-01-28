@@ -10,6 +10,10 @@
 
 ## 옛날부터 존재했었다
 
+이번 아티클에서 우리는 `scroll`의 어둠에서 벗어나 최신 레이지 로드 방식에 대해 이야기할 것이다.
+이미지 레이지 로드 뿐만 아니라 모든 어셋들을 로딩하는 것에 해당한다.
+오늘 우리가 이야기 할 기술은 어셋 레이지 로드 외에도 많은 기능을 제공한다.
+엘리먼트의 가시성에 기반하여 모든 유형의 지연 기능들을 사용자들에게 제공할 수 있다.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/fba25daa-8a96-4af0-84d1-b8141825ce35/intersectionobserver-now-you-see-me-opt.jpg)
 
@@ -23,6 +27,10 @@
 
 * [IntersectionObserver](https://www.w3.org/TR/intersection-observer/#intersection-observer-api)
 * [PerformanceObserver](https://www.w3.org/TR/performance-timeline-2/#the-performanceobserver-interface) ([Performance Timeline Level 2](https://www.w3.org/TR/performance-timeline-2/) 명세의 한 부분)
+
+잠재적인 멤버로는 [FetchObserver](http://docs.w3cub.com/dom/fetchobserver/)가 있다.
+이 옵저버는 현재 개발중이며, 우리를 네트워크 프록시의 영역으로 안내한다.
+하지만 오늘은 프론트엔드 영역에 대해 더 많이 이야기하고 싶다.
 
 ## 옵저버 vs. 이벤트
 
