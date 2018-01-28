@@ -288,7 +288,7 @@ _이미 익숙하지 않은가? 그렇다. `intersectionRatio` 속성은 옵저�
 먼저, `IntersectionObserver` 개념의 기본 원리를 잘 드러내는 예제를 살펴보겠다.
 일단 화면 상에 많은 계산을 해야하는 엘리먼트가 있다고 가정해보자.
 예를 들어 당신이 만든 광고는 실제로 사용자에게 보여질 때만 뷰(view)를 등록해야 한다.
-이제 아래처럼 페이지의 첫 화면 아래에 자동으로 재생되는 회전식 엘리먼트가 있다고 가정해보자.
+이제 다음과 같이 페이지의 첫 화면 아래에 자동으로 재생되는 회전식 엘리먼트가 있다고 가정해보자.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/e6047e11-da43-4773-a01f-0c8f133ce726/intersectionobserver-carousel-second-screen-opt.jpg)
 _애플리케이션 아래 부분에 회전되거나 기타 무거운 리프트(heavy-lifting) 기능을 가지고 있을 때, 즉시 부트스트랩/로드하는데 자원이 낭비된다._
