@@ -262,7 +262,7 @@ let observer = new IntersectionObserver(function(entries) {
 `IntersectionObserverEntry` 인터페이스는 미리 계산된 편리한 속성 중 하나인 `intersectionRatio`를 제공한다.
 이 파라미터는 `isIntersecting`과 같은 목적으로 사용될 수 있으나 값이 불린(boolean) 대신 부동 소수점 수이기 때문에 더 세부적인 제어가 가능하다.
 `intersectionRatio`는 관찰되는 엘리먼트 영역이 "캡처 프레임"에 얼마나 교차되는지의 수치(`intersectionRect` 영역에서 `boundingClientRect` 영역까지 비율)를 나타낸다.
-다시 말해, 위 속성들의 값을 우리가 사각형들로부터 얻어진 정보를 사용해 직접 계산할 수 있다.
+다시 말해, 위 속성들의 값을 사각형에서 얻은 정보를 사용해 우리가 직접 계산할 수 있다.
 그러나 직접 계산하는 것보다 속성을 사용하는 것이 좋다.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/2e750778-9a85-4ab5-8e56-9d8f672eb04d/intersectionobserver-intersectionratio-opt.jpg)
