@@ -47,11 +47,11 @@ _옵저버와 이벤트의 차이는 무엇인가?_
 (경우에 따라 배열에는 한 개의 엔트리만 포함될 수도 있다)
 
 어떤 옵저버(특히 오늘 이야기 하고 있는 것)는 굉장히 편리한 사전 계산된 속성들(pre-computed properties)을 제공한다.
-이 속성들이 없을 경우에는, 일반 이벤트를 사용할 때 성능에 비용이 많이 드는 메서드와 속성들을 사용해 직접 계산했었다.
+이 속성들이 없을 경우에는, 일반 이벤트를 사용할 때 성능에 비용이 많이 드는 메서드와 속성들을 사용해 직접 계산해야 한다.
 이 점을 명확히 하기 위해, 아티클 뒷 부분에서 예제들을 사용할 것이다. 
 
 따라서 누군가가 이벤트 패러다임에서 벗어나기 힘들다고 한다면, 나는 옵저버가 _스테로이드성 이벤트_ 라고 말할 것이다.
-또 다른 설명으로 옵저버는 이벤트의 근사치에 대한 새로운 레벨이다.
+또 다른 설명으로 옵저버는 이벤트와 유사하지만 새로운 수준의 것이다.
 그러나 당신이 그 어떤 것을 선호하던간에, 옵저버는 이벤트를 대체하기 위한 것이 아니라는 것을 알아야 한다.
 옵저버와 이벤트는 둘 다 사용할 수 있는 사례가 충분하며 그들은 공존할 수 있다.
 
@@ -274,14 +274,202 @@ _이미 익숙하지 않은가? 그렇다. `intersectionRatio` 속성은 옵저�
 `event.target`과 마찬가지로 이벤트와 작업할 때 사용된다.
 
 `IntersectionObserverEntry` 인터페이스에 대한 전체 속성 목록은 다음 [명세](https://w3c.github.io/IntersectionObserver/#intersection-observer-entry)에서 확인할 수 있다.
+
+
 ## 가능한 응용 방법
+
+어쩌면 당신은 이 챕터 때문에 아티클을 보았을 것이다.
+복사, 붙여넣기를 위한 코드스니펫을 가지고 있는데 누가 메커니즘에 신경을 쓰겠는가?
+그래서 말로 설명하기보다 코드와 예제로 보여주겠다.
+코드 안에 있는 주석들이 이해하는데에 도움이 되길바란다.
 
 ### 지연 기능
 
-### 자원 레이지 로딩
+먼저, `IntersectionObserver` 개념의 기본 원리를 잘 드러내는 예제를 살펴보겠다.
+일단 화면 상에 많은 계산을 해야하는 엘리먼트가 있다고 가정해보자.
+예를 들어 당신이 만든 광고는 실제로 사용자에게 보여질 때만 뷰(view)를 등록해야 한다.
+이제 아래처럼 페이지의 첫 화면 아래에 자동으로 재생되는 회전식 엘리먼트가 있다고 가정해보자.
+
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/e6047e11-da43-4773-a01f-0c8f133ce726/intersectionobserver-carousel-second-screen-opt.jpg)
+_애플리케이션 아래 부분에 회전되거나 기타 무거운 리프트(heavy-lifting) 기능을 가지고 있을 때, 즉시 부트스트랩/로드하는데 자원이 낭비된다._
+
+회전 실행은 힘든 작업이다.
+일반적으로 자바스크립트 타이머를 포함하거나 엘리먼트를 자동으로 스크롤하는 계산 등이 포함된다.
+이러한 모든 작업들은 메인 스레드를 로드하고, 자동 재생 모드가 끝나면 메인 스레드가 작업이 끝났을 때를 알기가 어렵다.
+첫 화면에서 우선 순위가 높은 컨텐츠에 대해서 이야기를 할 때 [첫 번째 의미있는 페인트(First Meaningful Paint)](https://developers.google.com/web/tools/lighthouse/audits/first-meaningful-paint)와 [상호작용을 위한 시간(Time To Interactive)](https://developers.google.com/web/tools/lighthouse/audits/time-to-interactive)을 가능한 빨리 히트치기를 원할 것이다.
+차단된 메인 스레드는 성능의 병목이 된다.
+
+이러한 문제를 해결하기 위해서 브라우저의 뷰포트에 도달할 때까지 회전 재생을 지연시킬 수 있다.
+이 경우 `IntersectionObserverEntry` 인터페이스의 `isIntersecting` 파라미터에 대한 지식과 예제를 필요로 한다. 
+
+```js
+const carousel = document.getElementById('carousel');
+let isLeaving = false;
+let observer = new IntersectionObserver(function(entries) {
+  entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          isLeaving = true;
+          entry.target.startCarousel();
+        } else if (isLeaving) {
+          isLeaving = false;
+          entry.target.stopCarousel();
+        }
+    });
+}
+observer.observe(carousel);
+```
+
+여기에서 회전 엘리먼트가 뷰포트에 나타났을 때만 회전을 재생한다.
+`IntersectionObserver` 초기화 시 `config` 객체가 전달되지 않았음에 주목하라.
+이는 기본 설정 옵션에 의존한다는 것을 의미한다.
+회전 엘리먼트가 뷰포트에서 사라지면, 더 이상 중요하지 않은 엘리먼트에 대한 자원을 낭비하지 않기 위해 회전 재생을 멈춰야 한다.
+
+### 어셋 레이지 로드(LAZY LOADING OF ASSETS)
+
+이것은 아마도 `IntersectionObserver`에 대한 가장 명백한 사용 사례일 것이다.
+지금 당장 필요로 하지 않는 무언가를 다운로드 하기 위해 사용자가 자원을 낭비하는 것을 원하지 않는다.
+레이지 로드 방식은 당신의 사용자들에게 큰 이익을 줄 것이다.
+즉, 사용자는 다운로드 할 필요가 없고 모바일 디바이스에서는 현재 필요하지 않은 쓸모 없는 정보를 파싱 또는 컴파일할 필요가 없다.
+당연히 이는 애플리케이션 성능에도 도움이 될 것이다.
+
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/5d01eaff-5c1d-40fd-ba02-16a4fc32aec5/intersectionobserver-gallery-second-screen-opt.jpg)
+_첫 화면 아래에 위치한 이미지처럼 레이지 로드된 어셋들 - `IntersectionObserver`의 가장 명확한 응용 방식_
+
+이전에는 사용자가 화면에 요소들을 표시할 때까지 다운로드 및 자원 처리를 지연시키기 위해, `scroll`과 같은 이벤트에서 이벤트 리스너를 처리했었다.
+이렇게하면 리스너가 굉장히 많이 발생한다는 문제가 있다.
+그래서 우리는 쓰로틀링(throttling) 또는 콜백 실행을 디바운싱(debouncing)하는 개념을 생각해냈다.
+그러나 이러한 방법들은 우리가 정말로 필요할 때 쓰로틀링, 디바운싱을 막는 메인 스레드에 많은 부담을 주었다.
+
+레이지 로드에서 `IntersectionObserver`로 돌아가보자.
+우리는 계속 무엇을 지켜야 하는가?
+[간단한 레이지 로드 이미지 예제](https://codepen.io/mishunov/full/qpmWYP)를 살펴보자.
+
+"세 번째 화면" 영역으로 페이지를 천천히 스크롤해 보고 오른쪽 상단 코너의 모니터링 창(코드펜 예제에서 검은색 상자 해당)을 보아라.
+모니터링 창 지금까지 다운로드 한 이미지의 수를 알 수 있다.
+
+이 작업을 위한 HTML 마크업 핵심에는 간단한 이미지 시퀀스가 있다.
+
+```html
+…
+<img data-src="https://blah-blah.com/foo.jpg">
+…
+```
+
+보다시피 이미지에 `src` 속성이 없다.
+일단 브라우저가 `src` 속성을 확인하면, 우리의 의도와 다르게 즉시 이미지 다운로드를 시작한다.
+그래서 이미지에 HTML로 이 속성을 넣으면 안되고, 대신에 `data-src` 처럼 `data-` 속성을 사용한다.
+
+이 해결 방법의 또 다른 부분은 자바스크립트다.
+주요 부분에 초점을 맞춰보자.
+
+```js
+const images = document.querySelectorAll('[data-src]');
+const config = { … };
+
+let observer = new IntersectionObserver(function (entries, self) {
+  entries.forEach(entry => {
+      if (entry.isIntersecting) { … }
+  });
+}, config);
+images.forEach(image => { observer.observe(image); });
+```
+
+구조적으로 이 예제에는 새로운 것이 없다.
+이전에 보았던 것들을 다루겠다.
+
+* `data-src` 속성들로 메세지를 얻을 수 있다.
+* `config` 설정: "캡처 프레임"을 확장하여 뷰포트보다 조금 아래에 위치한 엘리먼트를 감지할 때 사용한다.
+* `config` 객체와 함께 `IntersectionObserver` 생성한다.
+* `IntersectionObserver`가 관찰할 수 있도록 이미지들을 반복해서 관찰 엘리먼트로 추가한다.
+
+흥미로운 부분은 엔트리드이 실행된 콜백 함수 안에서 발생한다.
+세 가지 단계가 포함되어 있다.
+
+01. 먼저 "캡처 프레임"에 실제로 교차된 아이템들만 처리한다. 아래 코드에 해당된다.
+
+```js
+entries.forEach(entry => {
+  if (entry.isIntersecting) { … }
+});
+```
+
+02. 그리고 `data-src`를 사용해 이미지를 실제 `<img src="…">`로 변환하여 엔트리를 처리한다.
+
+```js
+if (entry.isIntersecting) {
+  preloadImage(entry.target);
+  …
+}
+```
+이렇게하면 브라우저가 마침내 이미지를 다운로드한다.
+`preloadImage()`는 여기서 언급할 필요도 없을 만큼 굉장히 간단한 함수다.
+그냥 소스를 봐라.
+
+03. 마지막 단계: 레이지 로드는 일회성 작업이므로 "캡처 프레임"에 엘리먼트가 들어갈 때마다 이미지를 다운로드할 필요가 없다. 이미 처리된 이미지에 대해 관찰하지 않아야(`unobserve`) 한다.
+코드에서 메모리 누수를 막기 위해, 더 이상 필요로 하지 않는 엘리먼트가 있을 때 일반 이벤트에서 `element.removeEventListener()`로 처리하는 것과 같은 방식이다.
+
+```js
+if (entry.isIntersecting) {
+  preloadImage(entry.target);
+  // 옵저버가 콜백에 자체(self) 전될되었다.
+  self.unobserve(entry.target);
+}
+```
+
+참고: `unobserve(event.target)` 대신에 ` disconnect()`를 호출할 수도 있다.
+이 메서드는 `IntersectionObserver` 연결을 완벽하게 해제하고 더 이상 이미지를 관찰하지 않는다.
+이것은 옵저버가 관찰하는 것이 유일한 것일 때 유용하다.
+우리 예제의 경우, 옵저버가 이미지를 계속 모니터링 해야하므로 연결을 끊으면 안된다.
+
+[예제](https://codepen.io/mishunov/pen/qpmWYP)를 포크한 다음 다른 설정과 옵션을 가지고 놀아보자.
+레이지 로드를 하려는 경우 __언급할 흥미로운 점__이 하나 있다.
+관찰되는 엘리먼트에 의해 생성된 박스(box)를 항상 신경쓰고 있어야 한다.
+위 예제를 살펴보면, 41-47번째 줄에서 `min-height: 100px`를 포함해 이미지에 대한 CSS에 중복된 스타일이 포함되어 있음을 알 수 있다.
+이것은 일부 수직 치수(vertical dimension)를 이미지 플레이스홀더(`src` 속성 없이 `<img>`)를 주기 위해 처리되었다.
+무엇 때문일까?
+
+* 수직 치수가 없으면 모든 `<img>` 태그는 0x0 사이즈의 박스를 생성한다.
+* `<img>` 태그는 기본적으로 `inline-block` 박스를 생성하기 때문에, 모든 0x0 사이즈 박스들은 같은 줄에 나란히 정렬된다.
+* 이는 `IntersectionObserver`는 모든 이미지들을 한꺼번에 등록하여 최적의 결과를 제공하지 않는다는 것을 의미한다. 
+
 
 ### 현재 영역 강조
 
+역시 `IntersectionObserver`는 레이지 로드보다 더 좋다.
+`IntersectionObserver` 기술로 `scroll` 이벤트를 교체하는 [다른 예제](https://codepen.io/mishunov/full/opeRdL)가 여기 있다.
+여기에도 꽤나 일반적인 시나리오가 있다.
+고정된 네비게이션 바에서 도큐먼트의 스크롤 위치를 기반으로 현재 영역을 강조하려고 할 때 사용될 수 있다.
+
+이것은 이미지 레이지 로드에 대한 예제와 유사하다.
+그리고 예외를 제외하고 구조적으로 동일한 기본 구조를 가진다.
+
+* 이미지 대신 페이지의 영역을 관찰한다.
+* 콜백에서 엔트리들을 처리하기 위한 다른 함수(`intersectionHandler(entry)`)를 가진다.
+그러나 이것은 그다지 흥미롭지 않다. CSS 클래스 토글링으로 처리할 수 있다.
+
+여기서 흥미로운 점은 `config` 객체이다.
+
+```js
+const config = { rootMargin: '-50px 0px -55% 0px' };
+Copied!
+```
+
+왜 `rootMargin`의 기본 값이 `0px`이 아닐까?
+현재 영역을 강조하는 것은 이미지 레이지 로드와 매우 다르기 때문이다.
+레이지 로드에서는 이미지를 보기 전에 로드를 시작해야 한다.
+따라서 하단(bottom)에서부터 50px 크기로 "캡처 프레임"을 확장했었다.
+반대로 현재 영역을 강조하려면, 영역이 실제로 화면 상에 보여야 한다.
+뿐만 아니라 사용자가 실제로 이 섹션을 읽거나 읽는다는 것을 보장해야 한다.
+그래서 활성화된 영역을 선언하기 전에 하단에서부터 뷰포트의 절반 보다 조금 더 작게 영역이 배치되어야 한다.
+또한 네비게이션 바 높이도 고려해야되므로 "캡처 프레임"에서 네비게이션 바 높이를 제거한다.
+
+![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/daee96d7-7a40-48b4-8b46-e459f59ec2c0/capturing-frame-sections2-opt.jpg)
+
+_우리는 옵저버가 top에서 50px, bottom에서 뷰포트의 55% 사이의 '캡처 프레임'에 들어가는 엘리먼트만 판별하길 원한다._
+
+또한 현재 네비게이션 아이템을 강조하려는 경우, 아무 것도 관찰하지 않으면 된다.
+`IntersectionObserver`는 이것을 책임질 것이다.
+여기서는 `disconnect()`, `unobserve()`는 필요 없다.
 
 ## 요약
 
