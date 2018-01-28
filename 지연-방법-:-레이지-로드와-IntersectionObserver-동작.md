@@ -111,7 +111,7 @@ _IntersectionObserver 분석_
 다음과 같이 관찰하려는 엘리먼트는 `root`의 DOM 트리 안에 "존재해야" 한다.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/7f063b78-a149-44e8-af19-750d2ce489dd/intersectionobserver-props-root-opt.jpg) 
-_`root` 속성은 어떤 엘리먼트에 대한 '캡처 프레임'을 초기화한다_
+_`root` 속성은 어떤 엘리먼트에 대한 '캡처 프레임'을 초기화한다._
 
 * `rootMargin`: `root` 엘리먼트 주변의 마진(margin)을 말한다.
 마진은 `root`의 디멘전(dimension)이 충분하지 않을 때 "캡처 프레임"을 _확장_ 또는 _축소_ 한다.
@@ -134,7 +134,7 @@ _`rootMargin` 속성은 `root`에 정의된 '캡처 프레임'을 확장/축소�
     * 엘리먼트의 100%가 "캡체 프레임" 안에 있을 때 반응한다. 이것은 정확하게 `threshold: 0`일 때와 반대된다.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/bb5097c3-01db-40d4-b3ef-f5032d00e5ca/intersectionobserver-props-threshold-copy-opt.jpg)
-_`threshold` 속성은 옵저버가 실행되기 전에 엘리먼트가 얼만큼 '캡처 프레임'을 교차해야하는지를 정의한다_
+_`threshold` 속성은 옵저버가 실행되기 전에 엘리먼트가 얼만큼 '캡처 프레임'을 교차해야하는지를 정의한다._
 
 `IntersectionObserver`에 필요한 설정을 알리기 위해서, 다음과 같이 콜백 함수와 함께 `config` 객체를 옵저버 생성자에 전달한다.
 
@@ -178,7 +178,7 @@ images.forEach(image => {
 페이지가 로드되는 동안 관찰되는 엘리먼트들이 "캡처 프레임"과 어떻게든 교차하고 있다는 것을 의미하지 않기 때문이다.
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/28a48e0b-6106-443a-a3d8-9e3bad6d9c1a/intersectionobserver-devtools-scr-opt.jpg)
-_`IntersectionObserver`는 관찰되는 모든 엘리먼트들이 등록될 때 발생하지만, '캡처 프레임'과 겹쳐진다는 것을 의미하지는 않는다_
+_`IntersectionObserver`는 관찰되는 모든 엘리먼트들이 등록될 때 발생하지만, '캡처 프레임'과 겹쳐진다는 것을 의미하지는 않는다._
 
 이것은 이 엘리먼트에 대한 엔트리가 초기화되고, 이제는 `IntersectionObserver`에 의해 제어되고 있다는 것을 의미한다.
 이렇게하면 콜백 함수에 로직을 추가할 수 있다.
@@ -221,7 +221,7 @@ new IntersectionObserver(function(ENTRIES, self) {…});
 * `intersectionRect`: 관찰되는 엘리먼트가 겹치는 "캡처 프레임" 영역
 
 ![](https://res.cloudinary.com/indysigner/image/fetch/f_auto,q_auto/w_1200/https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/0c9b56a3-5870-42ec-a3b5-0fc85f85aba7/intersectionobserver-entry-rectangles-opt.jpg)
-_ IntersectionObserverEntry와 관련된 모든 사각형들은 계산된다_
+_IntersectionObserverEntry와 관련된 모든 사각형들은 계산된다._
 
 비동기적으로 계산되는 이 사각형들에 대해 가장 근사한 점은 `getBoundingClientRect()`, `offsetTop`, `offsetLeft`과 [레이아웃 스레싱( layout thrashing)](http://kellegous.com/j/2013/01/26/layout-performance/)을 유발하는 다른 (값 비싼 위치 속성 및 메서드](https://gist.github.com/paulirish/5d52fb081b3570c81e3a) 호출 없이 엘리먼트의 위치와 관련된 중요한 정보들을 제공한다는 것이다.
 성능에 대한 승리다!
