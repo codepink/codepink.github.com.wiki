@@ -18,7 +18,7 @@
 
 2017년은 브라우저에서 내장된 도구들이 굉장히 좋았던 해였다.
 이 도구들은 많은 수고를 들이지 않고 코드베이스의 스타일과 품질을 개선하는데에 도움을 주었다.
-요즘 웹은 옵저버 인터페이스의 잘 정의된 접근 방식에 기반해 산발적인 해결 방법에서 벗어나려는 것처럼 보인다.
+요즘 웹은 잘 정의된 옵저버 인터페이스의 접근 방식에 기반해 산발적인 해결 방법에서 벗어나려는 것처럼 보인다.
 지원이 잘 되는 [MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver)는 모던 브라우저에 빠르게 채택된 다음 옵저버들을 가족으로 맞이하게 되었다.
 
 * [IntersectionObserver](https://www.w3.org/TR/intersection-observer/#intersection-observer-api)
