@@ -114,7 +114,7 @@ _IntersectionObserver 분석_
 _`root` 속성은 어떤 엘리먼트에 대한 '캡처 프레임'을 초기화한다._
 
 * `rootMargin`: `root` 엘리먼트 주변의 마진(margin)을 말한다.
-마진은 `root`의 디멘전(dimension)이 충분하지 않을 때 "캡처 프레임"을 _확장_ 또는 _축소_ 한다.
+마진은 `root`의 치수(dimension)가 충분하지 않을 때 "캡처 프레임"을 _확장_ 또는 _축소_ 한다.
 이 옵션에 대한 값은 CSS의 `margin`과 유사하게 `rootMargin: '50px 20px 10px 40px'` (top, right bottom, left)와 같이 설정한다.
 `rootMargin: '50px'`처럼 축약형으로 값을 설정할 수도 있고 `px` 또는 `%`로 나타낼 수 있다.
 `rootMargin: '0px'`이 기본 값이다.
