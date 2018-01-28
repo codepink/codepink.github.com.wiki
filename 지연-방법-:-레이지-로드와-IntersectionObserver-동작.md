@@ -451,7 +451,6 @@ if (entry.isIntersecting) {
 
 ```js
 const config = { rootMargin: '-50px 0px -55% 0px' };
-Copied!
 ```
 
 왜 `rootMargin`의 기본 값이 `0px`이 아닐까?
