@@ -45,3 +45,31 @@ With the plugin installed when I run build for production again,
 * lodash
 
 ![](https://cdn-images-1.medium.com/max/2400/1*5LbshDHOBRCDGtpjED6ACA.png)
+
+
+## Lodash 크기 줄이기
+
+Lodash는 번들의 70.74kb를 차지했다. Lodash는 프레임워크의 모든 애플리케이션에서 두 곳에서만 사용된다. 이는 단지 2개 메서드 때문에 번들 크기의 많은 양이 차지되는 것이다.
+
+![](https://cdn-images-1.medium.com/max/1600/1*-UglvHdNYShBloaef9ldmQ.png)
+
+lodash뿐만 아니라 vue-lodash도 가져오고 있었다. 문제를 해결할 첫 번째 순서는 package.json에서필요하지 않은 vue-lodash를 제거하는 것이다.
+
+다음 순서는 lodash 전체 라이브러리를 가져오는 대신 필요한 2개 메서드만 가져오도록 하는 것이다. 우리는 `cloneDeep`과 `sortBy`를 사용하고 있었다. lodash 전체 라이브러리를 가져오던 초기 호출 방식을 변경했다.
+
+```js
+import _ from 'lodash';
+```
+
+import 구문을 lodash에서 lodash/core로 변경해 필요한 2개 메서드만 가져오도록 변경했다.
+
+이러한 변경은 번들 파일 크기를 2.48MB에서 2.42MB로 줄여주었다. 다음 이미지는 줄어든 번들 크기를 보여준다.
+
+![](https://cdn-images-1.medium.com/max/2400/1*6RwqQS1Iepyvraw1u2vfjw.png)
+
+애널라이저에서 번들 파일의 부분으로 lodash 자체의 크기를 볼 수 있다.
+
+![](https://cdn-images-1.medium.com/max/1600/1*4vDduy8g05Ns1BayqwQ8cw.png)
+
+
+## moment.js 크기 줄이기
