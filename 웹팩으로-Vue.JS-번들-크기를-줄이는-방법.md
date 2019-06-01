@@ -16,7 +16,7 @@ Vue는 번들 된 각 에셋의 크기가 244 KiB를 초과하지 않을 것을 
 
 ## 크기가 큰 번들 파일의 원인은 무엇인가?
 
-먼저 크기가 큰 번들 파일의 원인을 찾는 것이 필요했다. 원인을 찾기 위해 webpack-bundle-analyzer를 설치했다. 이 플러그인은 각 번들 아이템의 크기를 시각적 가이드로 제공해준다.
+먼저 크기가 큰 번들 파일의 원인을 알아야 했다. 원인을 찾기 위해 webpack-bundle-analyzer를 설치했다. 이 플러그인은 각 번들 아이템의 크기를 시각적인 가이드로 제공해준다.
 
 ```sh
 npm install --save-dev webpack-bundle-analyzer
@@ -35,9 +35,7 @@ module.exports = {
 };
 ```
 
-With the plugin installed when I run build for production again,
-
-플러그인을 설치하고 상용 빌드를 다시 실행하면 번들 파일 크기가 2.48MB로 나온다. 이미지에서 큰 용량의 범인을 명확하게 알 수 있다.
+플러그인을 설치하고 상용 빌드를 다시 실행하면 번들 파일 크기가 2.48MB로 나온다. 이미지를 보면 큰 용량의 범인을 명확히 알 수 있다.
 
 * vue-echarts
 * vuetify
@@ -49,13 +47,13 @@ With the plugin installed when I run build for production again,
 
 ## Lodash 크기 줄이기
 
-Lodash는 번들 파일의 70.74kb를 차지했다. Lodash는 프레임워크의 모든 애플리케이션에서 두 곳에서만 사용된다. 이는 단지 2개 메서드 때문에 번들 크기의 많은 양이 차지되는 것이다.
+Lodash는 번들 파일의 70.74kb를 차지하고 있었다. Lodash는 프레임워크의 모든 애플리케이션에서 두 곳에서만 사용된다. 단지 2개 메서드 때문에 번들 크기의 많은 양이 차지되고 있다.
 
 ![](https://cdn-images-1.medium.com/max/1600/1*-UglvHdNYShBloaef9ldmQ.png)
 
-lodash뿐만 아니라 vue-lodash도 가져오고 있었다. 문제를 해결할 첫 번째 순서는 package.json에서필요하지 않은 vue-lodash를 제거하는 것이다.
+lodash뿐만 아니라 vue-lodash도 가져오고 있었다. 문제를 해결하는 첫 번째 단계는 필요하지 않은 vue-lodash를 package.json에서 제거하는 것이었다.
 
-다음 순서는 lodash 전체 라이브러리를 가져오는 대신 필요한 2개 메서드만 가져오도록 하는 것이다. 우리는 `cloneDeep`과 `sortBy`를 사용하고 있었다. lodash 전체 라이브러리를 가져오던 초기 호출 방식을 변경했다.
+다음 단계는 lodash 전체 라이브러리를 가져오는 대신 필요한 2개 메서드만 가져오도록 하는 것이다. 우리는 `cloneDeep`과 `sortBy`를 사용하고 있었다. lodash 전체 라이브러리를 가져오던 초기 호출 방식을 변경했다.
 
 ```js
 import _ from 'lodash';
@@ -63,33 +61,47 @@ import _ from 'lodash';
 
 import 구문을 lodash에서 lodash/core로 변경해 필요한 2개 메서드만 가져오도록 변경했다.
 
-이러한 변경으로 번들 파일 크기가 2.48MB에서 2.42MB로 줄어들었다. 이미지는 줄어든 번들 크기를 보여준다.
+이러한 변경으로 번들 파일 크기가 2.48MB에서 2.42MB로 줄어들었다. 다음 이미지는 현재 줄어든 번들 크기를 보여준다.
 
 ![](https://cdn-images-1.medium.com/max/2400/1*6RwqQS1Iepyvraw1u2vfjw.png)
 
-애널라이저에서 번들 파일의 부분으로 lodash 자체의 크기를 볼 수 있다.
+그리고 여기서 번들 파일의 부분으로 lodash 자체 크기를 볼 수 있다.
 
 ![](https://cdn-images-1.medium.com/max/1600/1*4vDduy8g05Ns1BayqwQ8cw.png)
 
 
 ## moment.js 크기 줄이기
 
-Moment.js는 번들 파일에서 234.36KB를 차지했다. 이전 이미지를 보면 지원하는 모든 언어에 대한 국제화 로케일이 압도적으로 큰 용량을 차지한 것을 볼 수 있다. 우리 번들 파일에서는 moment.js의 전체를 사용하지 않으므로 불필요한 용량을 차지할 뿐이다.
+Moment.js는 번들 파일에서 234.36KB를 차지하고 있었다. 이전 이미지를 보면 지원하는 모든 언어에 대한 국제화 로케일이 압도적으로 큰 용량을 차지한 것을 볼 수 있다. 번들 파일에서는 moment.js 전체를 사용하지 않으므로 불필요한 용량을 차지할 뿐이다.
  
-운좋게도 이를 제거할 수 있다. 다음 호출로 moment.js 전체를 가져오는 것을 대신,
+다행히도 이를 제거할 수 있다. 다음 호출로 moment.js 전체를 가져오는 대신,
 
 ```js
 import moment form 'moment';
 ```
 
-이 호출로 날짜 계산 코드만 가져올 수 있다.
+이 호출을 통해서 날짜 조작 코드만 가져올 수 있다.
 
 ```js
 import moment from 'moment/src/moment'
 ```
 
-There is a catch in making this replacement at least in our codebase.
+하지만 우리의 코드베이스에서 적이도 이 대체 코드를 만드는 것만으로는 어려움이 있다. 코드의 18곳에서 moment.js를 가져오고 있었다. 전체 검색을 해서 코드를 변경할 수 있었다. 그러나 프레임워크에 새 애플리케이션을 추가할 경우, 개발자가 기본 호출을 사용하여 moment.js를 가져올 수 있다. 그렇게 하면 우리는 또 다시 모든 국제화 로케일을 가져오게 된다.
 
+그래서 트레이드오프로 웹팩에서 숏컷 별칭을 만들었다. 숏컷은 ‘moment’를 ‘moment/src/moment’로 가져오는 모든 호출을 대체한다. resolve 옵션을 사용하고 별칭을 설정하여 vue.config.js 파일에 별칭을 추가할 수 있다. 다음은 필자가 설정한 vue.config.js 파일이다.
 
-There are 18 places where moment.js is imported in the code. I could have done a global search and replace in the code. But if we add a new application to the framework it is quite possible a developer would use the default call to import moment.js. If they do that then we would be back with importing all the internationalization locales again.
+![](https://cdn-images-1.medium.com/max/1600/1*T-fNGuJQmvd9T-lC-9V9EA.png)
 
+현재 상용 빌드를 실행하면 번들 파일 크기가 2.22MB로 줄어들었다.
+
+![](https://cdn-images-1.medium.com/max/2400/1*jUu4bPp3xygmCUfgEayMIA.png)
+
+이미지에서 moment.js를 보면 국제화 로케일이 더 이상 로드되지 않는 것을 볼 수 있다.
+
+moment.js에서 로케일을 제거하면, 서버를 실행할 때마다 코드에서 `./locale`를 찾을 수 없다고 에러가 발생한다. 이 문제에 대해서 찾아보니 이전부터 있었던 moment.js의 노운 이슈인 것을 알게되었다. moment.js는 로케일을 항상 로드한다고 가정한다. 날짜 조작 기능만 로드할 수는 없다.
+
+이를 해결하기 위해 빌트인 웹팩 플러그인 IgnorePlugin을 사용해 이 메시지를 무시했다. 다음은 필자가 vue.config.js 파일에 추가한 플러그인 코드다.
+
+```js
+new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/)
+```
