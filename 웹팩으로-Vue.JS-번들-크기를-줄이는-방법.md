@@ -2,7 +2,7 @@
 
 > 원문 : https://medium.com/js-dojo/how-to-reduce-your-vue-js-bundle-size-with-webpack-3145bf5019b7
 
-필자는 Stanley Black & Decker의 Industry 4.0 팀에서 일하고 있다. 최근 우리 팀은 세계적인 Stanley의 제조 공장을 위해 앱 스토어와 같은 것을 만들었다. 공장은 온라인 시장에 방문하여 해당 지역에서 생산하는 제품을 기반으로 필요한 애플리케이션을 선택할 수 있다. 이렇게 하면 공장을 돌리기 위해 모든 애플리케이션을 함께 번들로 묶은 커스텀 빌드가 만들어진다. 그러나 이렇게 많은 양의 애플리케이션을 번들로 묶어 상용 Vue를 빌드하면 크기가 초과되었다는 경고가 여러 번 나타난다.
+필자는 Stanley Black & Decker의 Industry 4.0 팀에서 일하고 있다. 최근 우리 팀은 세계적인 Stanley의 제조 공장을 위해 앱 스토어와 같은 것을 만들었다. 공장은 온라인 시장에 방문하여 해당 지역에서 생산하는 제품을 기반으로 필요한 애플리케이션을 선택할 수 있다. 이렇게 하면 공장을 돌리기 위해 모든 애플리케이션을 함께 번들로 묶은 커스텀 빌드가 만들어진다. 그러나 이렇게 많은 양의 애플리케이션을 번들로 묶어 Vue를 프러덕션 빌드하면 크기가 초과되었다는 경고가 여러 번 나타난다.
 
 
 ## 초기 빌드 크기 
@@ -35,7 +35,7 @@ module.exports = {
 };
 ```
 
-플러그인을 설치하고 상용 빌드를 다시 실행하면 번들 파일 크기가 2.48MB로 나온다. 이미지를 보면 큰 용량의 범인을 명확히 알 수 있다.
+플러그인을 설치하고 프러덕션 빌드를 다시 실행하면 번들 파일 크기가 2.48MB로 나온다. 이미지를 보면 큰 용량의 범인을 명확히 알 수 있다.
 
 * vue-echarts
 * vuetify
@@ -92,7 +92,7 @@ import moment from 'moment/src/moment'
 
 ![](https://cdn-images-1.medium.com/max/1600/1*T-fNGuJQmvd9T-lC-9V9EA.png)
 
-현재 상용 빌드를 실행하면 번들 파일 크기가 2.22MB로 줄어들었다.
+현재 프러덕션 빌드를 실행하면 번들 파일 크기가 2.22MB로 줄어들었다.
 
 ![](https://cdn-images-1.medium.com/max/2400/1*jUu4bPp3xygmCUfgEayMIA.png)
 
@@ -105,3 +105,34 @@ moment.js에서 로케일을 제거하면, 서버를 실행할 때마다 코드�
 ```js
 new webpack.IgnorePlugin(/^\.\/locale$/, /moment$/)
 ```
+
+## Vuetify.js 크기 줄이기
+
+
+## vue-echarts 크기 줄이기
+
+Vue-echarts는 필자의 번들 파일에서 그다지 크지 않은 요소이다. Vue-echarts는 echarts 위에서 실행된다. Vuetify와 같이 Vue-echarts, echarts도 구버전을 실행하고 있다. 두 모듈을 최신 버전으로 업그레이드 하기 위해 다음 명령어를 실행한다.
+
+```js
+npm install echarts vue-echarts --save
+```
+
+필자는 vue-echarts의 깃헙 레포를 조사하다가 클로즈 된 이슈들 중에서 다음 내용을 찾았다. 최신 버전의 vue-echarts를 사용하면 가져오는 코드를 변경해 더 작은 크기의 번들을 로드할 수 있다. 이전에는 이렇게 vue-echarts를 가져오고 있었는데,
+
+```js
+import ECharts from 'vue-echarts';
+```
+
+이렇게 변경했다.
+
+```js
+import ECharts from 'vue-echarts/components/ECharts.vue';
+```
+
+프러덕션 빌드를 실행하면 번들 파일 크기는 1.28MB로 줄어든다.
+
+![](https://cdn-images-1.medium.com/max/2400/1*dI1qMH7z5jKaTGMtGsvHSg.png)
+
+## 결론
+
+
