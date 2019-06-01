@@ -59,7 +59,7 @@ lodash뿐만 아니라 vue-lodash도 가져오고 있었다. 문제를 해결하
 import _ from 'lodash';
 ```
 
-import 구문을 lodash에서 lodash/core로 변경해 필요한 2개 메서드만 가져오도록 변경했다.
+lodash에서 lodash/core로 import 구문을 변경해 필요한 2개 메서드만 가져오도록 변경했다.
 
 이러한 변경으로 번들 파일 크기가 2.48MB에서 2.42MB로 줄어들었다. 다음 이미지는 현재 줄어든 번들 크기를 보여준다.
 
