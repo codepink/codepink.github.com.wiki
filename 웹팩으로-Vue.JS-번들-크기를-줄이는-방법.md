@@ -49,7 +49,7 @@ With the plugin installed when I run build for production again,
 
 ## Lodash 크기 줄이기
 
-Lodash는 번들의 70.74kb를 차지했다. Lodash는 프레임워크의 모든 애플리케이션에서 두 곳에서만 사용된다. 이는 단지 2개 메서드 때문에 번들 크기의 많은 양이 차지되는 것이다.
+Lodash는 번들 파일의 70.74kb를 차지했다. Lodash는 프레임워크의 모든 애플리케이션에서 두 곳에서만 사용된다. 이는 단지 2개 메서드 때문에 번들 크기의 많은 양이 차지되는 것이다.
 
 ![](https://cdn-images-1.medium.com/max/1600/1*-UglvHdNYShBloaef9ldmQ.png)
 
@@ -73,3 +73,23 @@ import 구문을 lodash에서 lodash/core로 변경해 필요한 2개 메서드�
 
 
 ## moment.js 크기 줄이기
+
+Moment.js는 번들 파일에서 234.36KB를 차지했다.이미지를 보면 국제화 처리 부분이 압도적으로 큰 용량을 차지한 것을 볼 수 있다. 우리는 moment.js를 전혀 사용하지 않으므로 이것은 번들 파일에서 불필요한 용량을 차지한다.
+ 
+운좋게도 이를 제거할 수 있다. 다음 호출로 moment.js 전체를 가져오는 것을 대신,
+
+```js
+import moment form 'moment';
+```
+
+이 호출로 날짜 계산 코드만 가져올 수 있다.
+
+```js
+import moment from 'moment/src/moment'
+```
+
+There is a catch in making this replacement at least in our codebase.
+
+
+There are 18 places where moment.js is imported in the code. I could have done a global search and replace in the code. But if we add a new application to the framework it is quite possible a developer would use the default call to import moment.js. If they do that then we would be back with importing all the internationalization locales again.
+
