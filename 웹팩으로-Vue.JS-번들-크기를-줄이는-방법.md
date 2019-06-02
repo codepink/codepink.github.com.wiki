@@ -51,7 +51,7 @@ Lodash는 번들 파일의 70.74kb를 차지하고 있었다. Lodash는 프레�
 
 ![](https://cdn-images-1.medium.com/max/1600/1*-UglvHdNYShBloaef9ldmQ.png)
 
-lodash뿐만 아니라 vue-lodash도 가져오고 있었다. 문제를 해결하는 첫 번째 단계는 필요하지 않은 vue-lodash를 package.json에서 제거하는 것이었다.
+lodash뿐만 아니라 vue-lodash도 가져오고 있었다. 문제를 해결하는 첫 번째 단계는 필요하지 않은 vue-lodash를 package.json에서 제거하는 것이다.
 
 다음 단계는 lodash 전체 라이브러리를 가져오는 대신 필요한 2개 메서드만 가져오도록 하는 것이다. 우리는 `cloneDeep`과 `sortBy`를 사용하고 있었다. lodash 전체 라이브러리를 가져오던 초기 호출 방식을 변경했다.
 
