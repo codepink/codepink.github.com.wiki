@@ -126,11 +126,11 @@ Vuetify를 가져오는 플러그인 코드에는 테마가 회사의 색상표�
 
 ![](https://cdn-images-1.medium.com/max/1600/1*G8N2qYFxgswv0qPAQos6bw.png)
 
-vuetify/lib으로 가져오기 위해 Vuetify import 방식을 변경해야 한다. 또한 모든 스타일을 얻기 위해 stylus를 import 했다. 현재 내 플러그인 코드는 다음과 같다.
+vuetify/lib으로 가져오기 위해 Vuetify import 방식을 변경해야 한다. 또한 모든 스타일을 얻기 위해 stylus를 import 했다. 현재 필자의 플러그인 코드는 다음과 같다.
 
 ![](https://cdn-images-1.medium.com/max/1600/1*9FOCuvfxDNvDoA0Dt9b55Q.png)
 
-마지막 단계는 사용하는 컴포넌트만 가져올 수 있도록 웹팩에서 vuetify-loader 플러그인을 설정하는 것이다. 플러그인을 require로 가져오고 배열로 플러그인을 추가한다. 내 vue.config.js는 다음과 같다.
+마지막 단계는 사용하는 컴포넌트만 가져올 수 있도록 웹팩에서 vuetify-loader 플러그인을 설정하는 것이다. 플러그인을 require로 가져오고 배열로 플러그인을 추가한다. 필자의 vue.config.js는 다음과 같다.
 
 ![](https://cdn-images-1.medium.com/max/1600/1*FHEgk5Ooivlj40vf7GlLrQ.png)
 
