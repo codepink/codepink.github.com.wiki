@@ -229,7 +229,6 @@ ES 모듈이 Node로 동작하는 방식에 대해서 더 자세히 알고 싶�
 
 * `js`을 `mjs`로 마이그레이션할 때 기본 내보내기(`module.exports`) 구문을 새로운 ESM `export` 구문으로 변경한다.
 * 모든 `require`는 각각의 가져오기 구문으로 변경되어야 한다.
-If you’re using require dynamically, remember to make the import as well, via await import (or the dynamic import() function we’ve seen)
 * 동적으로 `require`를 사용하려는 경우에는 `await import`(또는 살펴보았던 동적 `import()` 함수)를 통해 가져오기를 잘 해야 하는 것을 기억하라. 
 * 또한 마이그레이션 중인 파일을 참조하는 다른 파일에서는 다른 `require`를 변경한다.
 * 브라우저에서 `mjs` 파일을 사용할 때 올바른 미디어 유형(`text/javascript` 또는 `application/javascript`)으로 배포해야 한다. 브라우저는 확장자를 신경쓰지 않기 때문에 존재하는 확장자를 필요로하는 것은 Node.js뿐이다. 이것이 Node.js가 파일이 CJS인지 아니면 ES 모듈인지 구분할 수 있는 방법이다.
