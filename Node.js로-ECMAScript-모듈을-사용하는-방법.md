@@ -31,7 +31,7 @@ import Vue from './vue.mjs';
 export default React;
 ```
 
-우리는 하나의 기본 모듈만 파일로 내보낼 수 있다. 그래서 `Fragment`는 `{ }`로 가져오는 것이다. `Fragment`를 내보내는 방법은 다음과 같다.
+하나의 기본 모듈만 파일로 내보낼 수 있다. 그래서 `Fragment`는 `{ }`로 가져오는 것이다. `Fragment`를 내보내는 방법은 다음과 같다.
 
 ```js
 export const Fragment = … ;
