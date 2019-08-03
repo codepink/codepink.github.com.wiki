@@ -43,7 +43,7 @@ export const Fragment = … ;
 export const itsMine = 'It is my module';
 ```
 
-이 코드를 `mjs` 확장자 파일로 저장하고 React 예제에서 본 것처럼 다른 파일에서 이것을 가져올 수 있다.
+이 코드를 `mjs` 확장자 파일로 저장하고 React 예제에서 본 것처럼 다른 파일에서 가져올 수 있다.
 
 ```js
 import { itsMine } from './myESTest.mjs'
