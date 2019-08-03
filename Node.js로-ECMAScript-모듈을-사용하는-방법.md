@@ -25,7 +25,7 @@ import React, {Fragment} from 'react';
 import Vue from './vue.mjs';
 ```
  
-특히 첫 번째 코드는 기본 모듈인지 여부에 대한 ES 모듈의 성격을 표현하는 데 좋은 예이다. 다음 코드 조각을 고려해보자.
+특히 첫 번째 코드는 기본 모듈인지 여부에 대한 ES 모듈의 성격을 표현하는 데 좋은 예이다. 다음 코드를 고려해보자.
 
 ```js
 export default React;
