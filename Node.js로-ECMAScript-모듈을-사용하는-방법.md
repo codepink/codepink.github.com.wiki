@@ -105,7 +105,7 @@ myFunc()
 _주의: 이 가져오기 방식은 Node 10+부터 사용 가능하다._
 
 
-## ES 모듈로 Node.js 실행하기
+## ES 모듈을 사용하여 Node.js 실행
 
 여기 ES 모듈과 함께 Node.js를 실행하는 두 가지 방법이 있다.
 
@@ -114,3 +114,125 @@ _주의: 이 가져오기 방식은 Node 10+부터 사용 가능하다._
 
 Node의 깃헙 리포지터리에서 Node.js에서 ECMAScript 모듈을 지원하는 공식 계획을 따를 수 있는 "[새 모듈 구현 계획](https://github.com/nodejs/modules/blob/master/doc/plan-for-new-modules-implementation.md)" 페이지를 찾을 수 있다. 계획은 4단계로 나뉘어져 있는데, 글을 쓰는 시점에는 `--experimental-modules` 플래그를 사용하지 않아도 될 정도의 희망과 함께 마지막 단계에 와 있다.
 
+
+## -–experimental-modules 플래그 사용
+
+Node 환경에서 ES 모듈을 사용하기 위해 Node.js가 제공하는 첫 번째(공식적인) 방법부터 시작해보자.
+
+이전에 언급했듯이 설치된 Node 버전이 10 이상인지 확인해야 한다. [NVM](https://github.com/nvm-sh/nvm)의 힘을 빌려 현재 사용하고 있는 버전을 업그레이드하고 관리할 수 있다.
+
+그런 다음 모듈이 어떻게 동작하는지 보여주기 위해 예제를 하나 만들 것이다. 다음 구조로 생성하라.
+
+![](https://i0.wp.com/blog.logrocket.com/wp-content/uploads/2019/07/project-structure.png?w=956&ssl=1)
+
+_프로젝트 구조_
+
+첫 번째 파일인 `hi.mjs`는 문자열 파라미터를 연결하여 메세지를 반환하는 단일 함수를 내보낸다.
+
+```js
+// hi.mjs 코드
+export function sayHi(name) {
+    return "Hi, " + name + "!"
+}
+```
+
+`export` 기능을 사용한 것을 눈여겨보라. 두 번째 파일인 `runner.mjs`는 이전에 만든 함수를 가져오고 콘솔에 메세지를 출력한다.
+
+```js
+// runner.mjs 코드
+import { sayHi } from './hi.mjs'
+
+console.log(sayHi('LogRocket'))
+```
+
+다음 커맨드를 사용해 코드를 실행해본다.
+
+```sh
+node --experimental-modules runner.mjs
+```
+
+실행 결과는 다음과 같을 것이다.
+
+![](https://i0.wp.com/blog.logrocket.com/wp-content/uploads/2019/07/test-output.png?w=730&ssl=1)
+
+_테스트 결과_
+
+그리고 Node는 이 기능이 ESM 실험 특성이라는 것을 알려줄 것이다.
+
+
+## esm 라이브러리 사용
+
+Babel, webpack 또는 우리가 원하는 곳에서 ES 모듈을 사용하는 데 도움이 되는 다른 도구들의 경우에는 보다 간결한 해결 방법이 있다. [@std/esm](https://github.com/standard-things/esm) 패키지를 사용하는 것이다.
+
+이 패키지는 기본적으로 Babel이나 다른 번들 도구를 분배하는 모듈 로더로 구성된다. 디펜던시를 필요로하지 않으며 Node.js 4 버전 이상에서 ES 모듈을 굉장히 빠르게 사용할 수 있다. 그리고 [Node ESM 명세](https://github.com/nodejs/node-eps/blob/master/002-es-modules.md)를 완벽하게 준수한다.
+
+지금부터는 [Express.js](https://expressjs.com/)와 함께 웹 상에서의 다른 `hello world`를 고려해보자. 우리는 CJS 파일을 만들어서 ESM과 대화할 것이다.
+
+우선 프로젝트의 루트 폴더 안에서 다음 커맨드를 실행한다.
+
+```sh
+npm init -y
+npm install --save @std/esm
+npm install --save express
+```
+
+단계를 따라하면서 `package.json`를 구조를 설정한다. 끝나면 다음 두 개 파일을 생성한다.
+
+* `runner.js`는 실행 시작점이면서 단일 자바스크립트 파일이다.
+* `hi-web.mjs`는 hello 함수에 접근하기 위한 Express 코드가 저장된다.
+
+`hi-web.mjs` 소스 코드를 작성해보자.
+
+```js
+import express from "express";
+import { sayHi } from "./hi.mjs";
+
+const app = express();
+
+app.get("/", (req, res) => res.json({ "message": sayHi("LogRocket") }));
+
+app.listen(8080, () => console.log("Hello ESM with @std/esm !!"));
+```
+
+여기서는 이전에 작성했던 `sayHi()` 함수를 내보내는 `mjs` 파일을 사용하고 있다. 일단 다른 파일에서 `mjs`를 완벽하게 가져올 수 있다는 사실을 알게되는건 그다지 놀라운 일이 아니다. 이 파일을 시작 스크립트로 가져오는 방식을 살펴보자.
+
+```js
+// runner.js 코드
+require = require("@std/esm")(module);
+module.exports = require("./hi-web.mjs").default;
+```
+
+동적 가져오기를 사용하지 않는 경우에는 `default`를 반드시 사용해야 한다. @std/esm은 `require`를 재작성하고 사용 중인 Node 버전 모듈에 기능을 추가한다. 이것은 몇몇 인라인과 온 디맨드(on-demand) 변환, 실시간 처리 및 캐싱을 수행한다.
+
+예제를 실행하기 전, 시작점이 될 파일을 `package.json` 스크립트에 추가한다.
+
+```
+...
+
+"scripts": {
+    "start": "node runner.js"
+},
+```
+
+`npm start` 커맨드를 실행하면 브라우저에 다음 결과가 나올 것이다.
+
+![](https://i0.wp.com/blog.logrocket.com/wp-content/uploads/2019/07/browser-output-example.png?resize=1024%2C334&ssl=1)
+
+_브라우저 결과_
+
+
+## 결론
+
+ES 모듈이 Node로 동작하는 방식에 대해서 더 자세히 알고 싶다면 [공식 문서](https://nodejs.org/api/esm.html)를 확인해보라.
+
+코드를 변환하려고 할 때 다음 중요한 사항들을 기억하라.
+
+* `js`을 `mjs`로 마이그레이션할 때 기본 내보내기(`module.exports`) 구문을 새로운 ESM `export` 구문으로 변경한다.
+* 모든 `require`는 각각의 가져오기 구문으로 변경되어야 한다.
+If you’re using require dynamically, remember to make the import as well, via await import (or the dynamic import() function we’ve seen)
+* 동적으로 `require`를 사용하려는 경우에는 `await import`(또는 살펴보았던 동적 `import()` 함수)를 통해 가져오기를 잘 해야 하는 것을 기억하라. 
+* 또한 마이그레이션 중인 파일을 참조하는 다른 파일에서는 다른 `require`를 변경한다.
+* 브라우저에서 `mjs` 파일을 사용할 때 올바른 미디어 유형(`text/javascript` 또는 `application/javascript`)으로 배포해야 한다. 브라우저는 확장자를 신경쓰지 않기 때문에 존재하는 확장자를 필요로하는 것은 Node.js뿐이다. 이것이 Node.js가 파일이 CJS인지 아니면 ES 모듈인지 구분할 수 있는 방법이다.
+
+
+좋은 공부가 되었길!
