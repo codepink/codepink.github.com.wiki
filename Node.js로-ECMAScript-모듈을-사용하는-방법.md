@@ -37,7 +37,7 @@ export default React;
 export const Fragment = … ;
 ```
 
-그리고 분명히 당신의 코드로 만들 수 있다.
+그리고 당신의 코드로 만들 수 있다.
 
 ```js
 export const itsMine = 'It is my module';
