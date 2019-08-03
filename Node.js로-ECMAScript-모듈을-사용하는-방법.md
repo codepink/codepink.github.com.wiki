@@ -2,7 +2,7 @@
 
 > 원문 : https://blog.logrocket.com/how-to-use-ecmascript-modules-with-node-js/
 
-Kevin Dangoor가 [CommonJS](http://www.commonjs.org/) 프로젝트를 시작한 직후 2009년부터, 자바스크립트가 웹 브라우에서 실행될뿐만 아니라 이 실행 가능 범위가 확대된 애플리케이션 개발에 적합한지에 대한 토론이 시작되었다. 그리고 물론 이 실행 가능 범위에는 백엔드 우주를 포함하고 있었다.
+Kevin Dangoor가 [CommonJS](http://www.commonjs.org/) 프로젝트를 시작한 직후 2009년부터, 자바스크립트가 웹 브라우에서 실행될뿐만 아니라 이 실행 가능 범위가 확대된 애플리케이션 개발에 적합한지에 대한 토론이 시작되었다. 이 실행 가능 범위에는 백엔드 우주도 포함하고 있었다.
 
 성공의 열쇠는 파이썬, 자바 등과 같은 다른 언어들과 비슷한 풍부한 표준 라이브러리를 가져온 API 덕분이다. 오늘날 CommonJS로 인해 서버 사이드 애플리케이션에서 자바스크립트, 커맨드 입력 도구, GUI 기반의 데스크톱 및 하이브리드 애플리케이션(Titanium, Adobe AIR 등) 등 많은 것들이 존재하게 되었다.
 
