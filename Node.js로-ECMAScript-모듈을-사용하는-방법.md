@@ -16,7 +16,7 @@ Kevin Dangoor가 [CommonJS](http://www.commonjs.org/) 프로젝트를 시작한 
 
 ## 간단한 소개
 
-ES 모듈을 처음 사용하는 사람이라면 먼저 어떻게 모듈을 사용하는지 보자. React 또는 Vue.js를 사용해보았다면 다음과 같은 코드를 보았을 것이다.
+ES 모듈을 처음 사용하는 사람이라면, 먼저 어떻게 모듈을 사용하는지 보자. React 또는 Vue.js를 사용해보았다면 다음과 같은 코드를 보았을 것이다.
 
 ```js
 import React, {Fragment} from 'react';
