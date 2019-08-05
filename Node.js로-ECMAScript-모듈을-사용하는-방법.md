@@ -30,39 +30,39 @@ import Vue from './vue.mjs';
 export default React;
 ```
 
-하나의 기본 모듈만 파일로 내보낼 수 있다. 그래서 `Fragment`는 `{ }`로 가져오는 것이다. `Fragment`를 내보내는 방법은 다음과 같다.
+기본 모듈은 한 개만 파일로 내보낼 수 있다. 그래서 첫 번째 예제에서 `Fragment`는 `{ }`로 가져오는 것이다. `Fragment`를 내보내는 방법은 다음과 같다.
 
 ```js
 export const Fragment = … ;
 ```
 
-그리고 당신의 코드로 만들 수 있다.
+그리고 이 코드는 당신의 것으로 만들 수 있다.
 
 ```js
 export const itsMine = 'It is my module';
 ```
 
-이 코드를 `mjs` 확장자 파일로 저장하고 React 예제에서 본 것처럼 다른 파일에서 가져올 수 있다.
+이 코드를 `mjs` 확장자 파일로 저장하고, React 예제에서 본 것처럼 다른 파일에서 가져올 수 있다.
 
 ```js
 import { itsMine } from './myESTest.mjs'
 
-alert(itsMine); // it'll alert 'It is my module' text
+alert(itsMine); // 'It is my module' 텍스트가 얼럿으로 뜰 것이다.
 ```
 
 `mjs` 확장자는 `js` 파일들과 비교했을 때 혼란을 가져올 수 있다. 자바스크립트 명세에 따르면 `mjs`와 `js` 사이에는 차이가 있다. 예를 들어서, 모듈은 정의상 엄격(`use strict`와 같이)하다. 자바스크립트 모듈을 구현할 때 많은 체크 사항이 만들어지고 "안전하지 않은" 동작은 금지된다.
 
-`js`와 `mjs` 싸움은 모듈 또는 스크립트를 다루는 경우에 자바스크립트가 알아야 될 사실까지 이어지지만 제공되는 스펙은 따로 없다. 예를 들어서 CommonJS 스크립트를 가져오는 경우에는 `'import from'`를 사용할 수 없다(`require`만 된다). 그래서 각 확장자 파일이 적절한 파일을 가져오도록 강제할 수 있다.
+`js`와 `mjs` 싸움은 모듈 또는 스크립트를 다루는 경우에 자바스크립트가 알아야 할 사실까지 이어지지만 제공되는 스펙은 따로 없다. 예를 들어서 CommonJS 스크립트를 가져오는 경우에는 `'import from'`을 사용할 수 없다(`require`만 된다). 그래서 각 확장자 파일이 적절한 파일을 가져오도록 강제할 수 있다.
 
 * `mjs import from mjs`
 * `js require js`
 
-다음 시나리오에서는 어떤 일이 일어날까?
+그렇다면 다음 시나리오에서는 어떤 일이 일어날까?
 
 * `mjs import from js`
 * `js require mjs`
 
-ES 모듈은 정적(static)인 것으로 알려져 있다. 즉, 런타임이 아닌 컴파일 타임에만 "이동"할 수 있다. 이것이 파일 시작 부분에서 `import`를 사용해 모듈을 가져오는 이유이다.
+ES 모듈은 정적(static)인 것으로 알려져 있다. 즉, 런타임이 아닌 컴파일 시간에만 "이동"할 수 있다. 이것이 파일 시작 부분에서 `import`를 사용해 모듈을 가져오는 이유이다.
 
 
 ## mjs import from js
@@ -73,7 +73,7 @@ ES 모듈은 정적(static)인 것으로 알려져 있다. 즉, 런타임이 아
 import itsMine from './myESTest.js'
 ```
 
-그러나 기본 가져오기(`module.exports`)가 CommonJS 파일(`myESTest.js`)로 내보내진 경우에만 가능하다. 간단하지?
+대신 기본 가져오기(`module.exports`)가 CommonJS 파일(`myESTest.js`)로 내보내진 경우에만 가능하다. 어때, 간단하지?
 
 
 ## js require mjs
@@ -108,17 +108,17 @@ _주의: 이 가져오기 방식은 Node 10+부터 사용 가능하다._
 
 여기 ES 모듈과 함께 Node.js를 실행하는 두 가지 방법이 있다.
 
-1. `--experimental-modules` 플래그 사용 : 일반적인 방식
+1. `--experimental-modules` 플래그 사용 : 노드에서 제공하는 최소 기능이다.
 2. 라이브러리 사용 : [esm](https://github.com/standard-things/esm)은 전체 프로세스를 단순화하고 한 곳에서 구현의 모든 주요 부분을 번들링한다.
 
-Node의 깃헙 리포지터리에서 Node.js에서 ECMAScript 모듈을 지원하는 공식 계획을 따를 수 있는 "[새 모듈 구현 계획](https://github.com/nodejs/modules/blob/master/doc/plan-for-new-modules-implementation.md)" 페이지를 찾을 수 있다. 계획은 4단계로 나뉘어져 있는데, 글을 쓰는 시점에는 `--experimental-modules` 플래그를 사용하지 않아도 될 정도의 희망과 함께 마지막 단계에 와 있다.
+Node의 깃헙 리포지터리에서 "[새 모듈 구현 계획](https://github.com/nodejs/modules/blob/master/doc/plan-for-new-modules-implementation.md)" 페이지를 찾을 수 있다. 이 페이지에서 Node.js가 ECMAScript 모듈을 지원하는 공식 계획을 볼 수 있다. 계획은 4단계로 나누어져 있는데, 글을 쓰는 시점에는 `--experimental-modules` 플래그를 사용하지 않아도 될 정도의 희망과 함께 마지막 단계에 와 있다.
 
 
 ## -–experimental-modules 플래그 사용
 
 Node 환경에서 ES 모듈을 사용하기 위해 Node.js가 제공하는 첫 번째(공식적인) 방법부터 시작해보자.
 
-이전에 언급했듯이 설치된 Node 버전이 10 이상인지 확인해야 한다. [NVM](https://github.com/nvm-sh/nvm)의 힘을 빌려 현재 사용하고 있는 버전을 업그레이드하고 관리할 수 있다.
+이전에 언급했듯이 당신의 PC에 설치된 Node 버전이 10 이상인지 확인해야 한다. [NVM](https://github.com/nvm-sh/nvm)의 힘을 빌려 현재 사용하고 있는 버전을 업그레이드하고 관리할 수 있다.
 
 그런 다음 모듈이 어떻게 동작하는지 보여주기 위해 예제를 하나 만들 것이다. 다음 구조로 생성하라.
 
@@ -156,12 +156,12 @@ node --experimental-modules runner.mjs
 
 _테스트 결과_
 
-그리고 Node는 이 기능이 ESM 실험 특성이라는 것을 알려줄 것이다.
+Node에서는 이 기능이 ESM 실험 특성이라는 것을 알려줄 것이다.
 
 
 ## esm 라이브러리 사용
 
-Babel, webpack 또는 우리가 원하는 곳에서 ES 모듈을 사용하는 데 도움이 되는 다른 도구들의 경우에는 보다 간결한 해결 방법이 있다. [@std/esm](https://github.com/standard-things/esm) 패키지를 사용하는 것이다.
+Babel, webpack 또는 우리가 원하는 곳에서 ES 모듈을 사용하는 데 도움이 되는 다른 도구들의 경우에는 더 간단한 해결 방법이 있다. [@std/esm](https://github.com/standard-things/esm) 패키지를 사용하는 것이다.
 
 이 패키지는 기본적으로 Babel이나 다른 번들 도구를 분배하는 모듈 로더로 구성된다. 디펜던시를 필요로하지 않으며 Node.js 4 버전 이상에서 ES 모듈을 굉장히 빠르게 사용할 수 있다. 그리고 [Node ESM 명세](https://github.com/nodejs/node-eps/blob/master/002-es-modules.md)를 완벽하게 준수한다.
 
@@ -175,7 +175,7 @@ npm install --save @std/esm
 npm install --save express
 ```
 
-단계를 따라하면서 `package.json`를 구조를 설정한다. 끝나면 다음 두 개 파일을 생성한다.
+설치 단계를 따라하면서 `package.json`를 설정한다. 끝나면 다음 두 개 파일을 생성한다.
 
 * `runner.js`는 실행 시작점이면서 단일 자바스크립트 파일이다.
 * `hi-web.mjs`는 hello 함수에 접근하기 위한 Express 코드가 저장된다.
@@ -193,7 +193,7 @@ app.get("/", (req, res) => res.json({ "message": sayHi("LogRocket") }));
 app.listen(8080, () => console.log("Hello ESM with @std/esm !!"));
 ```
 
-여기서는 이전에 작성했던 `sayHi()` 함수를 내보내는 `mjs` 파일을 사용하고 있다. 일단 다른 파일에서 `mjs`를 완벽하게 가져올 수 있다는 사실을 알게되는건 그다지 놀라운 일이 아니다. 시작 스크립트로 이 파일을 가져오는 방법을 살펴보자.
+여기서는 이전에 작성했던 `sayHi()` 함수를 내보내는 `mjs` 파일을 사용하고 있다. 일단 다른 파일에서 `mjs`를 완벽하게 가져올 수 있다는 사실을 알게 되는 건 그다지 놀라운 일이 아니다. 시작 스크립트로 이 파일을 가져오는 방법을 살펴보자.
 
 ```js
 // runner.js 코드
@@ -226,11 +226,11 @@ ES 모듈이 Node로 동작하는 방식에 대해서 더 자세히 알고 싶�
 
 코드를 변환하려고 할 때 다음 중요한 사항들을 기억하라.
 
-* `js`을 `mjs`로 마이그레이션할 때 기본 내보내기(`module.exports`) 구문을 새로운 ESM `export` 구문으로 변경한다.
+* `js`을 `mjs`로 마이그레이션 할 때 기본 내보내기(`module.exports`) 구문을 새로운 ESM `export` 구문으로 변경한다.
 * 모든 `require`는 각각의 가져오기 구문으로 변경되어야 한다.
-* 동적으로 `require`를 사용하려는 경우에는 `await import`(또는 살펴보았던 동적 `import()` 함수)를 통해 가져오기를 잘 해야 하는 것을 기억하라. 
+* 동적으로 `require`를 사용하려는 경우에는 `await import`(또는 살펴보았던 동적 `import()` 함수)를 통해 가져오기를 잘해야 하는 것을 기억하라. 
 * 또한 마이그레이션 중인 파일을 참조하는 다른 파일에서는 다른 `require`를 변경한다.
-* 브라우저에서 `mjs` 파일을 사용할 때 올바른 미디어 유형(`text/javascript` 또는 `application/javascript`)으로 배포해야 한다. 브라우저는 확장자를 신경쓰지 않기 때문에 존재하는 확장자를 필요로하는 것은 Node.js뿐이다. 이것이 Node.js가 파일이 CJS인지 아니면 ES 모듈인지 구분할 수 있는 방법이다.
+* 브라우저에서 `mjs` 파일을 사용할 때 올바른 미디어 유형(`text/javascript` 또는 `application/javascript`)으로 배포해야 한다. 브라우저는 확장자를 신경 쓰지 않기 때문에 존재하는 확장자를 필요로하는 것은 Node.js뿐이다. 이것이 Node.js가 파일이 CJS인지 아니면 ES 모듈인지 구분할 수 있는 방법이다.
 
 
 좋은 공부가 되었길!
