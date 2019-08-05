@@ -2,11 +2,11 @@
 
 > 원문 : https://blog.logrocket.com/how-to-use-ecmascript-modules-with-node-js/
 
-Kevin Dangoor가 [CommonJS](http://www.commonjs.org/) 프로젝트를 시작한 직후 2009년부터, 자바스크립트가 웹 브라우에서 실행될뿐만 아니라 이 실행 가능 범위가 확대된 애플리케이션 개발에 적합한지에 대한 토론이 시작되었다. 이 실행 가능 범위에는 백엔드 우주도 포함하고 있었다.
+Kevin Dangoor가 [CommonJS](http://www.commonjs.org/) 프로젝트를 시작한 직후 2009년부터, 자바스크립트가 웹 브라우저에서 실행될 뿐만 아니라 이 실행 가능 범위가 확대된 애플리케이션 개발에 적합한지에 대한 토론이 시작되었다. 이 실행 가능 범위에는 백엔드 우주도 포함하고 있었다.
 
 성공의 열쇠는 파이썬, 자바 등과 같은 다른 언어들과 비슷한 풍부한 표준 라이브러리를 가져온 API 덕분이다. 오늘날 CommonJS로 인해 서버 사이드 애플리케이션에서 자바스크립트, 커맨드 입력 도구, GUI 기반의 데스크톱 및 하이브리드 애플리케이션(Titanium, Adobe AIR 등) 등 많은 것들이 존재하게 되었다.
 
-실제로 당신은 `require()`를 사용할 때마다 CommonJS ES 모듈 또는 Node.js에 기본으로 포함되어 있는 ESM 구현을 사용하고 있다.
+실제로 당신은 `require()`를 사용할 때마다 CommonJS ES 모듈 또는 Node.js에 기본으로 포함된 ESM 구현을 사용하고 있다.
 
 이것은 Node와 함께 ES 모듈을 사용할 때 첫 문제점이었다. CommonJS는 이미 모듈이기 때문에 ESM은 CommonJS와 같이 사용할 수 있는 좋은 방법을 찾아야만 했다. CommonJS는 동기식이지만 ESM이 비동기적으로 로드된다는 점을 제외하고는 다른 것들은 문제가 되지 않는다.
 
