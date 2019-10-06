@@ -113,8 +113,6 @@ UI는 여러 색상의 박스들이 중앙에 보여지고 박스들을 클릭�
 </html>
 ```
 
-All we are doing here is naming our title and header as MixCentro as that is the name we’ve chosen for this website (feel free to choose your own).
-
 이 웹 사이트를 위해 선택한 이름은 MixCentro로, 타이틀과 헤더에 추가하는 것이다.
 
 여기서 우리가 할 일은 타이틀(`<title>`)과 헤더(`<header>`)에 이 웹 사이트의 이름인 MixCentro로 지정하는 것이다. (당신 것으로 자유롭게 변경해도 된다)
