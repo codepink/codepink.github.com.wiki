@@ -59,3 +59,85 @@ UI는 여러 색상의 박스들이 중앙에 보여지고 박스들을 클릭�
 튜토리얼을 따라하는 동안, 깃헙 저장소에서 사용 가능한 주요 에셋을 다운로드해야 할 것이다. 당신이 무언가를 만들고 변경 또는 수정하려고 한다면 튜토리얼이 끝난 다음에 하는 것을 추천한다.
 
 
+## 웹 앱을 위한 HTML
+
+이 프로젝트의 HTML은 굉장히 단순하다. 각 색상 패드를 보여주기 위한 디비전(`<div>`)과 박스에서 재생될 오디오가 필요하다.
+
+다음 코드 스니펫을 살펴보자.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <!--Style is imported but not created right now-->
+  <link rel="stylesheet" href="./style.css">
+  <title>MixCentro</title>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>MixCentro</h1>
+      <p>Make music with only one tap</p>
+    </header>
+    <div class="pads">
+      <div class="pad-top">
+          <div class="pad1">
+            <audio class="sound" src="./sounds/bubbles.mp3"></audio>
+          </div>
+          <div class="pad2">
+            <audio class="sound" src="./sounds/clay.mp3"></audio>
+          </div>
+          <div class="pad3">
+            <audio class="sound" src="./sounds/confetti.mp3"></audio>
+          </div>
+      </div>
+      <div class="pad-bottom">
+        <div class="pad4">
+          <audio class="sound" src="./sounds/glimmer.mp3"></audio>
+        </div>
+        <div class="pad5">
+          <audio class="sound" src="./sounds/moon.mp3"></audio>
+        </div>
+        <div class="pad6">
+          <audio class="sound" src="./sounds/ufo.mp3"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Script is imported here but not used right now-->
+  <script src="./index.js"></script>
+</body>
+</html>
+```
+
+All we are doing here is naming our title and header as MixCentro as that is the name we’ve chosen for this website (feel free to choose your own).
+
+이 웹 사이트를 위해 선택한 이름은 MixCentro로, 타이틀과 헤더에 추가하는 것이다.
+
+여기서 우리가 할 일은 타이틀(`<title>`)과 헤더(`<header>`)에 이 웹 사이트의 이름인 MixCentro로 지정하는 것이다. (당신 것으로 자유롭게 변경해도 된다)
+
+이 프로젝트가 동작하기 위해서 음원이 필요할 것이다. 모든 음원 파일은 위에서 언급한 [깃헙 저장소](https://github.com/S-ayanide/MixCentro)에 가서 다운로드 받는다.
+
+우리는 주요 디비전인 "**pads**"를 만들었고 이 디비전은 "**pad-top**"과 "**pad-bottom**"을 포함한다. "**pads**" 디비전은 UI에서 본 패드들을 만드는 역할만 한다. 그리고 두 개로 나뉜 부분은 각각 3개의 패드를 포함한다. 
+
+상단 패드는 서로 다른 음원으로 구성된 패드가 있는 "**pad-top**"이다. 하단 패드는 상단 패드처럼 구성된 "**pad-bottom**"이다.
+
+코드에서는 **style.css**와 **index.js**를 가져오고 있지만 아직 사용하지 않는다.
+
+
+## 웹 앱을 위한 CSS
+
+우리는 디렉토리의 루트에 스타일시트 파일을 구성할 수 있다. `style.css`에 해당한다.
+
+기본적으로 화면의 양 사이드에는 마진과 패딩 값을 가지는데 우리 예제에서는 필요하지 않다. 그래서 기본적으로 추가된 패딩과 마진 값을 수동으로 제거해보겠다.
+
+```css
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+```
