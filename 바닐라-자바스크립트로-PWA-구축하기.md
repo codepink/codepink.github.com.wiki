@@ -44,7 +44,8 @@ PWA에 대해서 자세히 알고 싶다면 [Google Developers 사이트](https:
 
 이번 튜토리얼에서는 바닐라 자바스크립트를 사용하여 PWA를 구축해 볼 것이다. 하지만 이를 하기 위해 먼저 일반적인 웹 앱을 만들어야 한다. 진행하기 전에 우리가 만들 최종 UI와 구현할 기능들을 보자.
 
-![Final Project UI Overview](https://miro.medium.com/max/3200/0*dX---AbKT3jzved8) 
+![Final Project UI Overview](https://miro.medium.com/max/3200/0*dX---AbKT3jzved8)
+
 _최종 UI 미리보기_
 
 UI는 여러 색상의 박스들이 중앙에 보여지고 박스들을 클릭하면 짧은 뮤직 클립이 재생될 것이다.  
@@ -282,6 +283,53 @@ header p {
 
 이 코드에서 화면 크기가 480 픽셀 이하일 때 설정된 폰트 크기가 줄어들도록 했다. 그리고 하단 여백이 잘 보이도록 `margin-bottom` 값을 조정했다.
 
-![](https://miro.medium.com/max/880/0*OYmjiQCEggDw4Vc7) 
+![](https://miro.medium.com/max/880/0*OYmjiQCEggDw4Vc7)
+
 _모바일 호환 구축_
 
+
+* * *
+
+
+## 바닐라 자바스크립트 기능 추가
+
+이 지점에서, 우리는 멋진 UI 설정을 마쳤지만 패드들을 클릭하면 어떤 소리도 나지 않는다. 왜 그럴까?
+
+패드에 해당하는 디비전들은 `<audio>`를 포함하고 있지만 사용자가 클릭할 때 특정 소리를 재생하려면 `play()` 함수를 호출해야 한다. 이것이 자바스크립트가 필요한 지점이다.
+
+우리의 자바스크립트 코드는 굉장히 간단하고 11줄로만 구성된다.
+
+```js
+window.addEventListener('load', ()=>{
+  const sounds=document.querySelectorAll(".sound");
+  const pads=document.querySelectorAll(".pads div");
+});
+```
+
+먼저 `querySelectorAll` API를 통해 `.sounds`와 `.pads` 클래스를 가지는 요소들을 찾아서 각각 `sounds`와 `pads` 변수에 할당한다.
+
+그러나 이 동작은 윈도우가 처음 로드될 때만 수행해야 한다. 그래서 위에 코드를 `window.addEventListener('load')`로 감싼다.
+
+```js
+pads.forEach((pad,index) => {
+  pad.addEventListener('click', ()=> {
+    sounds[index].currentTime = 0;
+    sounds[index].play();
+  });
+});
+```
+
+다음은 모든 패드 디비전들을 탐색하기 위해 `forEach`를 추가한다. 2개의 파라미터가 넘어오며 첫 번째는 각 패드 요소이고, 두 번째는 특정 패드의 소리를 재생하기 위해 필요한 패드의 인덱스 값이다.
+
+각 패드에 할당된 음원 파일을 재생하기 위해 `sounds` 변수에서 해당 인덱스의 음원을 찾고 `play()` 함수를 사용해 재생한다.
+
+그리고 `currentTime = 0`과 같이 사용하는데, 재생할 때마다 시간으로 0으로 초기화하여 하나의 패드를 여러 번 클릭했을 때 여러 번 재생될 수 있도록 하기 위해서이다.
+
+
+
+Congratulations, You’ve just built a Web App with vanilla JavaScript.
+
+_**축하한다. 바닐라 자바스크립트로 웹 앱을 구축했다. 당신은 이 웹 앱과 함께 놀 수 있고 다른 사람들이 사용할 수 있도록 온라인에 배포할 수 있다. 하지만 기다려라! 웹 앱을 PWA로 변환할 일이 남았다. 들어가보자.**_
+
+
+* * *
