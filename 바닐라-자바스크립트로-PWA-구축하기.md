@@ -281,3 +281,9 @@ header p {
   }
 }
 ```
+
+이 코드에서 화면 크기가 480 픽셀 이하일 때 설정된 폰트 크기가 줄어들도록 했다. 그리고 하단 여백이 잘 보이도록 `margin-bottom` 값을 조정했다.
+
+![](https://miro.medium.com/max/880/0*OYmjiQCEggDw4Vc7) 
+_모바일 호환 구축_
+
