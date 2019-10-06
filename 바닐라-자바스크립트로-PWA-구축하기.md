@@ -389,7 +389,7 @@ Yarn은 NPM 레지스트리와의 호환성을 유지하면서 NPM 클라이언�
 
 ## Yarn 설치
 
-Yarn 설치는 굉장히 단순하다. [https://yarnpkg.com/lang/en/]에서 "Install Yarn" 버튼을 클릭하면 자동으로 다운로드가 시작된다.
+Yarn 설치는 굉장히 단순하다. [사이트](https://yarnpkg.com/lang/en/)에서 "Install Yarn" 버튼을 클릭하면 자동으로 다운로드가 시작된다.
 
 ![](https://miro.medium.com/max/2180/0*CgcuMU-JG7K-CpSY)
 
@@ -408,6 +408,15 @@ Yarn 설치가 잘 되었는지 확인하기 위해서 터미널에 다음 커�
 
 ## Yarn 프로젝트 초기화
 
+새 Yarn 프로젝트를 생성하는 첫 번째 단계로, 터미널에서 프로젝트 폴더로 이동한 다음 다음 커맨드를 입력한다.
+
+![](https://miro.medium.com/max/2192/0*rr3PlvxBc3kf9Myh)
+
+터미널에서 `yarn init`을 입력하면 몇 가지 질문을 받게 될 것이다. 질문에 답할 때마다 `package.json` 파일에 답한 결과가 저장된다.
+
+먼저, 패키지 이름을 물을 것이다. 원하는 프로젝트 이름을 입력한다. 다른 필드의 경우, 비워두거나 특정 값을 선택적으로 입력할 수 있다.
+
+## 
 
 
 * * *
