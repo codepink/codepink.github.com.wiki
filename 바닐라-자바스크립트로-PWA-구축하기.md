@@ -389,7 +389,7 @@ Yarn은 NPM 레지스트리와의 호환성을 유지하면서 NPM 클라이언�
 
 ## Yarn 설치
 
-Yarn 설치는 굉장히 단순하다. [사이트](https://yarnpkg.com/lang/en/)에서 "Install Yarn" 버튼을 클릭하면 자동으로 다운로드가 시작된다.
+Yarn 설치는 굉장히 단순하다. [사이트](https://yarnpkg.com/lang/en/)에서 "**Install Yarn**" 버튼을 클릭하면 자동으로 다운로드가 시작된다.
 
 ![](https://miro.medium.com/max/2180/0*CgcuMU-JG7K-CpSY)
 
@@ -423,7 +423,11 @@ Yarn 설치가 잘 되었는지 확인하기 위해서 터미널에 다음 커�
 _**yarn init는 프로젝트 폴더 안에서 해야 한다. 그렇게해야 index.js 파일이 진입점으로 접근할 수 있기 때문이다.**_
 
 
-## 
+## Serve 호출로 패키지 설치하기
+
+Since a Progressive Web App (PWA) requires a live server to run, we need at least a localhost to test our application. So, we need to install a package called serve.
+serve works best when we want to test a static site using a server. We can check how it runs in localhost and then push it into a deployment later.
+To install serve in your project we simply type the following in the terminal (after navigating into your project folder):
 
 
 * * *
