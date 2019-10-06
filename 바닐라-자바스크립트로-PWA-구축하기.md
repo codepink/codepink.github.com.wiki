@@ -125,7 +125,7 @@ All we are doing here is naming our title and header as MixCentro as that is the
 
 상단 패드는 서로 다른 음원으로 구성된 패드가 있는 "**pad-top**"이다. 하단 패드는 상단 패드처럼 구성된 "**pad-bottom**"이다.
 
-코드에서는 **style.css**와 **index.js**를 가져오고 있지만 아직 사용하지 않는다.
+**style.css**와 **index.js**를 가져오고 있지만 아직 사용하지는 않는다.
 
 
 ## 웹 앱을 위한 CSS
@@ -141,3 +141,7 @@ All we are doing here is naming our title and header as MixCentro as that is the
   box-sizing: border-box;
 }
 ```
+
+HTML 파일에 헤더를 추가하면 배경이 없기 때문에 우리는 웹 사이트가 예쁘게 보이도록 만들어야 한다. 폰트 스타일링을 업그레이드하고 테마에 잘 맞는 배경을 추가하여 웹 사이트를 보기 좋게 만든다.
+
+위에서 언급한 깃헙 저장소에는 이미 당신을 위해 준비된 이미지가 있고 `images/bg/background.jpg` 경로에 있다. 이 이미지는 UI 미리보기에서 사용된 것과 같다.
