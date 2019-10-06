@@ -177,7 +177,7 @@ _폰트 추가_
 
 폰트를 가져온 다음, 브라우저에서 잘 보이도록 반영해야 한다.
 
-```html
+```css
 body {
   font-family: 'Lexend Exa', sans-serif;
   background: url('./images/bg/background.jpg');
