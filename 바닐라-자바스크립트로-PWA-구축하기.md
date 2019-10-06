@@ -145,3 +145,139 @@ All we are doing here is naming our title and header as MixCentro as that is the
 HTML 파일에 헤더를 추가하면 배경이 없기 때문에 우리는 웹 사이트가 예쁘게 보이도록 만들어야 한다. 폰트 스타일링을 업그레이드하고 테마에 잘 맞는 배경을 추가하여 웹 사이트를 보기 좋게 만든다.
 
 위에서 언급한 깃헙 저장소에는 이미 당신을 위해 준비된 이미지가 있고 `images/bg/background.jpg` 경로에 있다. 이 이미지는 UI 미리보기에서 사용된 것과 같다.
+
+
+## 구글 폰트 가져오기
+
+더 나아가려면 웹 사이트에 적합한 멋진 폰트 선택이 필요하다. 다양한 폰트 중에서 선택하려면 [구글 폰트](https://fonts.google.com/)를 사용한다.
+
+모든 사람의 선택과 취향이 다르기 때문에 시간이 좀 걸릴 수 있다. 폰트를 하나 선택하고 선택된 폰트의 우측 상단의 '+' 버튼을 클릭한다.
+
+![](https://miro.medium.com/max/2308/0*I3EWJTXlnPx22lJb)
+
+클릭하면 화면에 "**1 Family Selected**" 메세지와 함께 검은색 바(bar)가 나타난다. 그리고 이 검은색 바를 클릭하면 확장되고 위 이미지와 같은 것들을 볼 수 있다.
+
+세부 사항들은 선택한 글꼴에 따라 약간 다를 수 있지만 나머지는 동일하다. 여기서는 폰트를 가져오기 위해 표준 방법을 사용할 것이다. 위 이미지에서 회색 박스 안의 `<link href … >` 전체를 복사한다.
+
+이 폰트를 사용하기 위해 `index.html` 파일을 열고 `<head>` 태그 사이에 이 링크를 붙여넣는다.
+
+```html
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <!--Importing the font here-->
+  <link href="https://fonts.googleapis.com/css?family=Lexend+Exa&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <title>MixCentro</title>
+</head>
+```
+_폰트 추가_
+
+
+## 스타일 추가
+
+폰트를 가져온 다음, 브라우저에서 잘 보이도록 반영해야 한다.
+
+```html
+body {
+  font-family: 'Lexend Exa', sans-serif;
+  background: url('./images/bg/background.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: wheat;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 50px 0px 20px 0px;
+  text-align: center;
+  padding: 2rem;
+  background: black;
+  font-size: 40px;
+}
+header p {
+  font-size: 25px;
+  color: black;
+}
+
+.pads {
+  background: lightblue;
+  width: 60%;
+  box-shadow: 10px 10px 20px black;
+  margin-bottom: 150px;
+}
+
+.pad-top{
+  display: flex;
+}
+
+.pad-bottom{
+  display: flex;
+}
+
+.pad-top > div {
+  height: 100px;
+  width: 100px;
+  flex: 1;
+}
+
+.pad-bottom > div {
+  height: 100px;
+  width: 100px;
+  flex: 1;
+}
+
+.pad1 {
+  background: #60d394;
+}
+.pad2 {
+  background: #d36060;
+}
+.pad3 {
+  background: #c060d3;
+}
+.pad4 {
+  background: #d3d160;
+}
+.pad5 {
+  background: #606bd3;
+}
+.pad6 {
+  background: #60c2d3;
+}
+```
+
+필자의 경우에는 "Lexend Exa" 폰트 패밀리를 사용했고 이전에 말했던 배경 이미지를 추가했다. 플렉스박스(flexbox)를 사용한 균등 간격 레이아웃은 `justify-content: space-between`으로 설정했다.
+
+또한 "pads" 클래스는 너비를 60%로 설정해, 요소가 화면의 절반 이상을 차지했을 때 화면이 너무 커지지 않고 타이트하면서 부드럽게 보이도록 했다.
+
+"pad-top"과 "pad-bottom" 클래스 안에 포함된 디비전들이 동일한 너비와 높이 값을 가지도록 설정하고 `flex: 1`로 설정하여 균등하게 보여지도록 했다.
+
+마지막으로 모든 패드에 서로 다른 색상을 설정했다.
+
+
+## 미디어 쿼리 추가
+
+마지막으로, 반응형 애플리케이션을 위해 미디어 쿼리를 추가한다.
+
+```css
+@media (max-width: 480px){
+  header h1{
+    font-size: 35px;
+  }
+  header p{
+    font-size: 16px;
+  }
+  .pads{
+    margin-bottom: 100px;
+  }
+}
+```
