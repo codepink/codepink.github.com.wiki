@@ -154,7 +154,7 @@ HTML 파일에 헤더를 추가하면 배경이 없기 때문에 우리는 웹 �
 
 ![](https://miro.medium.com/max/2308/0*I3EWJTXlnPx22lJb)
 
-클릭하면 화면에 "**1 Family Selected**" 메세지와 함께 검은색 바(bar)가 나타난다. 그리고 이 검은색 바를 클릭하면 확장되고 위 이미지와 같은 것들을 볼 수 있다.
+클릭하면 화면에 "**1 Family Selected**" 메시지와 함께 검은색 바(bar)가 나타난다. 그리고 이 검은색 바를 클릭하면 확장되고 위 이미지와 같은 것들을 볼 수 있다.
 
 세부 사항들은 선택한 글꼴에 따라 약간 다를 수 있지만 나머지는 동일하다. 여기서는 폰트를 가져오기 위해 표준 방법을 사용할 것이다. 위 이미지에서 회색 박스 안의 `<link href … >` 전체를 복사한다.
 
@@ -427,7 +427,7 @@ _**yarn init는 프로젝트 폴더 안에서 해야 한다. 그렇게해야 ind
 
 PWA를 라이브 서버로 실행해야하므로 애플리케이션을 테스트하기 위해서는 로컬호스트가 필요하다. 그래서 우리는 `serve` 패키지를 설치해야 한다.
 
-`serve` 패키지는 서버를 사용해 스태틱 사이트를 테스트할 때 좋다. 로컬호스트에서 `serve` 패키지가 실행되는 방법을 확인하고 이후 배포 과정에 추가할 수 있다.
+`serve` 패키지는 서버를 사용해 정적 사이트를 테스트할 때 좋다. 로컬호스트에서 `serve` 패키지가 실행되는 방법을 확인하고 이후 배포 과정에 추가할 수 있다.
 
 프로젝트에 `serve` 패키지를 설치하기 위해 터미널에서 프로젝트로 폴더로 이동한 후 다음과 같이 입력한다.
 
@@ -435,7 +435,7 @@ PWA를 라이브 서버로 실행해야하므로 애플리케이션을 테스트
 
 이 커맨드는 프로젝트에 디펜던시를 추가하고 추가된 디펜던시는 `package.json` 파일에서 볼 수 있다.
 
-로컬 서버에서 스태틱 페이지를 실행하기 위해서 디펜던시를 사용해 서버를 처음으로 실행한다. 터미널에 `yarn serve` 커맨드를 입력해서 서버를 실행한다.
+로컬 서버에서 정적 페이지를 실행하기 위해서 디펜던시를 사용해 서버를 처음으로 실행한다. 터미널에 `yarn serve` 커맨드를 입력해서 서버를 실행한다.
 
 ![](https://miro.medium.com/max/1758/0*KrduBk8QTN0LmFLH)
 
@@ -443,6 +443,7 @@ PWA를 라이브 서버로 실행해야하므로 애플리케이션을 테스트
 
 
 * * *
+
 
 ## 서비스 워커란 무엇인가?
 
@@ -459,10 +460,60 @@ _[서비스 워커(service worker)](https://developer.mozilla.org/en-US/docs/Web
 * 활성화(Activation)
 
 
-## 서비스 워커 등록하기
+## 서비스 워커 첫 등록하기
+
+서비스 워커를 **설치**하려면 먼저 기본 자바스크립트 파일에 등록해야 한다. 우리의 경우 **index.js** 파일에 해당한다. 그 전에 서비스 워커 파일인 `serviceWorker.js`를 만들자.
+
+서비스 워커의 생명주기 중 첫 번째 단계는 등록이다.
+
+```js
+if('serviceWorker' in navigator){
+  try {
+    navigator.serviceWorker.register('serviceWorker.js');
+    console.log("Service Worker Registered");
+  } catch (error) {
+    console.log("Service Worker Registration Failed");
+  }
+}
+```
+
+먼저 브라우저가 서비스 워커를 지원하는지 여부를 체크하고 이 로직은 `window.addEventListener()` 안에 추가되어야 한다. 서비스 워커를 지원한다면 `navigator.serviceWorker.register`로 서비스 워커를 등록한다. 이 메서드는 서비스 워커가 성공적으로 등록되었을 때 리졸브(resolve) 된 프라미스를 반환한다.
+
+서비스 워커의 **스코프**는 서비스 워커가 제어하는 파일들을 결정하기 때문에 굉장히 중요하다. 즉, 서비스 워커의 **스코프**는 서비스 워커가 요청을 가로 챌 경로를 말한다.
+
+그래서 도메인 내 모든 파일에 대한 요청을 제어하기 위해 서비스 워커는 **루트** 디렉토리에 두는 것을 선호한다.
+
 
 ## 바닐라 자바스크립트로 serviceWorker.js 생성하기
 
+`serviceWorker.js` 파일을 생성하고 브라우저에 등록했으므로, 크롬 **개발자 도구**의 **Application** 메뉴에서 서비스 워커를 확인할 수 있다.
+
+![](https://miro.medium.com/max/3200/0*M43a2wAMYeievCKz)
+
+서비스 워커 등록에 성공했다면 콘솔에서 로그 메시지를 확인할 수 있을 것이다.
+
+로컬 캐쉬에서 모든 에셋을 사용할 수 있게 하려면 모든 정적 에셋의 경로를 동적으로 선언해줘야 한다.
+
+```js
+const staticAssets=[
+    './',
+    './style.css',
+    './index.js',
+    './sounds/bubbles.mp3',
+    './sounds/clay.mp3',
+    './sounds/confetti.mp3',
+    './sounds/glimmer.mp3',
+    './sounds/moon.mp3',
+    './sounds/ufo.mp3'
+];
+```
+
+서비스 워커는 완전히 이벤트 드리븐(event-driven) 방식으로, 브라우저 측에서 이벤트를 수행하려면 install 및 fetch와 같은 이벤트를 추가해야 한다.
+
+
 ## 설치
+
+
+
 
 ## 패치
