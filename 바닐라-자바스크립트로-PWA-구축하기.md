@@ -425,9 +425,21 @@ _**yarn init는 프로젝트 폴더 안에서 해야 한다. 그렇게해야 ind
 
 ## Serve 호출로 패키지 설치하기
 
-Since a Progressive Web App (PWA) requires a live server to run, we need at least a localhost to test our application. So, we need to install a package called serve.
-serve works best when we want to test a static site using a server. We can check how it runs in localhost and then push it into a deployment later.
-To install serve in your project we simply type the following in the terminal (after navigating into your project folder):
+PWA를 라이브 서버로 실행해야하므로 애플리케이션을 테스트하기 위해서는 로컬호스트가 필요하다. 그래서 우리는 `serve` 패키지를 설치해야 한다.
+
+`serve` 패키지는 서버를 사용해 스태틱 사이트를 테스트할 때 좋다. 로컬호스트에서 `serve` 패키지가 실행되는 방법을 확인하고 이후 배포 과정에 추가할 수 있다.
+
+프로젝트에 `**serve**` 패키지를 설치하기 위해 터미널에 다음과 같이 입력한다(프로젝트로 폴더로 이동한 후에 진행).
+
+![](https://miro.medium.com/max/1182/0*BWL_Lat0OK20zgiN)
+
+이 커맨드는 프로젝트에 디펜던시를 추가하고 추가된 디펜던시는 `package.json` 파일에서 볼 수 있다.
+
+로컬 서버에서 스태틱 페이지를 실행하기 위해서 디펜던시를 사용해 서버를 처음으로 실행한다. 터미널에 `yarn serve` 커맨드를 입력해서 서버를 실행한다.
+
+![](https://miro.medium.com/max/1758/0*KrduBk8QTN0LmFLH)
+
+서버가 실행되면 로컬호스트와 네트워크 주소에 대한 정보가 다음과 같이 보여질 것이다. 이 중 하나에 접속하면 로컬 서버에서 실행중인 정적 웹 사이트를 볼 수 있다.
 
 
 * * *
